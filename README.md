@@ -5,7 +5,7 @@
 <h1 align="center">MacGlow</h1>
 
 <p align="center">
-  Żywa, animowana tapeta dla macOS — w czarno-fioletowym stylu.<br>
+  Żywa, animowana tapeta i wygaszacz ekranu dla macOS.<br>
   macOS 14+ · Apple Silicon i Intel · działa w pasku menu
 </p>
 
