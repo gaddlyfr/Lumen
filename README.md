@@ -34,7 +34,7 @@ Bez telemetrii i bez połączeń z internetem.
 Wymaga **Xcode** (z App Store) i [Homebrew](https://brew.sh) (skrypt sam doinstaluje XcodeGen).
 
 ```bash
-git clone <adres-repozytorium> MacGlow
+git clone https://github.com/gaddlyfr/MacGlow.git
 cd MacGlow
 ./scripts/install.sh
 ```
@@ -43,7 +43,7 @@ Skrypt zbuduje wersję Release (universal: Apple Silicon + Intel) w katalogu tym
 
 ### Sposób 2: gotowa aplikacja z Releases
 
-1. Pobierz `MacGlow-<wersja>.zip` z zakładki **Releases**, rozpakuj i przeciągnij `MacGlow.app` do **Aplikacji**.
+1. Pobierz `MacGlow-<wersja>.zip` (np. `MacGlow-1.0.0.zip`) z [**Releases**](https://github.com/gaddlyfr/MacGlow/releases/latest), rozpakuj i przeciągnij `MacGlow.app` do **Aplikacji**.
 2. Aplikacja nie jest notaryzowana przez Apple, więc przy pierwszym uruchomieniu macOS ją zablokuje. Otwórz **Ustawienia systemowe → Prywatność i ochrona**, przewiń do sekcji **Ochrona** i kliknij **„Otwórz mimo to”**. Albo w Terminalu:
    ```bash
    xattr -dr com.apple.quarantine /Applications/MacGlow.app
