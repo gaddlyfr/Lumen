@@ -154,7 +154,7 @@ struct SettingsView: View {
                 Text(error).font(.caption).foregroundStyle(.red)
             }
             HStack {
-                Text("MacGlow działa w pasku menu (ikona ✦). Bez telemetrii i bez internetu.")
+                Text("MacGlow działa w pasku menu (ikona ✦). Bez telemetrii; z internetem łączy się tylko, żeby sprawdzić aktualizacje (można wyłączyć).")
                     .font(.caption)
                     .foregroundStyle(Theme.Colors.textSecondary)
                 Spacer()

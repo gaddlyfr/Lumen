@@ -18,14 +18,26 @@ Animowane tło pod ikonami pulpitu, w trzech stylach:
 | Styl | Opis |
 |---|---|
 | **Mgławica** | Wirujące obłoki i migoczące gwiazdy, liczone na GPU (Metal) |
+| **Zorza** | Falujące wstęgi światła z pionowymi promieniami, na GPU (Metal) |
+| **Fale** | Świecące, przesuwające się warstwy fal, na GPU (Metal) |
 | **Kryształy** | Fioletowe kryształy powoli unoszące się wśród iskier |
+| **Kryształowa jaskinia** | Kępy pulsujących kryształów u dołu i u góry ekranu, unoszący się pył |
 | **Konstelacja** | Dryfujące gwiazdy łączące się liniami |
 
 - Regulowana prędkość, gęstość i liczba klatek (15/30/60 kl./s).
 - **Oszczędza energię:** zatrzymuje się, gdy pulpit jest zasłonięty (np. aplikacją na pełnym ekranie), gdy ekran śpi i w trybie niskiego zużycia energii, a opcjonalnie także na baterii. Mgławica renderuje się w obniżonej rozdzielczości — jest miękka, więc różnicy nie widać.
 - Wyłączenie tapety przywraca zwykłą tapetę systemową.
 
-Bez telemetrii i bez połączeń z internetem.
+Bez telemetrii. Z internetem łączy się tylko, żeby raz dziennie sprawdzić na GitHubie, czy jest nowa wersja (można to wyłączyć w ustawieniach).
+
+### ✦ Wygaszacz ekranu
+
+Te same style działają jako wygaszacz ekranu, widoczny też na ekranie blokady. W **Ustawieniach MacGlow** kliknij **„Zainstaluj wygaszacz”**, a potem wybierz **MacGlow** w Ustawieniach systemowych → Wygaszacz ekranu. Styl i kolory zmienisz przyciskiem **Opcje…**.
+
+### ✦ Aktualizacje i język
+
+- MacGlow raz dziennie sprawdza na GitHubie, czy jest nowa wersja, i pokazuje baner z przyciskiem **Pobierz**. Nic nie instaluje sam; sprawdzanie można wyłączyć w ustawieniach.
+- Interfejs jest po polsku i po angielsku; język wybiera się automatycznie według ustawień systemu.
 
 ## Instalacja
 

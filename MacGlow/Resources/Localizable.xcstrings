@@ -1,0 +1,527 @@
+{
+  "sourceLanguage": "pl",
+  "strings": {
+    "%lld kl./s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fps"
+          }
+        }
+      }
+    },
+    "Ametyst": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amethyst"
+          }
+        }
+      }
+    },
+    "Anuluj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Dostępna nowa wersja wygaszacza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new screen saver version is available"
+          }
+        }
+      }
+    },
+    "Dostępna nowa wersja: %@ (masz %@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New version available: %1$@ (you have %2$@)."
+          }
+        }
+      }
+    },
+    "Dostępna wersja %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ available"
+          }
+        }
+      }
+    },
+    "Fale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waves"
+          }
+        }
+      }
+    },
+    "Fiolet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Violet"
+          }
+        }
+      }
+    },
+    "Gotowe — wybierz MacGlow w ustawieniach wygaszacza.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done — choose MacGlow in the screen saver settings."
+          }
+        }
+      }
+    },
+    "Gęstość": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Density"
+          }
+        }
+      }
+    },
+    "Konstelacja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Constellation"
+          }
+        }
+      }
+    },
+    "Kryształowa jaskinia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crystal Cave"
+          }
+        }
+      }
+    },
+    "Kryształy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crystals"
+          }
+        }
+      }
+    },
+    "Liczba klatek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame rate"
+          }
+        }
+      }
+    },
+    "MacGlow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacGlow"
+          }
+        }
+      }
+    },
+    "MacGlow działa w pasku menu (ikona ✦). Bez telemetrii i bez internetu.": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacGlow lives in the menu bar (✦ icon). No telemetry."
+          }
+        }
+      }
+    },
+    "MacGlow działa w pasku menu (ikona ✦). Bez telemetrii; z internetem łączy się tylko, żeby sprawdzić aktualizacje (można wyłączyć).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacGlow lives in the menu bar (✦ icon). No telemetry; it only goes online to check for updates (can be turned off)."
+          }
+        }
+      }
+    },
+    "Masz najnowszą wersję (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're up to date (%@)."
+          }
+        }
+      }
+    },
+    "Mgławica": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nebula"
+          }
+        }
+      }
+    },
+    "Nie udało się sprawdzić aktualizacji.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check for updates."
+          }
+        }
+      }
+    },
+    "Ocean": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocean"
+          }
+        }
+      }
+    },
+    "Ogólne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        }
+      }
+    },
+    "Pobierz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        }
+      }
+    },
+    "Pobierz %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download %@"
+          }
+        }
+      }
+    },
+    "Przywrócić ustawienia domyślne?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore default settings?"
+          }
+        }
+      }
+    },
+    "Przywróć": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
+          }
+        }
+      }
+    },
+    "Przywróć domyślne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore defaults"
+          }
+        }
+      }
+    },
+    "Prędkość": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed"
+          }
+        }
+      }
+    },
+    "Róż": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rose"
+          }
+        }
+      }
+    },
+    "Sprawdzaj aktualizacje automatycznie (raz dziennie)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for updates automatically (once a day)"
+          }
+        }
+      }
+    },
+    "Sprawdzanie łączy się tylko z publicznym API GitHuba; nic nie jest pobierane ani instalowane samo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking only contacts GitHub's public API; nothing is downloaded or installed automatically."
+          }
+        }
+      }
+    },
+    "Sprawdź teraz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check now"
+          }
+        }
+      }
+    },
+    "Styl": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Style"
+          }
+        }
+      }
+    },
+    "Tapeta zatrzymuje się sama, gdy pulpit jest zasłonięty (np. aplikacją na pełnym ekranie), gdy ekran śpi i w trybie niskiego zużycia energii. Mgławica liczona jest na GPU.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The wallpaper pauses by itself when the desktop is covered (e.g. by a full-screen app), when the display sleeps and in Low Power Mode. The Nebula is rendered on the GPU."
+          }
+        }
+      }
+    },
+    "Te same style jako wygaszacz ekranu — widoczny też na ekranie blokady. Styl i kolory wybierzesz w Ustawieniach systemowych → Wygaszacz ekranu → MacGlow → Opcje.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The same styles as a screen saver — also shown on the lock screen. Choose the style and colors in System Settings → Screen Saver → MacGlow → Options."
+          }
+        }
+      }
+    },
+    "Uruchamiaj MacGlow po zalogowaniu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open MacGlow at login"
+          }
+        }
+      }
+    },
+    "Ustawienia…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings…"
+          }
+        }
+      }
+    },
+    "Usuń": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "W aplikacji brakuje wygaszacza ekranu. Pobierz MacGlow ponownie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The screen saver is missing from the app. Download MacGlow again."
+          }
+        }
+      }
+    },
+    "Wersja %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        }
+      }
+    },
+    "Wstrzymana — bateria, tryb niskiego zużycia energii lub uśpiony ekran": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused — battery, Low Power Mode or display asleep"
+          }
+        }
+      }
+    },
+    "Wstrzymuj, gdy Mac pracuje na baterii": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause when the Mac is on battery"
+          }
+        }
+      }
+    },
+    "Wygaszacz ekranu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen saver"
+          }
+        }
+      }
+    },
+    "Zachód": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunset"
+          }
+        }
+      }
+    },
+    "Zainstalowany": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installed"
+          }
+        }
+      }
+    },
+    "Zainstaluj ponownie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reinstall"
+          }
+        }
+      }
+    },
+    "Zainstaluj wygaszacz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install screen saver"
+          }
+        }
+      }
+    },
+    "Zakończ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit"
+          }
+        }
+      }
+    },
+    "Zaktualizuj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update"
+          }
+        }
+      }
+    },
+    "Zorza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aurora"
+          }
+        }
+      }
+    },
+    "Żywa tapeta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live wallpaper"
+          }
+        }
+      }
+    },
+    "Żywa tapeta dla Twojego Maca": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A live wallpaper for your Mac"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
