@@ -3,6 +3,8 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppController.self) private var controller
     @State private var confirmReset = false
+    @State private var saverMessage: String?
+    @State private var saverRefresh = false
 
     var body: some View {
         @Bindable var store = controller.store
@@ -22,11 +24,12 @@ struct SettingsView: View {
                 }
 
                 wallpaperSection(store: store)
+                saverSection
                 generalSection(store: store)
             }
             .padding(Theme.Spacing.xl)
         }
-        .frame(width: 560, height: 700)
+        .frame(width: 560, height: 760)
         .background(Theme.Colors.background)
         .tint(Theme.Colors.accent)
         .alert("Przywrócić ustawienia domyślne?", isPresented: $confirmReset) {
@@ -91,6 +94,49 @@ struct SettingsView: View {
             Text("Tapeta zatrzymuje się sama, gdy pulpit jest zasłonięty (np. aplikacją na pełnym ekranie), gdy ekran śpi i w trybie niskiego zużycia energii. Mgławica liczona jest na GPU.")
                 .font(.caption)
                 .foregroundStyle(Theme.Colors.textSecondary)
+        }
+        .card()
+    }
+
+    private var saverSection: some View {
+        let installer = ScreenSaverInstaller()
+        return VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+            SectionTitle(title: "Wygaszacz ekranu", symbol: "sparkles.tv")
+            Text("Te same style jako wygaszacz ekranu — widoczny też na ekranie blokady. Styl i kolory wybierzesz w Ustawieniach systemowych → Wygaszacz ekranu → MacGlow → Opcje.")
+                .font(.caption)
+                .foregroundStyle(Theme.Colors.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack {
+                if installer.isInstalled && !installer.needsUpdate {
+                    Label("Zainstalowany", systemImage: "checkmark.circle.fill")
+                        .foregroundStyle(.green)
+                } else if installer.needsUpdate {
+                    Label("Dostępna nowa wersja wygaszacza", systemImage: "arrow.down.circle")
+                        .foregroundStyle(Theme.Colors.accentLight)
+                }
+                Spacer()
+                Button(installer.isInstalled ? (installer.needsUpdate ? "Zaktualizuj" : "Zainstaluj ponownie") : "Zainstaluj wygaszacz") {
+                    do {
+                        try installer.install()
+                        saverMessage = String(localized: "Gotowe — wybierz MacGlow w ustawieniach wygaszacza.")
+                        ScreenSaverInstaller.openSettings()
+                    } catch {
+                        saverMessage = error.localizedDescription
+                    }
+                    saverRefresh.toggle()
+                }
+                if installer.isInstalled {
+                    Button("Usuń") {
+                        try? installer.uninstall()
+                        saverMessage = nil
+                        saverRefresh.toggle()
+                    }
+                }
+            }
+            .id(saverRefresh)
+            if let saverMessage {
+                Text(saverMessage).font(.caption).foregroundStyle(Theme.Colors.textSecondary)
+            }
         }
         .card()
     }
