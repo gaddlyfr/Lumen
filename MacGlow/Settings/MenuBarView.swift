@@ -18,6 +18,8 @@ struct MenuBarView: View {
                 Spacer()
             }
 
+            UpdateBanner(checker: controller.updates)
+
             VStack(alignment: .leading, spacing: Theme.Spacing.s) {
                 Toggle(isOn: $store.settings.wallpaperEnabled) {
                     Label("Żywa tapeta", systemImage: "sparkles.rectangle.stack")

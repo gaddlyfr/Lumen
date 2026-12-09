@@ -10,6 +10,7 @@ final class AppController {
     @ObservationIgnored let wallpaper: WallpaperController
     var launchAtLogin = SMAppService.mainApp.status == .enabled
     var errorMessage: String?
+    let updates = UpdateChecker(repository: "MacGlow")
 
     /// Uruchomienie jako host testów — nie pokazujemy tapety.
     static var isRunningTests: Bool {
@@ -22,6 +23,7 @@ final class AppController {
         self.store.onChange = { [weak self] settings in self?.apply(settings) }
         if !Self.isRunningTests {
             apply(self.store.settings)
+            updates.startAutomaticChecks()
         }
     }
 

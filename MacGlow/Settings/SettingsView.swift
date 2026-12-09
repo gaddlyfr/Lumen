@@ -144,6 +144,8 @@ struct SettingsView: View {
     private func generalSection(store: SettingsStore) -> some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.m) {
             SectionTitle(title: "Ogólne", symbol: "gearshape")
+            UpdateSettingsSection(checker: controller.updates)
+            Divider().overlay(Theme.Colors.border)
             Toggle("Uruchamiaj MacGlow po zalogowaniu", isOn: Binding(
                 get: { controller.launchAtLogin },
                 set: { controller.setLaunchAtLogin($0) }
