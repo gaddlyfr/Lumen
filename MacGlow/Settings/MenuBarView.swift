@@ -19,20 +19,6 @@ struct MenuBarView: View {
             }
 
             VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-                Toggle(isOn: $store.settings.highlightEnabled) {
-                    Label("Podświetlenie okna", systemImage: "macwindow")
-                }
-                .toggleStyle(.switch)
-                if store.settings.highlightEnabled {
-                    PalettePicker(selection: $store.settings.highlightPalette)
-                    Toggle("Przyciemnij pozostałe okna", isOn: $store.settings.dimOthers)
-                        .toggleStyle(.checkbox)
-                        .font(.callout)
-                }
-            }
-            .card()
-
-            VStack(alignment: .leading, spacing: Theme.Spacing.s) {
                 Toggle(isOn: $store.settings.wallpaperEnabled) {
                     Label("Żywa tapeta", systemImage: "sparkles.rectangle.stack")
                 }

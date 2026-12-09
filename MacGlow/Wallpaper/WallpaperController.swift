@@ -20,7 +20,7 @@ final class WallpaperModel {
 final class WallpaperController {
     let model = WallpaperModel()
     let power = PowerMonitor()
-    private var windows: [CGDirectDisplayID: OverlayWindow] = [:]
+    private var windows: [CGDirectDisplayID: WallpaperWindow] = [:]
     private var observers: [(NotificationCenter, NSObjectProtocol)] = []
     private var occlusionObservers: [NSObjectProtocol] = []
     private var screensAsleep = false
@@ -86,10 +86,7 @@ final class WallpaperController {
         removeWindows()
         for screen in NSScreen.screens {
             guard let display = screen.displayID else { continue }
-            let window = OverlayWindow(screen: screen, level: Self.desktopLevel)
-            window.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
-            window.isOpaque = true
-            window.backgroundColor = .black
+            let window = WallpaperWindow(screen: screen, level: Self.desktopLevel)
             window.contentView = NSHostingView(rootView: WallpaperHost(model: model, display: display))
             window.orderFrontRegardless()
             let token = NotificationCenter.default.addObserver(

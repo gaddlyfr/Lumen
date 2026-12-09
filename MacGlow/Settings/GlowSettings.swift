@@ -22,18 +22,8 @@ enum WallpaperStyle: String, CaseIterable, Codable, Identifiable, Sendable {
     }
 }
 
-/// Wszystkie ustawienia MacGlow (zapisywane w UserDefaults jako JSON).
+/// Ustawienia tapety MacGlow (zapisywane w UserDefaults jako JSON). Nieznane klucze ze starszych wersji są pomijane.
 struct GlowSettings: Codable, Equatable, Sendable {
-    // Podświetlenie aktywnego okna
-    var highlightEnabled = true
-    var borderWidth: Double = 3
-    var cornerRadius: Double = 14
-    var glowRadius: Double = 16
-    var highlightPalette: GlowPalette = .violet
-    var animateFocusChange = true
-    var dimOthers = false
-    var dimOpacity: Double = 0.35
-
     // Żywa tapeta
     var wallpaperEnabled = true
     var wallpaperStyle: WallpaperStyle = .nebula
@@ -52,14 +42,6 @@ struct GlowSettings: Codable, Equatable, Sendable {
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let d = GlowSettings()
-        highlightEnabled = try c.decodeIfPresent(Bool.self, forKey: .highlightEnabled) ?? d.highlightEnabled
-        borderWidth = try c.decodeIfPresent(Double.self, forKey: .borderWidth) ?? d.borderWidth
-        cornerRadius = try c.decodeIfPresent(Double.self, forKey: .cornerRadius) ?? d.cornerRadius
-        glowRadius = try c.decodeIfPresent(Double.self, forKey: .glowRadius) ?? d.glowRadius
-        highlightPalette = (try? c.decodeIfPresent(GlowPalette.self, forKey: .highlightPalette)) ?? d.highlightPalette
-        animateFocusChange = try c.decodeIfPresent(Bool.self, forKey: .animateFocusChange) ?? d.animateFocusChange
-        dimOthers = try c.decodeIfPresent(Bool.self, forKey: .dimOthers) ?? d.dimOthers
-        dimOpacity = try c.decodeIfPresent(Double.self, forKey: .dimOpacity) ?? d.dimOpacity
         wallpaperEnabled = try c.decodeIfPresent(Bool.self, forKey: .wallpaperEnabled) ?? d.wallpaperEnabled
         wallpaperStyle = (try? c.decodeIfPresent(WallpaperStyle.self, forKey: .wallpaperStyle)) ?? d.wallpaperStyle
         wallpaperPalette = (try? c.decodeIfPresent(GlowPalette.self, forKey: .wallpaperPalette)) ?? d.wallpaperPalette

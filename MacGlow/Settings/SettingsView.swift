@@ -16,55 +16,23 @@ struct SettingsView: View {
                         Text("MacGlow")
                             .font(.largeTitle.weight(.bold))
                             .foregroundStyle(Theme.Colors.textPrimary)
-                        Text("Podświetlenie aktywnego okna i żywa tapeta")
+                        Text("Żywa tapeta dla Twojego Maca")
                             .foregroundStyle(Theme.Colors.textSecondary)
                     }
                 }
 
-                highlightSection(store: store)
                 wallpaperSection(store: store)
                 generalSection(store: store)
             }
             .padding(Theme.Spacing.xl)
         }
-        .frame(width: 560, height: 720)
+        .frame(width: 560, height: 620)
         .background(Theme.Colors.background)
         .tint(Theme.Colors.accent)
         .alert("Przywrócić ustawienia domyślne?", isPresented: $confirmReset) {
             Button("Przywróć", role: .destructive) { store.reset() }
             Button("Anuluj", role: .cancel) {}
         }
-    }
-
-    private func highlightSection(store: SettingsStore) -> some View {
-        @Bindable var store = store
-        return VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-            HStack {
-                SectionTitle(title: "Podświetlenie aktywnego okna", symbol: "macwindow")
-                Spacer()
-                Toggle("", isOn: $store.settings.highlightEnabled).toggleStyle(.switch).labelsHidden()
-                    .accessibilityLabel(Text("Podświetlenie aktywnego okna"))
-            }
-            Group {
-                PalettePicker(selection: $store.settings.highlightPalette)
-                LabeledSlider(title: "Grubość ramki", value: $store.settings.borderWidth, range: 1...8) { String(format: "%.1f pt", $0) }
-                LabeledSlider(title: "Zaokrąglenie rogów", value: $store.settings.cornerRadius, range: 0...30) { String(format: "%.0f pt", $0) }
-                LabeledSlider(title: "Poświata", value: $store.settings.glowRadius, range: 0...40) { String(format: "%.0f", $0) }
-                Toggle("Płynnie przesuwaj ramkę przy zmianie okna", isOn: $store.settings.animateFocusChange)
-                Toggle("Przyciemnij pozostałe okna", isOn: $store.settings.dimOthers)
-                if store.settings.dimOthers {
-                    LabeledSlider(title: "Intensywność przyciemnienia", value: $store.settings.dimOpacity, range: 0.1...0.8) {
-                        "\(Int($0 * 100))%"
-                    }
-                }
-            }
-            .disabled(!store.settings.highlightEnabled)
-            .opacity(store.settings.highlightEnabled ? 1 : 0.45)
-            Text("Ramka nie wymaga żadnych uprawnień. Nie jest rysowana wokół okien w trybie pełnoekranowym.")
-                .font(.caption)
-                .foregroundStyle(Theme.Colors.textSecondary)
-        }
-        .card()
     }
 
     private func wallpaperSection(store: SettingsStore) -> some View {

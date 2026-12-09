@@ -2,24 +2,22 @@ import AppKit
 import ServiceManagement
 import SwiftUI
 
-/// Spina ustawienia z podświetleniem i tapetą.
+/// Spina ustawienia z tapetą.
 @Observable
 @MainActor
 final class AppController {
     let store: SettingsStore
-    @ObservationIgnored let highlight: HighlightController
     @ObservationIgnored let wallpaper: WallpaperController
     var launchAtLogin = SMAppService.mainApp.status == .enabled
     var errorMessage: String?
 
-    /// Uruchomienie jako host testów — nie pokazujemy nakładek.
+    /// Uruchomienie jako host testów — nie pokazujemy tapety.
     static var isRunningTests: Bool {
         ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
     }
 
     init(store: SettingsStore? = nil) {
         self.store = store ?? SettingsStore()
-        highlight = HighlightController()
         wallpaper = WallpaperController()
         self.store.onChange = { [weak self] settings in self?.apply(settings) }
         if !Self.isRunningTests {
@@ -28,7 +26,6 @@ final class AppController {
     }
 
     func apply(_ settings: GlowSettings) {
-        highlight.apply(settings)
         wallpaper.apply(settings)
     }
 
@@ -42,7 +39,6 @@ final class AppController {
     }
 
     func shutdown() {
-        highlight.stop()
         wallpaper.stop()
     }
 }

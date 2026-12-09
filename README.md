@@ -5,7 +5,7 @@
 <h1 align="center">MacGlow</h1>
 
 <p align="center">
-  Świecąca ramka wokół aktywnego okna i żywa tapeta dla macOS — w czarno-fioletowym stylu.<br>
+  Żywa, animowana tapeta dla macOS — w czarno-fioletowym stylu.<br>
   macOS 14+ · Apple Silicon i Intel · działa w pasku menu
 </p>
 
@@ -13,13 +13,6 @@
 
 ## Co robi
 
-### ✦ Podświetlenie aktywnego okna
-- Świecąca ramka z gradientem wokół okna, w którym pracujesz. Przy zmianie okna płynnie się przesuwa, podczas przeciągania i zmiany rozmiaru podąża za oknem.
-- Opcjonalnie przyciemnia wszystko poza aktywnym oknem (tryb skupienia).
-- Grubość, zaokrąglenie, poświata i 6 palet kolorów: Fiolet, Ametyst, Ocean, Zorza, Zachód, Róż.
-- **Nie wymaga żadnych uprawnień** — pozycje okien odczytuje z publicznego API `CGWindowList`. Nie rysuje ramki wokół okien na pełnym ekranie.
-
-### ✦ Żywa tapeta
 Animowane tło pod ikonami pulpitu, w trzech stylach:
 
 | Styl | Opis |
@@ -69,11 +62,9 @@ Testy: `xcodebuild -scheme MacGlow test` albo `./scripts/check.sh` (generowanie 
 
 ## Używanie
 
-- Kliknij **✦** w pasku menu: przełączniki ramki i tapety, wybór stylu i kolorów.
-- **Ustawienia…** (⌘,): grubość i zaokrąglenie ramki, poświata, przyciemnianie, prędkość, gęstość, liczba klatek, oszczędzanie baterii, uruchamianie po zalogowaniu.
-- **Zakończ** (⌘Q) usuwa ramkę i przywraca zwykłą tapetę.
-
-**Wskazówka:** jeśli ramka nie pasuje idealnie do rogów okien, dopasuj „Zaokrąglenie rogów” w ustawieniach (okna w nowszych wersjach macOS mają większe zaokrąglenie).
+- Kliknij **✦** w pasku menu: włącznik tapety, wybór stylu i jednej z 6 palet kolorów (Fiolet, Ametyst, Ocean, Zorza, Zachód, Róż).
+- **Ustawienia…** (⌘,): podgląd stylów na żywo, prędkość, gęstość, liczba klatek, oszczędzanie baterii, uruchamianie po zalogowaniu.
+- **Zakończ** (⌘Q) przywraca zwykłą tapetę systemową.
 
 ## Rozwiązywanie problemów
 
@@ -86,8 +77,7 @@ Testy: `xcodebuild -scheme MacGlow test` albo `./scripts/check.sh` (generowanie 
 
 ## Jak to działa
 
-- **Ramka:** przezroczyste okno na każdym ekranie, nad zwykłymi oknami, ale pod paskiem menu i Dockiem. Nie przechwytuje kliknięć. Aktywne okno to najwyższe okno warstwy 0 należące do aktywnej aplikacji (`CGWindowListCopyWindowInfo`). Odczyt jest częsty (60 Hz) tylko przy wciśniętym przycisku myszy, w spoczynku 5 razy na sekundę, a natychmiast po przełączeniu aplikacji.
-- **Tapeta:** okno na poziomie pulpitu (pod ikonami). Mgławica to shader Metal kompilowany w trakcie działania (`MTLDevice.makeLibrary(source:)`), więc do budowania nie trzeba Metal Toolchain. Kryształy i konstelacja to `Canvas` w SwiftUI, a ich pozycje są czystymi funkcjami czasu.
+- Na każdym ekranie jest okno na poziomie pulpitu (pod ikonami), które nie przechwytuje kliknięć. Mgławica to shader Metal kompilowany w trakcie działania (`MTLDevice.makeLibrary(source:)`), więc do budowania nie trzeba Metal Toolchain. Kryształy i konstelacja to `Canvas` w SwiftUI, a ich pozycje są czystymi funkcjami czasu.
 
 ## Struktura
 
@@ -96,7 +86,6 @@ MacGlow/
 ├── project.yml                 konfiguracja XcodeGen
 ├── MacGlow/
 │   ├── App/                    MacGlowApp (pasek menu), AppController
-│   ├── Highlight/              śledzenie okna, nakładka z ramką, geometria ekranów
 │   ├── Wallpaper/              mgławica (Metal), kryształy, konstelacja, monitor zasilania
 │   ├── Settings/               ustawienia, okienko z paska menu, okno ustawień
 │   ├── Theme/                  paleta i komponenty
