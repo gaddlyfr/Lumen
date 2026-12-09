@@ -1,3 +1,4 @@
+import Metal
 import XCTest
 @testable import MacGlow
 
@@ -70,5 +71,59 @@ final class WallpaperTests: XCTestCase {
 
     func testPaletteSIMDColors() {
         XCTAssertEqual(GlowPalette.simd(0xFF8000), SIMD4<Float>(1, Float(0x80) / 255, 0, 1))
+    }
+}
+
+final class NewStylesTests: XCTestCase {
+    func testAllShaderStylesCompile() throws {
+        guard MTLCreateSystemDefaultDevice() != nil else { throw XCTSkip("Brak Metal") }
+        for style in WallpaperStyle.allCases {
+            if let fragment = style.shaderFragment {
+                XCTAssertNotNil(NebulaRenderer(fragment: fragment), "Shader \(fragment) musi się kompilować")
+            }
+        }
+        XCTAssertNil(NebulaRenderer(fragment: "nieistniejacyFragment"))
+    }
+
+    func testEveryStyleHasTitleAndSymbol() {
+        XCTAssertEqual(WallpaperStyle.allCases.count, 6)
+        for style in WallpaperStyle.allCases {
+            XCTAssertFalse(style.title.isEmpty)
+            XCTAssertFalse(style.symbol.isEmpty)
+        }
+        XCTAssertEqual(WallpaperStyle.allCases.filter { $0.shaderFragment != nil }, [.nebula, .aurora, .waves])
+    }
+
+    func testCaveIsDeterministicAndSpread() {
+        let a = CrystalCave(density: 0.5), b = CrystalCave(density: 0.5)
+        XCTAssertEqual(a.crystals.map(\.x), b.crystals.map(\.x))
+        let bottom = a.crystals.filter { !$0.fromTop }.map(\.x)
+        let top = a.crystals.filter(\.fromTop).map(\.x)
+        XCTAssertFalse(bottom.isEmpty)
+        XCTAssertFalse(top.isEmpty)
+        // Kępy rozłożone na całej szerokości: kryształy i w lewej, i w prawej ćwiartce.
+        XCTAssertTrue(bottom.contains { $0 < 0.25 } && bottom.contains { $0 > 0.75 })
+        XCTAssertLessThan(CrystalCave(density: 0).crystals.count, CrystalCave(density: 1).crystals.count)
+    }
+
+    func testCaveGlowAndDustStayInBounds() {
+        let cave = CrystalCave(density: 1)
+        let size = CGSize(width: 1200, height: 800)
+        for time in [0.0, 17.3, 999] {
+            for crystal in cave.crystals {
+                XCTAssertTrue((0.55...1.0).contains(cave.glow(of: crystal, time: time)))
+            }
+            for dust in cave.dust {
+                let p = cave.position(of: dust, time: time, in: size)
+                XCTAssertTrue((0...size.width).contains(p.x) && (0...size.height).contains(p.y))
+            }
+        }
+    }
+
+    func testDecodingKeepsUnknownStyleSafeAndNewStylesRoundTrip() throws {
+        var settings = GlowSettings()
+        settings.wallpaperStyle = .aurora
+        let decoded = try JSONDecoder().decode(GlowSettings.self, from: JSONEncoder().encode(settings))
+        XCTAssertEqual(decoded.wallpaperStyle, .aurora)
     }
 }

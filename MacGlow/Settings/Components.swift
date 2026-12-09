@@ -37,11 +37,17 @@ struct StylePicker: View {
     var body: some View {
         Picker("Styl", selection: $selection) {
             ForEach(WallpaperStyle.allCases) { style in
-                Label(style.title, systemImage: style.symbol).tag(style)
+                Image(systemName: style.symbol)
+                    .help(Text(style.title))
+                    .accessibilityLabel(Text(style.title))
+                    .tag(style)
             }
         }
         .pickerStyle(.segmented)
         .labelsHidden()
+        Text(selection.title)
+            .font(.caption)
+            .foregroundStyle(Theme.Colors.textSecondary)
     }
 }
 

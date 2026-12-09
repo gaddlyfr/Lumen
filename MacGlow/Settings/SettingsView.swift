@@ -26,7 +26,7 @@ struct SettingsView: View {
             }
             .padding(Theme.Spacing.xl)
         }
-        .frame(width: 560, height: 620)
+        .frame(width: 560, height: 700)
         .background(Theme.Colors.background)
         .tint(Theme.Colors.accent)
         .alert("Przywrócić ustawienia domyślne?", isPresented: $confirmReset) {
@@ -46,7 +46,7 @@ struct SettingsView: View {
                     .accessibilityLabel(Text("Żywa tapeta"))
             }
             Group {
-                HStack(spacing: Theme.Spacing.s) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.s), count: 3), spacing: Theme.Spacing.m) {
                     ForEach(WallpaperStyle.allCases) { style in
                         Button {
                             withAnimation(Theme.spring) { store.settings.wallpaperStyle = style }

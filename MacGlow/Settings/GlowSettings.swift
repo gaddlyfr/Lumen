@@ -1,14 +1,17 @@
 import Foundation
 
 enum WallpaperStyle: String, CaseIterable, Codable, Identifiable, Sendable {
-    case nebula, crystals, constellation
+    case nebula, aurora, waves, crystals, cave, constellation
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
         case .nebula: String(localized: "Mgławica")
+        case .aurora: String(localized: "Zorza")
+        case .waves: String(localized: "Fale")
         case .crystals: String(localized: "Kryształy")
+        case .cave: String(localized: "Kryształowa jaskinia")
         case .constellation: String(localized: "Konstelacja")
         }
     }
@@ -16,8 +19,21 @@ enum WallpaperStyle: String, CaseIterable, Codable, Identifiable, Sendable {
     var symbol: String {
         switch self {
         case .nebula: "cloud.fill"
+        case .aurora: "sparkles"
+        case .waves: "water.waves"
         case .crystals: "diamond.fill"
+        case .cave: "mountain.2.fill"
         case .constellation: "point.3.connected.trianglepath.dotted"
+        }
+    }
+
+    /// Nazwa funkcji shadera Metal dla stylów renderowanych na GPU (nil = Canvas).
+    var shaderFragment: String? {
+        switch self {
+        case .nebula: "nebulaFragment"
+        case .aurora: "auroraFragment"
+        case .waves: "wavesFragment"
+        case .crystals, .cave, .constellation: nil
         }
     }
 }

@@ -1,8 +1,9 @@
 import MetalKit
 import SwiftUI
 
-/// Mgławica renderowana przez Metal. Shader kompilowany w trakcie działania (bez Metal Toolchain w Xcode).
+/// Tapeta renderowana shaderem Metal (mgławica, zorza, fale). Shader kompilowany w trakcie działania (bez Metal Toolchain w Xcode).
 struct NebulaMetalView: NSViewRepresentable {
+    var fragment = "nebulaFragment"
     let palette: GlowPalette
     let speed: Double
     let density: Double
@@ -10,7 +11,7 @@ struct NebulaMetalView: NSViewRepresentable {
     let isPaused: Bool
 
     func makeCoordinator() -> NebulaRenderer? {
-        NebulaRenderer()
+        NebulaRenderer(fragment: fragment)
     }
 
     func makeNSView(context: Context) -> NSView {
@@ -101,11 +102,12 @@ final class NebulaRenderer: NSObject, MTKViewDelegate {
     var density: Double = 0.5
     var needsInitialFrame = true
 
-    init?(device: MTLDevice? = MTLCreateSystemDefaultDevice()) {
+    /// - Parameter fragment: nazwa funkcji fragmentu w `NebulaShader.source` (mgławica, zorza, fale).
+    init?(fragment fragmentName: String = "nebulaFragment", device: MTLDevice? = MTLCreateSystemDefaultDevice()) {
         guard let device, let queue = device.makeCommandQueue(),
               let library = try? device.makeLibrary(source: NebulaShader.source, options: nil),
               let vertex = library.makeFunction(name: "nebulaVertex"),
-              let fragment = library.makeFunction(name: "nebulaFragment") else { return nil }
+              let fragment = library.makeFunction(name: fragmentName) else { return nil }
         let descriptor = MTLRenderPipelineDescriptor()
         descriptor.vertexFunction = vertex
         descriptor.fragmentFunction = fragment
@@ -255,6 +257,79 @@ enum NebulaShader {
         float star = step(threshold, s) * smoothstep(1.2, 0.0, dist) * twinkle;
         col += star * mix(float3(1.0), light, 0.35);
 
+        return float4(col, 1.0);
+    }
+
+    // Zorza: trzy falujące wstęgi; ostra dolna krawędź, ku górze pionowe „promienie” zanikające z wysokością.
+    static float auroraBand(float2 uv, float t, float seed) {
+        float x = uv.x;
+        float curve = 0.42 + 0.07 * sin(x * 2.6 + t * 0.25 + seed)
+                    + 0.04 * sin(x * 6.3 - t * 0.4 + seed * 1.7)
+                    + 0.08 * (fbm(float2(x * 1.8 + seed, t * 0.08)) - 0.5);
+        float d = uv.y - curve;
+        float rays = 0.55 + 0.45 * valueNoise(float2(x * 55.0 + seed * 10.0, t * 0.6));
+        float above = exp(-max(d, 0.0) * 5.0) * rays;
+        float edge = exp(-d * d * 900.0);
+        return (d > 0.0 ? above : exp(d * 60.0)) + edge * 0.6;
+    }
+
+    fragment float4 auroraFragment(VertexOut in [[stage_in]], constant Uniforms& u [[buffer(0)]]) {
+        float2 position = in.position.xy;
+        float2 uv = float2(position.x / max(u.size.x, 1.0), 1.0 - position.y / max(u.size.y, 1.0));
+        uv.x *= u.size.x / max(u.size.y, 1.0);
+        float t = u.time;
+        float3 light = u.primary.rgb;
+        float3 deep = u.secondary.rgb;
+
+        float3 col = mix(float3(0.0), deep * 0.12, uv.y); // ciemne niebo, lekko jaśniejsze u góry
+        float strength = 0.55 + u.density * 0.7;
+        col += auroraBand(uv, t, 0.0) * mix(light, deep, 0.25) * 0.55 * strength;
+        col += auroraBand(uv + float2(0.3, 0.12), t * 0.8, 3.1) * mix(deep, light, 0.35) * 0.4 * strength;
+        col += auroraBand(uv + float2(-0.5, 0.22), t * 1.2, 6.7) * deep * 0.3 * strength;
+
+        // Gwiazdy jak w mgławicy.
+        float cellSize = 9.0;
+        float2 cell = floor(position / cellSize);
+        float s = hash21(cell + 7.0);
+        float2 jitter = float2(hash21(cell + 23.0), hash21(cell + 57.0));
+        float dist = length(position - (cell + 0.15 + 0.7 * jitter) * cellSize);
+        float star = step(0.94 - u.density * 0.04, s) * smoothstep(1.2, 0.0, dist) * (0.5 + 0.5 * sin(t * 1.5 + s * 200.0));
+        col += star * 0.8 * (1.0 - smoothstep(0.3, 0.9, col.g + col.b));
+
+        // Poświata przy horyzoncie.
+        col += deep * 0.10 * exp(-uv.y * 6.0);
+        return float4(col, 1.0);
+    }
+
+    // Fale: kilka świecących linii fal nad przyciemnionymi wypełnieniami, przesuwających się w różnym tempie.
+    fragment float4 wavesFragment(VertexOut in [[stage_in]], constant Uniforms& u [[buffer(0)]]) {
+        float2 position = in.position.xy;
+        float2 uv = float2(position.x / max(u.size.x, 1.0), 1.0 - position.y / max(u.size.y, 1.0));
+        float aspect = u.size.x / max(u.size.y, 1.0);
+        float t = u.time;
+        float3 light = u.primary.rgb;
+        float3 deep = u.secondary.rgb;
+        float3 col = deep * 0.06 * (1.0 - uv.y);
+
+        int layers = int(4.0 + u.density * 3.0);
+        for (int i = 0; i < 7; i++) {
+            if (i >= layers) { break; }
+            float fi = float(i);
+            float base = 0.18 + fi * 0.075;
+            float freq = (1.6 + fi * 0.45) * aspect;
+            float wave = base
+                + 0.035 * sin(uv.x * freq * 3.14159 + t * (0.35 + fi * 0.07) + fi * 1.3)
+                + 0.018 * sin(uv.x * freq * 7.1 - t * (0.5 + fi * 0.05) + fi * 2.1)
+                + 0.02 * (fbm(float2(uv.x * 3.0 + fi, t * 0.05)) - 0.5);
+            float3 tint = mix(deep, light, fi / 6.0);
+            float d = uv.y - wave;
+            col = mix(col, tint * (0.10 + 0.04 * fi), step(d, 0.0) * 0.55);  // wypełnienie pod falą
+            col += tint * exp(-abs(d) * 220.0) * 0.9;                          // świecąca linia
+            col += tint * exp(-abs(d) * 28.0) * 0.08;                          // miękka poświata
+        }
+        // Delikatna mgiełka i winieta.
+        float2 centered = uv - 0.5;
+        col *= clamp(1.2 - dot(centered, centered) * 1.2, 0.0, 1.0);
         return float4(col, 1.0);
     }
     """

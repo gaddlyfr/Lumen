@@ -13,9 +13,10 @@ struct WallpaperView: View {
 
     var body: some View {
         Group {
-            if style == .nebula {
-                // Mgławica ma własny zegar i pętlę renderowania (MTKView).
-                NebulaMetalView(palette: palette, speed: speed, density: density, frameRate: frameRate, isPaused: isPaused)
+            if let fragment = style.shaderFragment {
+                // Style z shaderem Metal mają własny zegar i pętlę renderowania (MTKView); .id — nowy renderer przy zmianie stylu.
+                NebulaMetalView(fragment: fragment, palette: palette, speed: speed, density: density, frameRate: frameRate, isPaused: isPaused)
+                    .id(fragment)
             } else {
                 TimelineView(.animation(minimumInterval: 1.0 / Double(max(frameRate, 1)), paused: isPaused)) { timeline in
                     let time = timeline.date.timeIntervalSince(Self.start) * speed
@@ -30,8 +31,10 @@ struct WallpaperView: View {
     @ViewBuilder
     private func canvas(time: Double) -> some View {
         switch style {
-        case .nebula:
+        case .nebula, .aurora, .waves:
             EmptyView()
+        case .cave:
+            CrystalCaveCanvas(cave: CrystalFieldCache.cave(density: density), time: time, palette: palette)
         case .crystals:
             CrystalFieldCanvas(field: CrystalFieldCache.field(density: density), time: time, palette: palette)
         case .constellation:
@@ -45,6 +48,14 @@ struct WallpaperView: View {
 enum CrystalFieldCache {
     private static var fieldCache: (Double, CrystalField)?
     private static var constellationCache: (Double, Constellation)?
+    private static var caveCache: (Double, CrystalCave)?
+
+    static func cave(density: Double) -> CrystalCave {
+        if let cached = caveCache, cached.0 == density { return cached.1 }
+        let cave = CrystalCave(density: density)
+        caveCache = (density, cave)
+        return cave
+    }
 
     static func field(density: Double) -> CrystalField {
         if let cached = fieldCache, cached.0 == density { return cached.1 }
