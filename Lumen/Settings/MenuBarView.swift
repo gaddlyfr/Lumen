@@ -12,7 +12,7 @@ struct MenuBarView: View {
                 Image(systemName: "sparkles")
                     .font(.title2.weight(.semibold))
                     .foregroundStyle(Theme.accentGradient)
-                Text("MacGlow")
+                Text("Lumen")
                     .font(.title3.weight(.bold))
                     .foregroundStyle(Theme.Colors.textPrimary)
                 Spacer()

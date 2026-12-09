@@ -1,6 +1,6 @@
 import Metal
 import XCTest
-@testable import MacGlow
+@testable import Lumen
 
 final class WallpaperTests: XCTestCase {
     func testSeededRandomIsDeterministicAndInRange() {

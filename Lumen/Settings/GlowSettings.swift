@@ -38,7 +38,7 @@ enum WallpaperStyle: String, CaseIterable, Codable, Identifiable, Sendable {
     }
 }
 
-/// Ustawienia tapety MacGlow (zapisywane w UserDefaults jako JSON). Nieznane klucze ze starszych wersji są pomijane.
+/// Ustawienia tapety Lumen (zapisywane w UserDefaults jako JSON). Nieznane klucze ze starszych wersji są pomijane.
 struct GlowSettings: Codable, Equatable, Sendable {
     // Żywa tapeta
     var wallpaperEnabled = true

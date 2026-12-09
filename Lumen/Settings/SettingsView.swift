@@ -15,7 +15,7 @@ struct SettingsView: View {
                         .font(.largeTitle.weight(.semibold))
                         .foregroundStyle(Theme.accentGradient)
                     VStack(alignment: .leading) {
-                        Text("MacGlow")
+                        Text("Lumen")
                             .font(.largeTitle.weight(.bold))
                             .foregroundStyle(Theme.Colors.textPrimary)
                         Text("Żywa tapeta dla Twojego Maca")
@@ -102,7 +102,7 @@ struct SettingsView: View {
         let installer = ScreenSaverInstaller()
         return VStack(alignment: .leading, spacing: Theme.Spacing.m) {
             SectionTitle(title: "Wygaszacz ekranu", symbol: "sparkles.tv")
-            Text("Te same style jako wygaszacz ekranu — widoczny też na ekranie blokady. Styl i kolory wybierzesz w Ustawieniach systemowych → Wygaszacz ekranu → MacGlow → Opcje.")
+            Text("Te same style jako wygaszacz ekranu — widoczny też na ekranie blokady. Styl i kolory wybierzesz w Ustawieniach systemowych → Wygaszacz ekranu → Lumen → Opcje.")
                 .font(.caption)
                 .foregroundStyle(Theme.Colors.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -118,7 +118,7 @@ struct SettingsView: View {
                 Button(installer.isInstalled ? (installer.needsUpdate ? "Zaktualizuj" : "Zainstaluj ponownie") : "Zainstaluj wygaszacz") {
                     do {
                         try installer.install()
-                        saverMessage = String(localized: "Gotowe — wybierz MacGlow w ustawieniach wygaszacza.")
+                        saverMessage = String(localized: "Gotowe — wybierz Lumen w ustawieniach wygaszacza.")
                         ScreenSaverInstaller.openSettings()
                     } catch {
                         saverMessage = error.localizedDescription
@@ -146,7 +146,7 @@ struct SettingsView: View {
             SectionTitle(title: "Ogólne", symbol: "gearshape")
             UpdateSettingsSection(checker: controller.updates)
             Divider().overlay(Theme.Colors.border)
-            Toggle("Uruchamiaj MacGlow po zalogowaniu", isOn: Binding(
+            Toggle("Uruchamiaj Lumen po zalogowaniu", isOn: Binding(
                 get: { controller.launchAtLogin },
                 set: { controller.setLaunchAtLogin($0) }
             ))
@@ -154,7 +154,7 @@ struct SettingsView: View {
                 Text(error).font(.caption).foregroundStyle(.red)
             }
             HStack {
-                Text("MacGlow działa w pasku menu (ikona ✦). Bez telemetrii; z internetem łączy się tylko, żeby sprawdzić aktualizacje (można wyłączyć).")
+                Text("Lumen działa w pasku menu (ikona ✦). Bez telemetrii; z internetem łączy się tylko, żeby sprawdzić aktualizacje (można wyłączyć).")
                     .font(.caption)
                     .foregroundStyle(Theme.Colors.textSecondary)
                 Spacer()

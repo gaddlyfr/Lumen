@@ -1,5 +1,5 @@
 import XCTest
-@testable import MacGlow
+@testable import Lumen
 
 final class UpdateCheckerTests: XCTestCase {
     func testVersionComparison() {

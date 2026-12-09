@@ -1,6 +1,6 @@
 #!/usr/bin/env swift
-// Generuje ikonę aplikacji MacGlow (czarne tło, świecąca ramka okna z fioletowym kryształem).
-// Użycie: swift scripts/generate_icon.swift MacGlow/Resources/Assets.xcassets/AppIcon.appiconset
+// Generuje ikonę aplikacji Lumen (czarne tło, świecąca ramka okna z fioletowym kryształem).
+// Użycie: swift scripts/generate_icon.swift Lumen/Resources/Assets.xcassets/AppIcon.appiconset
 import CoreGraphics
 import Foundation
 import ImageIO

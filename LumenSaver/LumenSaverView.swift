@@ -2,9 +2,9 @@ import AppKit
 import ScreenSaver
 import SwiftUI
 
-/// Wygaszacz ekranu MacGlow — te same style co tapeta (Metal i Canvas).
-final class MacGlowSaverView: ScreenSaverView {
-    static let moduleName = "com.local.macglow.saver"
+/// Wygaszacz ekranu Lumen — te same style co tapeta (Metal i Canvas).
+final class LumenSaverView: ScreenSaverView {
+    static let moduleName = "com.local.lumen.saver"
 
     private var hostingView: NSHostingView<AnyView>?
     private var configureWindow: NSWindow?
@@ -101,7 +101,7 @@ struct SaverOptionsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("MacGlow — wygaszacz ekranu").font(.headline)
+            Text("Lumen — wygaszacz ekranu").font(.headline)
             Picker("Styl", selection: $style) {
                 ForEach(WallpaperStyle.allCases) { Text($0.title).tag($0) }
             }

@@ -1,5 +1,5 @@
 import XCTest
-@testable import MacGlow
+@testable import Lumen
 
 @MainActor
 final class SettingsTests: XCTestCase {
@@ -12,7 +12,7 @@ final class SettingsTests: XCTestCase {
     }
 
     func testPersistenceAndChangeCallback() throws {
-        let suite = "MacGlowTests-\(UUID().uuidString)"
+        let suite = "LumenTests-\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
 

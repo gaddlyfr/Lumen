@@ -16,7 +16,7 @@ final class SettingsStore {
     @ObservationIgnored var onChange: ((GlowSettings) -> Void)?
 
     private let defaults: UserDefaults
-    private static let key = "MacGlow.settings"
+    private static let key = "Lumen.settings"
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults

@@ -81,12 +81,12 @@
         }
       }
     },
-    "Gotowe — wybierz MacGlow w ustawieniach wygaszacza.": {
+    "Gotowe — wybierz Lumen w ustawieniach wygaszacza.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Done — choose MacGlow in the screen saver settings."
+            "value": "Done — choose Lumen in the screen saver settings."
           }
         }
       }
@@ -141,33 +141,33 @@
         }
       }
     },
-    "MacGlow": {
+    "Lumen": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "MacGlow"
+            "value": "Lumen"
           }
         }
       }
     },
-    "MacGlow działa w pasku menu (ikona ✦). Bez telemetrii i bez internetu.": {
+    "Lumen działa w pasku menu (ikona ✦). Bez telemetrii i bez internetu.": {
       "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "MacGlow lives in the menu bar (✦ icon). No telemetry."
+            "value": "Lumen lives in the menu bar (✦ icon). No telemetry."
           }
         }
       }
     },
-    "MacGlow działa w pasku menu (ikona ✦). Bez telemetrii; z internetem łączy się tylko, żeby sprawdzić aktualizacje (można wyłączyć).": {
+    "Lumen działa w pasku menu (ikona ✦). Bez telemetrii; z internetem łączy się tylko, żeby sprawdzić aktualizacje (można wyłączyć).": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "MacGlow lives in the menu bar (✦ icon). No telemetry; it only goes online to check for updates (can be turned off)."
+            "value": "Lumen lives in the menu bar (✦ icon). No telemetry; it only goes online to check for updates (can be turned off)."
           }
         }
       }
@@ -342,22 +342,22 @@
         }
       }
     },
-    "Te same style jako wygaszacz ekranu — widoczny też na ekranie blokady. Styl i kolory wybierzesz w Ustawieniach systemowych → Wygaszacz ekranu → MacGlow → Opcje.": {
+    "Te same style jako wygaszacz ekranu — widoczny też na ekranie blokady. Styl i kolory wybierzesz w Ustawieniach systemowych → Wygaszacz ekranu → Lumen → Opcje.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The same styles as a screen saver — also shown on the lock screen. Choose the style and colors in System Settings → Screen Saver → MacGlow → Options."
+            "value": "The same styles as a screen saver — also shown on the lock screen. Choose the style and colors in System Settings → Screen Saver → Lumen → Options."
           }
         }
       }
     },
-    "Uruchamiaj MacGlow po zalogowaniu": {
+    "Uruchamiaj Lumen po zalogowaniu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open MacGlow at login"
+            "value": "Open Lumen at login"
           }
         }
       }
@@ -382,12 +382,12 @@
         }
       }
     },
-    "W aplikacji brakuje wygaszacza ekranu. Pobierz MacGlow ponownie.": {
+    "W aplikacji brakuje wygaszacza ekranu. Pobierz Lumen ponownie.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The screen saver is missing from the app. Download MacGlow again."
+            "value": "The screen saver is missing from the app. Download Lumen again."
           }
         }
       }

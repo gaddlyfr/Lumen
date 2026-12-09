@@ -1,13 +1,15 @@
 <p align="center">
-  <img src="docs/logo.png" width="160" alt="Logo MacGlow">
+  <img src="docs/logo.png" width="160" alt="Logo Lumen">
 </p>
 
-<h1 align="center">MacGlow</h1>
+<h1 align="center">Lumen</h1>
 
 <p align="center">
   Żywa, animowana tapeta i wygaszacz ekranu dla macOS.<br>
   macOS 14+ · Apple Silicon i Intel · działa w pasku menu
 </p>
+
+> Dawniej **MacGlow**. Po instalacji Lumen przenosi ustawienia tapety automatycznie, a przy instalacji wygaszacza usuwa stary „MacGlow.saver” — styl wygaszacza trzeba wybrać ponownie. Starą aplikację możesz usunąć.
 
 ---
 
@@ -32,11 +34,11 @@ Bez telemetrii. Z internetem łączy się tylko, żeby raz dziennie sprawdzić n
 
 ### ✦ Wygaszacz ekranu
 
-Te same style działają jako wygaszacz ekranu, widoczny też na ekranie blokady. W **Ustawieniach MacGlow** kliknij **„Zainstaluj wygaszacz”**, a potem wybierz **MacGlow** w Ustawieniach systemowych → Wygaszacz ekranu. Styl i kolory zmienisz przyciskiem **Opcje…**.
+Te same style działają jako wygaszacz ekranu, widoczny też na ekranie blokady. W **Ustawieniach Lumen** kliknij **„Zainstaluj wygaszacz”**, a potem wybierz **Lumen** w Ustawieniach systemowych → Wygaszacz ekranu. Styl i kolory zmienisz przyciskiem **Opcje…**.
 
 ### ✦ Aktualizacje i język
 
-- MacGlow raz dziennie sprawdza na GitHubie, czy jest nowa wersja, i pokazuje baner z przyciskiem **Pobierz**. Nic nie instaluje sam; sprawdzanie można wyłączyć w ustawieniach.
+- Lumen raz dziennie sprawdza na GitHubie, czy jest nowa wersja, i pokazuje baner z przyciskiem **Pobierz**. Nic nie instaluje sam; sprawdzanie można wyłączyć w ustawieniach.
 - Interfejs jest po polsku i po angielsku; język wybiera się automatycznie według ustawień systemu.
 
 ## Instalacja
@@ -46,8 +48,8 @@ Te same style działają jako wygaszacz ekranu, widoczny też na ekranie blokady
 Wymaga **Xcode** (z App Store) i [Homebrew](https://brew.sh) (skrypt sam doinstaluje XcodeGen).
 
 ```bash
-git clone https://github.com/gaddlyfr/MacGlow.git
-cd MacGlow
+git clone https://github.com/gaddlyfr/Lumen.git
+cd Lumen
 ./scripts/install.sh
 ```
 
@@ -55,10 +57,10 @@ Skrypt zbuduje wersję Release (universal: Apple Silicon + Intel) w katalogu tym
 
 ### Sposób 2: gotowa aplikacja z Releases
 
-1. Pobierz `MacGlow-<wersja>.zip` (np. `MacGlow-1.0.0.zip`) z [**Releases**](https://github.com/gaddlyfr/MacGlow/releases/latest), rozpakuj i przeciągnij `MacGlow.app` do **Aplikacji**.
+1. Pobierz `Lumen-<wersja>.zip` (np. `Lumen-1.0.0.zip`) z [**Releases**](https://github.com/gaddlyfr/Lumen/releases/latest), rozpakuj i przeciągnij `Lumen.app` do **Aplikacji**.
 2. Aplikacja nie jest notaryzowana przez Apple, więc przy pierwszym uruchomieniu macOS ją zablokuje. Otwórz **Ustawienia systemowe → Prywatność i ochrona**, przewiń do sekcji **Ochrona** i kliknij **„Otwórz mimo to”**. Albo w Terminalu:
    ```bash
-   xattr -dr com.apple.quarantine /Applications/MacGlow.app
+   xattr -dr com.apple.quarantine /Applications/Lumen.app
    ```
 
 ### Sposób 3: ręczne budowanie
@@ -66,11 +68,11 @@ Skrypt zbuduje wersję Release (universal: Apple Silicon + Intel) w katalogu tym
 ```bash
 brew install xcodegen
 xcodegen generate
-xcodebuild -scheme MacGlow -configuration Debug build
-open build/Debug/MacGlow.app
+xcodebuild -scheme Lumen -configuration Debug build
+open build/Debug/Lumen.app
 ```
 
-Testy: `xcodebuild -scheme MacGlow test` albo `./scripts/check.sh` (generowanie + build + testy).
+Testy: `xcodebuild -scheme Lumen test` albo `./scripts/check.sh` (generowanie + build + testy).
 
 ## Używanie
 
@@ -83,7 +85,7 @@ Testy: `xcodebuild -scheme MacGlow test` albo `./scripts/check.sh` (generowanie 
 - **`resource fork, Finder information, or similar detritus not allowed` przy budowaniu** — projekt leży w folderze synchronizowanym z iCloud (Biurko, Dokumenty). Użyj `./scripts/install.sh` (buduje w katalogu tymczasowym) albo sklonuj projekt poza iCloud, np. do `~/Developer`.
 - **Ikona w Docku/Finderze jest pustym szablonem** — macOS ma starą wersję w pamięci podręcznej:
   ```bash
-  /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f /Applications/MacGlow.app
+  /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f /Applications/Lumen.app
   ```
 - **Tapeta nie rusza się** — sprawdź, czy nie jest włączony tryb niskiego zużycia energii albo opcja „Wstrzymuj, gdy Mac pracuje na baterii” (w okienku z paska menu pojawia się wtedy informacja).
 
@@ -94,15 +96,15 @@ Testy: `xcodebuild -scheme MacGlow test` albo `./scripts/check.sh` (generowanie 
 ## Struktura
 
 ```
-MacGlow/
+Lumen/
 ├── project.yml                 konfiguracja XcodeGen
-├── MacGlow/
-│   ├── App/                    MacGlowApp (pasek menu), AppController
+├── Lumen/
+│   ├── App/                    LumenApp (pasek menu), AppController
 │   ├── Wallpaper/              mgławica (Metal), kryształy, konstelacja, monitor zasilania
 │   ├── Settings/               ustawienia, okienko z paska menu, okno ustawień
 │   ├── Theme/                  paleta i komponenty
 │   └── Resources/              Assets.xcassets, Info.plist
-├── MacGlowTests/               testy jednostkowe
+├── LumenTests/               testy jednostkowe
 └── scripts/
     ├── install.sh              buduje Release i instaluje w /Applications
     ├── check.sh                generowanie projektu + build + testy

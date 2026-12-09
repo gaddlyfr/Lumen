@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Buduje MacGlow ze źródeł (Release, universal) i instaluje w /Applications.
+# Buduje Lumen ze źródeł (Release, universal) i instaluje w /Applications.
 # Użycie: ./scripts/install.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -25,26 +25,26 @@ xcodegen generate --quiet
 # Budujemy poza folderem projektu: foldery synchronizowane z iCloud (np. Biurko, Dokumenty)
 # doklejają do plików atrybuty Findera, przez które codesign zgłasza błąd
 # "resource fork, Finder information, or similar detritus not allowed".
-BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/MacGlow-build.XXXXXX")"
+BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/Lumen-build.XXXXXX")"
 trap 'rm -rf "$BUILD_DIR"' EXIT
 
 # Czyścimy rozszerzone atrybuty w źródłach (trafiają do paczki aplikacji).
-xattr -cr MacGlow 2>/dev/null || true
+xattr -cr Lumen 2>/dev/null || true
 
-echo "➜ Buduję MacGlow (Release)…"
-xcodebuild -scheme MacGlow -configuration Release -destination 'generic/platform=macOS' \
+echo "➜ Buduję Lumen (Release)…"
+xcodebuild -scheme Lumen -configuration Release -destination 'generic/platform=macOS' \
   SYMROOT="$BUILD_DIR" OBJROOT="$BUILD_DIR/obj" build -quiet
 
-APP="$BUILD_DIR/Release/MacGlow.app"
+APP="$BUILD_DIR/Release/Lumen.app"
 DEST="/Applications"
 if [[ ! -w "$DEST" ]]; then
   DEST="$HOME/Applications"
   mkdir -p "$DEST"
 fi
 
-osascript -e 'quit app "MacGlow"' >/dev/null 2>&1 || true
-rm -rf "$DEST/MacGlow.app"
-ditto "$APP" "$DEST/MacGlow.app"
-echo "✅ Zainstalowano: $DEST/MacGlow.app"
+osascript -e 'quit app "Lumen"' >/dev/null 2>&1 || true
+rm -rf "$DEST/Lumen.app"
+ditto "$APP" "$DEST/Lumen.app"
+echo "✅ Zainstalowano: $DEST/Lumen.app"
 echo "   Ikona ✦ pojawi się w pasku menu."
-open "$DEST/MacGlow.app"
+open "$DEST/Lumen.app"

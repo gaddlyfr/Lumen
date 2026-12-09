@@ -1,4 +1,4 @@
-name: MacGlow
+name: Lumen
 options:
   bundleIdPrefix: com.local
   deploymentTarget:
@@ -22,74 +22,74 @@ settings:
       ARCHS: "arm64 x86_64"
       ONLY_ACTIVE_ARCH: NO
 targets:
-  MacGlow:
+  Lumen:
     type: application
     platform: macOS
     sources:
-      - path: MacGlow
+      - path: Lumen
     dependencies:
-      - target: MacGlowSaver
+      - target: LumenSaver
         embed: true
         codeSign: true
         copy:
           destination: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.macglow
-        PRODUCT_NAME: MacGlow
-        INFOPLIST_FILE: MacGlow/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.lumen
+        PRODUCT_NAME: Lumen
+        INFOPLIST_FILE: Lumen/Resources/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ENABLE_APP_SANDBOX: NO
-        MARKETING_VERSION: "1.1.0"
-        CURRENT_PROJECT_VERSION: "2"
-  MacGlowSaver:
+        MARKETING_VERSION: "1.2.0"
+        CURRENT_PROJECT_VERSION: "3"
+  LumenSaver:
     type: bundle
     platform: macOS
     sources:
-      - path: MacGlowSaver
-      - path: MacGlow/Wallpaper
+      - path: LumenSaver
+      - path: Lumen/Wallpaper
         excludes:
           - "WallpaperController.swift"
           - "WallpaperWindow.swift"
           - "PowerMonitor.swift"
-      - path: MacGlow/Settings/GlowPalette.swift
-      - path: MacGlow/Settings/GlowSettings.swift
-      - path: MacGlow/Theme/Theme.swift
+      - path: Lumen/Settings/GlowPalette.swift
+      - path: Lumen/Settings/GlowSettings.swift
+      - path: Lumen/Theme/Theme.swift
     settings:
       base:
-        PRODUCT_NAME: MacGlow
-        PRODUCT_MODULE_NAME: MacGlowSaver
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.macglow.saver
+        PRODUCT_NAME: Lumen
+        PRODUCT_MODULE_NAME: LumenSaver
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.lumen.saver
         WRAPPER_EXTENSION: saver
-        INFOPLIST_FILE: MacGlowSaver/Info.plist
+        INFOPLIST_FILE: LumenSaver/Info.plist
         GENERATE_INFOPLIST_FILE: NO
-        MARKETING_VERSION: "1.1.0"
-        CURRENT_PROJECT_VERSION: "2"
+        MARKETING_VERSION: "1.2.0"
+        CURRENT_PROJECT_VERSION: "3"
         SKIP_INSTALL: YES
-  MacGlowTests:
+  LumenTests:
     type: bundle.unit-test
     platform: macOS
     sources:
-      - path: MacGlowTests
+      - path: LumenTests
     dependencies:
-      - target: MacGlow
+      - target: Lumen
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.macglow.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.lumen.tests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: $(BUILT_PRODUCTS_DIR)/MacGlow.app/Contents/MacOS/MacGlow
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Lumen.app/Contents/MacOS/Lumen
         BUNDLE_LOADER: $(TEST_HOST)
 schemes:
-  MacGlow:
+  Lumen:
     build:
       targets:
-        MacGlow: all
-        MacGlowTests: [test]
+        Lumen: all
+        LumenTests: [test]
     test:
       config: Debug
       targets:
-        - MacGlowTests
+        - LumenTests
     run:
       config: Debug

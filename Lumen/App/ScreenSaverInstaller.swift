@@ -1,8 +1,8 @@
 import AppKit
 
-/// Instaluje wygaszacz MacGlow (zawarty w aplikacji) w ~/Library/Screen Savers.
+/// Instaluje wygaszacz Lumen (zawarty w aplikacji) w ~/Library/Screen Savers.
 struct ScreenSaverInstaller {
-    static let saverName = "MacGlow.saver"
+    static let saverName = "Lumen.saver"
     static let settingsURL = URL(string: "x-apple.systempreferences:com.apple.ScreenSaver-Settings.extension")
 
     var bundled: URL? = Bundle.main.resourceURL?.appending(path: saverName)
@@ -30,7 +30,7 @@ struct ScreenSaverInstaller {
         case missingBundle
 
         var errorDescription: String? {
-            String(localized: "W aplikacji brakuje wygaszacza ekranu. Pobierz MacGlow ponownie.")
+            String(localized: "W aplikacji brakuje wygaszacza ekranu. Pobierz Lumen ponownie.")
         }
     }
 
@@ -48,6 +48,7 @@ struct ScreenSaverInstaller {
         } else {
             try fileManager.moveItem(at: temporary, to: installedURL)
         }
+        LegacyMigration.removeOldSaver(in: destinationDirectory)
     }
 
     func uninstall() throws {

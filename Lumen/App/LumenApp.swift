@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct MacGlowApp: App {
+struct LumenApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var controller = AppController()
 
@@ -12,7 +12,7 @@ struct MacGlowApp: App {
                 .preferredColorScheme(.dark)
         } label: {
             Image(systemName: "sparkles")
-                .accessibilityLabel(Text("MacGlow"))
+                .accessibilityLabel(Text("Lumen"))
         }
         .menuBarExtraStyle(.window)
 
