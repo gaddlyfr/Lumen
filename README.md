@@ -108,3 +108,7 @@ MacGlow/
     ├── check.sh                generowanie projektu + build + testy
     └── generate_icon.swift     generuje ikonę aplikacji
 ```
+
+## Licencja
+
+MIT — szczegóły w pliku [LICENSE](LICENSE).
