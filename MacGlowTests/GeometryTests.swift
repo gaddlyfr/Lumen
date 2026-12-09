@@ -61,6 +61,44 @@ final class WindowSelectorTests: XCTestCase {
         XCTAssertEqual(window, TrackedWindow(windowID: 5, ownerPID: 42, frame: CGRect(x: 100, y: 80, width: 800, height: 600)))
     }
 
+    func testChromeFullScreenToolbarOverlayIsNotHighlighted() {
+        // Chrome na pełnym ekranie: pasek kart/adresu to osobne okno (warstwa 0) nad głównym oknem.
+        let screen = CGRect(x: 0, y: 0, width: 1512, height: 982)
+        let list = [
+            info(pid: 42, layer: 0, frame: CGRect(x: 0, y: 0, width: 1512, height: 105), id: 10),
+            info(pid: 42, layer: 0, frame: screen, id: 11),
+        ]
+        XCTAssertNil(WindowSelector.frontmostWindow(in: list, activePID: 42, excludedPID: -1, screens: [screen]))
+    }
+
+    func testFullScreenAppWindowOnOtherScreenIsStillHighlighted() {
+        let main = CGRect(x: 0, y: 0, width: 1512, height: 982)
+        let external = CGRect(x: 1512, y: 0, width: 1920, height: 1080)
+        let list = [
+            info(pid: 42, layer: 0, frame: CGRect(x: 1600, y: 100, width: 900, height: 700), id: 20),
+            info(pid: 42, layer: 0, frame: main, id: 21),
+        ]
+        XCTAssertEqual(WindowSelector.frontmostWindow(in: list, activePID: 42, excludedPID: -1, screens: [main, external])?.windowID, 20)
+    }
+
+    func testChildPopupInsideWindowHighlightsMainWindow() {
+        // Lista podpowiedzi paska adresu: małe okno w obrębie okna przeglądarki.
+        let list = [
+            info(pid: 42, layer: 0, frame: CGRect(x: 300, y: 140, width: 700, height: 320), id: 30),
+            info(pid: 42, layer: 0, frame: CGRect(x: 100, y: 60, width: 1300, height: 850), id: 31),
+        ]
+        XCTAssertEqual(WindowSelector.frontmostWindow(in: list, activePID: 42, excludedPID: -1)?.windowID, 31)
+    }
+
+    func testOverlappingSeparateWindowsPickTopmost() {
+        // Dwa zwykłe okna, które tylko na siebie nachodzą — wygrywa najwyższe.
+        let list = [
+            info(pid: 42, layer: 0, frame: CGRect(x: 600, y: 300, width: 800, height: 600), id: 40),
+            info(pid: 42, layer: 0, frame: CGRect(x: 100, y: 60, width: 900, height: 700), id: 41),
+        ]
+        XCTAssertEqual(WindowSelector.frontmostWindow(in: list, activePID: 42, excludedPID: -1)?.windowID, 40)
+    }
+
     func testNoWindowForAppWithoutWindows() {
         let list = [info(pid: 99, layer: 0, frame: CGRect(x: 0, y: 0, width: 400, height: 300))]
         XCTAssertNil(WindowSelector.frontmostWindow(in: list, activePID: 42, excludedPID: -1))
