@@ -42,8 +42,8 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ENABLE_APP_SANDBOX: NO
-        MARKETING_VERSION: "1.2.0"
-        CURRENT_PROJECT_VERSION: "3"
+        MARKETING_VERSION: "1.3.0"
+        CURRENT_PROJECT_VERSION: "4"
   LumenSaver:
     type: bundle
     platform: macOS
@@ -55,6 +55,7 @@ targets:
           - "WallpaperWindow.swift"
           - "PowerMonitor.swift"
       - path: Lumen/Settings/GlowPalette.swift
+      - path: Lumen/Shaders/ShaderLibrary.swift
       - path: Lumen/Settings/GlowSettings.swift
       - path: Lumen/Theme/Theme.swift
     settings:
@@ -65,8 +66,8 @@ targets:
         WRAPPER_EXTENSION: saver
         INFOPLIST_FILE: LumenSaver/Info.plist
         GENERATE_INFOPLIST_FILE: NO
-        MARKETING_VERSION: "1.2.0"
-        CURRENT_PROJECT_VERSION: "3"
+        MARKETING_VERSION: "1.3.0"
+        CURRENT_PROJECT_VERSION: "4"
         SKIP_INSTALL: YES
   LumenTests:
     type: bundle.unit-test

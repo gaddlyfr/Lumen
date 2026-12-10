@@ -8,19 +8,37 @@ struct WallpaperView: View {
     let density: Double
     let frameRate: Int
     let isPaused: Bool
+    /// Plik wideo/GIF dla stylu „Własne wideo”.
+    var videoURL: URL?
+    /// Pełne źródło Metal dla stylu „Własny shader”.
+    var customShaderSource: String?
 
     private static let start = Date()
 
     var body: some View {
         Group {
-            if let fragment = style.shaderFragment {
+            if style == .video {
+                if let videoURL {
+                    VideoWallpaperView(url: videoURL, isPaused: isPaused)
+                } else {
+                    placeholder(symbol: "film", text: String(localized: "Wybierz plik wideo lub GIF w ustawieniach"))
+                }
+            } else if style == .customShader {
+                if let customShaderSource {
+                    NebulaMetalView(fragment: UserShader.entryPoint, source: customShaderSource, palette: palette, speed: speed,
+                                    density: density, frameRate: frameRate, isPaused: isPaused)
+                        .id(customShaderSource.hashValue)
+                } else {
+                    placeholder(symbol: "wand.and.stars", text: String(localized: "Wybierz shader w ustawieniach"))
+                }
+            } else if let fragment = style.shaderFragment {
                 // Style z shaderem Metal mają własny zegar i pętlę renderowania (MTKView); .id — nowy renderer przy zmianie stylu.
                 NebulaMetalView(fragment: fragment, palette: palette, speed: speed, density: density, frameRate: frameRate, isPaused: isPaused)
                     .id(fragment)
             } else {
                 TimelineView(.animation(minimumInterval: 1.0 / Double(max(frameRate, 1)), paused: isPaused)) { timeline in
                     let time = timeline.date.timeIntervalSince(Self.start) * speed
-                    canvas(time: time)
+                    canvas(time: time, date: timeline.date)
                 }
             }
         }
@@ -28,11 +46,23 @@ struct WallpaperView: View {
         .ignoresSafeArea()
     }
 
+    private func placeholder(symbol: String, text: String) -> some View {
+        VStack(spacing: 8) {
+            Image(systemName: symbol).font(.largeTitle)
+            Text(text).font(.caption).multilineTextAlignment(.center)
+        }
+        .foregroundStyle(palette.primary.opacity(0.6))
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(LinearGradient(colors: [palette.secondary.opacity(0.25), .black], startPoint: .top, endPoint: .bottom))
+    }
+
     @ViewBuilder
-    private func canvas(time: Double) -> some View {
+    private func canvas(time: Double, date: Date) -> some View {
         switch style {
-        case .nebula, .aurora, .waves:
+        case .nebula, .aurora, .waves, .matrix, .blackHole, .lava, .pixelOcean, .galaxy, .synthwave, .video, .customShader:
             EmptyView()
+        case .particleClock:
+            ParticleClockCanvas(clock: CrystalFieldCache.clock(density: density), date: date, time: time, palette: palette)
         case .cave:
             CrystalCaveCanvas(cave: CrystalFieldCache.cave(density: density), time: time, palette: palette)
         case .crystals:
@@ -49,6 +79,14 @@ enum CrystalFieldCache {
     private static var fieldCache: (Double, CrystalField)?
     private static var constellationCache: (Double, Constellation)?
     private static var caveCache: (Double, CrystalCave)?
+    private static var clockCache: (Double, ParticleClock)?
+
+    static func clock(density: Double) -> ParticleClock {
+        if let cached = clockCache, cached.0 == density { return cached.1 }
+        let clock = ParticleClock(density: density)
+        clockCache = (density, clock)
+        return clock
+    }
 
     static func cave(density: Double) -> CrystalCave {
         if let cached = caveCache, cached.0 == density { return cached.1 }

@@ -25,6 +25,19 @@ Animowane tło pod ikonami pulpitu, w trzech stylach:
 | **Kryształy** | Fioletowe kryształy powoli unoszące się wśród iskier |
 | **Kryształowa jaskinia** | Kępy pulsujących kryształów u dołu i u góry ekranu, unoszący się pył |
 | **Konstelacja** | Dryfujące gwiazdy łączące się liniami |
+| **Deszcz kodu** | Kolumny spadających znaków (Metal) |
+| **Czarna dziura** | Dysk akrecyjny, pierścień fotonowy i soczewkowane gwiazdy (Metal) |
+| **Lampa lawa** | Metakule powoli unoszące się i opadające (Metal) |
+| **Pikselowy ocean** | Niebo, księżyc i fale w stylu pixel art (Metal) |
+| **Galaktyka** | Spiralne ramiona obracające się wokół jądra (Metal) |
+| **Synthwave** | Słońce w paski, góry i siatka do horyzontu (Metal) |
+| **Zegar z cząsteczek** | Cząsteczki układają się w godzinę i przepływają przy zmianie minuty |
+
+Do tego:
+- **Własne kolory** — dwa kolory z próbnika, zapisane palety i kod do udostępniania (`LUMEN-B79CFF-6A3CF0`).
+- **Własne wideo lub GIF** — w pętli, bez dźwięku, wypełnia ekran i zatrzymuje się razem z tapetą.
+- **Edytor shaderów** — piszesz shader Metal i od razu widzisz efekt; błędy kompilacji z numerami linii.
+- **Galeria stylów** — shadery od innych z folderu [`Gallery`](Gallery) tego repozytorium; swój dodasz pull requestem.
 
 - Regulowana prędkość, gęstość i liczba klatek (15/30/60 kl./s).
 - **Oszczędza energię:** zatrzymuje się, gdy pulpit jest zasłonięty (np. aplikacją na pełnym ekranie), gdy ekran śpi i w trybie niskiego zużycia energii, a opcjonalnie także na baterii. Mgławica renderuje się w obniżonej rozdzielczości — jest miękka, więc różnicy nie widać.

@@ -31,6 +31,56 @@
         }
       }
     },
+    "Brak funkcji „%@”. Shader musi ją zawierać.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing function “%@”. The shader must contain it."
+          }
+        }
+      }
+    },
+    "Brak karty graficznej z obsługą Metal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Metal-capable graphics card."
+          }
+        }
+      }
+    },
+    "Ciemny": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        }
+      }
+    },
+    "Czarna dziura": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black hole"
+          }
+        }
+      }
+    },
+    "Deszcz kodu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code rain"
+          }
+        }
+      }
+    },
     "Dostępna nowa wersja wygaszacza": {
       "localizations": {
         "en": {
@@ -61,6 +111,26 @@
         }
       }
     },
+    "Edytor shaderów": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shader editor"
+          }
+        }
+      }
+    },
+    "Edytuj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
     "Fale": {
       "localizations": {
         "en": {
@@ -77,6 +147,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Violet"
+          }
+        }
+      }
+    },
+    "Galaktyka": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galaxy"
+          }
+        }
+      }
+    },
+    "Galeria jest na razie pusta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The gallery is empty for now."
+          }
+        }
+      }
+    },
+    "Galeria stylów": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Style gallery"
           }
         }
       }
@@ -101,12 +201,52 @@
         }
       }
     },
+    "Jasny": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        }
+      }
+    },
+    "Kolory": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colors"
+          }
+        }
+      }
+    },
+    "Kompiluje się": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compiles"
+          }
+        }
+      }
+    },
     "Konstelacja": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Constellation"
+          }
+        }
+      }
+    },
+    "Kopiuj kod": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy code"
           }
         }
       }
@@ -131,12 +271,32 @@
         }
       }
     },
+    "Lampa lawa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lava lamp"
+          }
+        }
+      }
+    },
     "Liczba klatek": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Frame rate"
+          }
+        }
+      }
+    },
+    "Linia %lld:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Line %lld:"
           }
         }
       }
@@ -192,12 +352,122 @@
         }
       }
     },
+    "Moja paleta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My palette"
+          }
+        }
+      }
+    },
+    "Moje shadery": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My shaders"
+          }
+        }
+      }
+    },
+    "Mój shader": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My shader"
+          }
+        }
+      }
+    },
+    "Nazwa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "Nazwa palety": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palette name"
+          }
+        }
+      }
+    },
+    "Nie udało się pobrać galerii. Sprawdź połączenie z internetem.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't download the gallery. Check your internet connection."
+          }
+        }
+      }
+    },
+    "Nie udało się pobrać shadera.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't download the shader."
+          }
+        }
+      }
+    },
     "Nie udało się sprawdzić aktualizacji.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't check for updates."
+          }
+        }
+      }
+    },
+    "Nie wybrano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None selected"
+          }
+        }
+      }
+    },
+    "Nie wybrano pliku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No file selected"
+          }
+        }
+      }
+    },
+    "Nieprawidłowy kod palety": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid palette code"
+          }
+        }
+      }
+    },
+    "Nowy shader": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New shader"
           }
         }
       }
@@ -212,12 +482,42 @@
         }
       }
     },
+    "Odśwież": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
+          }
+        }
+      }
+    },
     "Ogólne": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "General"
+          }
+        }
+      }
+    },
+    "Pikselowy ocean": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixel ocean"
+          }
+        }
+      }
+    },
+    "Pisz shadery Metal z podglądem na żywo albo pobierz gotowe z galerii (łączy się z GitHubem tylko po jej otwarciu).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write Metal shaders with a live preview or download ready ones from the gallery (connects to GitHub only when you open it)."
           }
         }
       }
@@ -238,6 +538,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Download %@"
+          }
+        }
+      }
+    },
+    "Podgląd na żywo · paleta i prędkość z ustawień": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live preview · palette and speed from settings"
           }
         }
       }
@@ -292,6 +602,46 @@
         }
       }
     },
+    "Shader": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shader"
+          }
+        }
+      }
+    },
+    "Shader się nie kompiluje: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The shader doesn't compile: %@"
+          }
+        }
+      }
+    },
+    "Shadery od innych użytkowników. Chcesz dodać swój? Wyślij plik .metal jako pull request do folderu Gallery w repozytorium gaddlyfr/Lumen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shaders from other users. Want to add yours? Send a .metal file as a pull request to the Gallery folder in the gaddlyfr/Lumen repository."
+          }
+        }
+      }
+    },
+    "Skopiowano kod palety": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palette code copied"
+          }
+        }
+      }
+    },
     "Sprawdzaj aktualizacje automatycznie (raz dziennie)": {
       "localizations": {
         "en": {
@@ -332,6 +682,16 @@
         }
       }
     },
+    "Synthwave": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synthwave"
+          }
+        }
+      }
+    },
     "Tapeta zatrzymuje się sama, gdy pulpit jest zasłonięty (np. aplikacją na pełnym ekranie), gdy ekran śpi i w trybie niskiego zużycia energii. Mgławica liczona jest na GPU.": {
       "localizations": {
         "en": {
@@ -362,6 +722,26 @@
         }
       }
     },
+    "Ustaw": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use"
+          }
+        }
+      }
+    },
+    "Ustaw jako tapetę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set as wallpaper"
+          }
+        }
+      }
+    },
     "Ustawienia…": {
       "localizations": {
         "en": {
@@ -372,12 +752,52 @@
         }
       }
     },
+    "Ustawione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In use"
+          }
+        }
+      }
+    },
+    "Ustawiono paletę z kodu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palette set from code"
+          }
+        }
+      }
+    },
+    "Usunąć shader?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete shader?"
+          }
+        }
+      }
+    },
     "Usuń": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Remove"
+          }
+        }
+      }
+    },
+    "Użyj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
           }
         }
       }
@@ -402,6 +822,36 @@
         }
       }
     },
+    "Wideo gra w pętli bez dźwięku i wypełnia ekran. Zatrzymuje się razem z tapetą (zasłonięty pulpit, bateria).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The video loops silently and fills the screen. It pauses together with the wallpaper (covered desktop, battery)."
+          }
+        }
+      }
+    },
+    "Wideo lub GIF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video or GIF"
+          }
+        }
+      }
+    },
+    "Wklej kod palety, np. LUMEN-B79CFF-6A3CF0": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste a palette code, e.g. LUMEN-B79CFF-6A3CF0"
+          }
+        }
+      }
+    },
     "Wstrzymana — bateria, tryb niskiego zużycia energii lub uśpiony ekran": {
       "localizations": {
         "en": {
@@ -422,12 +872,82 @@
         }
       }
     },
+    "Wybierz plik wideo lub GIF w ustawieniach": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a video or GIF file in settings"
+          }
+        }
+      }
+    },
+    "Wybierz plik…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose file…"
+          }
+        }
+      }
+    },
+    "Wybierz shader w ustawieniach": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a shader in settings"
+          }
+        }
+      }
+    },
     "Wygaszacz ekranu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Screen saver"
+          }
+        }
+      }
+    },
+    "Własne kolory": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom colors"
+          }
+        }
+      }
+    },
+    "Własne tapety": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom wallpapers"
+          }
+        }
+      }
+    },
+    "Własne wideo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom video"
+          }
+        }
+      }
+    },
+    "Własny shader": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom shader"
           }
         }
       }
@@ -442,12 +962,42 @@
         }
       }
     },
+    "Zainstalowano: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installed: %@"
+          }
+        }
+      }
+    },
     "Zainstalowany": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Installed"
+          }
+        }
+      }
+    },
+    "Zainstaluj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install"
+          }
+        }
+      }
+    },
+    "Zainstaluj i ustaw": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install and use"
           }
         }
       }
@@ -492,12 +1042,62 @@
         }
       }
     },
+    "Zapisano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        }
+      }
+    },
+    "Zapisz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "Zapisz paletę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save palette"
+          }
+        }
+      }
+    },
+    "Zegar z cząsteczek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Particle clock"
+          }
+        }
+      }
+    },
     "Zorza": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Aurora"
+          }
+        }
+      }
+    },
+    "autor: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "by %@"
           }
         }
       }
@@ -518,6 +1118,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "A live wallpaper for your Mac"
+          }
+        }
+      }
+    },
+    "—": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "—"
           }
         }
       }

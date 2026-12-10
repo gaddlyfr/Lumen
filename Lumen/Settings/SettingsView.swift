@@ -24,12 +24,14 @@ struct SettingsView: View {
                 }
 
                 wallpaperSection(store: store)
+                ColorsSection(store: store)
+                CustomContentSection()
                 saverSection
                 generalSection(store: store)
             }
             .padding(Theme.Spacing.xl)
         }
-        .frame(width: 560, height: 760)
+        .frame(width: 600, height: 820)
         .background(Theme.Colors.background)
         .tint(Theme.Colors.accent)
         .alert("Przywrócić ustawienia domyślne?", isPresented: $confirmReset) {
@@ -50,7 +52,7 @@ struct SettingsView: View {
             }
             Group {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.s), count: 3), spacing: Theme.Spacing.m) {
-                    ForEach(WallpaperStyle.allCases) { style in
+                    ForEach(WallpaperStyle.builtIn) { style in
                         Button {
                             withAnimation(Theme.spring) { store.settings.wallpaperStyle = style }
                         } label: {
@@ -80,7 +82,6 @@ struct SettingsView: View {
                         .accessibilityAddTraits(settings.wallpaperStyle == style ? .isSelected : [])
                     }
                 }
-                PalettePicker(selection: $store.settings.wallpaperPalette)
                 LabeledSlider(title: "Prędkość", value: $store.settings.speed, range: 0.2...3) { String(format: "%.1f×", $0) }
                 LabeledSlider(title: "Gęstość", value: $store.settings.density, range: 0...1) { "\(Int($0 * 100))%" }
                 Picker("Liczba klatek", selection: $store.settings.frameRate) {
@@ -162,5 +163,202 @@ struct SettingsView: View {
             }
         }
         .card()
+    }
+}
+
+/// L4 — paleta i własne kolory (edytor, zapisane palety, kod do udostępniania).
+struct ColorsSection: View {
+    @Bindable var store: SettingsStore
+    @State private var codeInput = ""
+    @State private var codeMessage: String?
+    @State private var paletteName = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+            SectionTitle(title: "Kolory", symbol: "paintpalette")
+            PalettePicker(selection: $store.settings.wallpaperPalette)
+            if store.settings.wallpaperPalette == .custom {
+                HStack(spacing: Theme.Spacing.l) {
+                    ColorPicker("Jasny", selection: colorBinding(\.customPrimary), supportsOpacity: false)
+                    ColorPicker("Ciemny", selection: colorBinding(\.customSecondary), supportsOpacity: false)
+                    Spacer()
+                    Text(CustomPalette.code(primary: store.settings.customPrimary, secondary: store.settings.customSecondary))
+                        .font(.caption.monospaced())
+                        .foregroundStyle(Theme.Colors.textSecondary)
+                        .textSelection(.enabled)
+                    Button {
+                        NSPasteboard.general.clearContents()
+                        NSPasteboard.general.setString(CustomPalette.code(primary: store.settings.customPrimary,
+                                                                          secondary: store.settings.customSecondary), forType: .string)
+                        codeMessage = String(localized: "Skopiowano kod palety")
+                    } label: { Image(systemName: "doc.on.doc") }
+                        .help(Text("Kopiuj kod"))
+                }
+                HStack {
+                    TextField("Nazwa palety", text: $paletteName).textFieldStyle(.roundedBorder)
+                    Button("Zapisz paletę") {
+                        let name = paletteName.isEmpty ? String(localized: "Moja paleta") : paletteName
+                        store.settings.savedPalettes.append(CustomPalette(name: name, primary: store.settings.customPrimary,
+                                                                          secondary: store.settings.customSecondary))
+                        paletteName = ""
+                    }
+                }
+            }
+            if !store.settings.savedPalettes.isEmpty {
+                ScrollView(.horizontal) {
+                    HStack(spacing: Theme.Spacing.s) {
+                        ForEach(store.settings.savedPalettes) { palette in
+                            Button {
+                                store.settings.customPrimary = palette.primary
+                                store.settings.customSecondary = palette.secondary
+                                store.settings.wallpaperPalette = .custom
+                            } label: {
+                                HStack(spacing: 6) {
+                                    Circle().fill(LinearGradient(colors: [Color(hex: palette.primary), Color(hex: palette.secondary)],
+                                                                 startPoint: .topLeading, endPoint: .bottomTrailing))
+                                        .frame(width: 16, height: 16)
+                                    Text(palette.name).font(.caption)
+                                }
+                                .padding(.horizontal, 8).padding(.vertical, 4)
+                                .background(Capsule().fill(Theme.Colors.elevated))
+                            }
+                            .buttonStyle(.plain)
+                            .contextMenu {
+                                Button("Kopiuj kod") {
+                                    NSPasteboard.general.clearContents()
+                                    NSPasteboard.general.setString(palette.shareCode, forType: .string)
+                                }
+                                Button("Usuń", role: .destructive) { store.settings.savedPalettes.removeAll { $0.id == palette.id } }
+                            }
+                        }
+                    }
+                }
+            }
+            HStack {
+                TextField("Wklej kod palety, np. LUMEN-B79CFF-6A3CF0", text: $codeInput).textFieldStyle(.roundedBorder)
+                Button("Użyj") {
+                    if let colors = CustomPalette.parse(codeInput) {
+                        store.settings.customPrimary = colors.primary
+                        store.settings.customSecondary = colors.secondary
+                        store.settings.wallpaperPalette = .custom
+                        codeMessage = String(localized: "Ustawiono paletę z kodu")
+                        codeInput = ""
+                    } else {
+                        codeMessage = String(localized: "Nieprawidłowy kod palety")
+                    }
+                }
+                .disabled(codeInput.isEmpty)
+            }
+            if let codeMessage {
+                Text(codeMessage).font(.caption).foregroundStyle(Theme.Colors.textSecondary)
+            }
+        }
+        .card()
+    }
+
+    private func colorBinding(_ keyPath: WritableKeyPath<GlowSettings, UInt32>) -> Binding<Color> {
+        Binding(
+            get: { Color(hex: store.settings[keyPath: keyPath]) },
+            set: { store.settings[keyPath: keyPath] = $0.hexValue }
+        )
+    }
+}
+
+/// L8 + L11 + L12 — własne wideo/GIF, własne shadery, edytor i galeria.
+struct CustomContentSection: View {
+    @Environment(AppController.self) private var controller
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some View {
+        @Bindable var store = controller.store
+        VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+            SectionTitle(title: "Własne tapety", symbol: "wand.and.stars")
+
+            HStack {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Wideo lub GIF").foregroundStyle(Theme.Colors.textPrimary)
+                        Text(store.settings.videoPath.map { ($0 as NSString).lastPathComponent } ?? String(localized: "Nie wybrano pliku"))
+                            .font(.caption)
+                            .foregroundStyle(Theme.Colors.textSecondary)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    }
+                } icon: {
+                    Image(systemName: "film").foregroundStyle(Theme.accentGradient)
+                }
+                Spacer()
+                if store.settings.videoPath != nil {
+                    Button(store.settings.wallpaperStyle == .video ? "Ustawione" : "Ustaw") {
+                        store.settings.wallpaperStyle = .video
+                        store.settings.wallpaperEnabled = true
+                    }
+                    .disabled(store.settings.wallpaperStyle == .video)
+                }
+                Button("Wybierz plik…") { pickVideo() }
+            }
+            Text("Wideo gra w pętli bez dźwięku i wypełnia ekran. Zatrzymuje się razem z tapetą (zasłonięty pulpit, bateria).")
+                .font(.caption)
+                .foregroundStyle(Theme.Colors.textSecondary)
+
+            Divider().overlay(Theme.Colors.border)
+
+            HStack {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Własny shader").foregroundStyle(Theme.Colors.textPrimary)
+                        Text(controller.shaders.shader(id: store.settings.customShaderID)?.name ?? String(localized: "Nie wybrano"))
+                            .font(.caption)
+                            .foregroundStyle(Theme.Colors.textSecondary)
+                    }
+                } icon: {
+                    Image(systemName: "chevron.left.forwardslash.chevron.right").foregroundStyle(Theme.accentGradient)
+                }
+                Spacer()
+                if !controller.shaders.shaders.isEmpty {
+                    Picker("Shader", selection: Binding(
+                        get: { store.settings.customShaderID ?? "" },
+                        set: { id in
+                            store.settings.customShaderID = id.isEmpty ? nil : id
+                            if !id.isEmpty { store.settings.wallpaperStyle = .customShader; store.settings.wallpaperEnabled = true }
+                        }
+                    )) {
+                        Text("—").tag("")
+                        ForEach(controller.shaders.shaders) { Text($0.name).tag($0.id) }
+                    }
+                    .labelsHidden()
+                    .frame(width: 160)
+                }
+            }
+            HStack {
+                Button {
+                    openWindow(id: LumenApp.shaderEditorID)
+                    NSApp.activate(ignoringOtherApps: true)
+                } label: {
+                    Label("Edytor shaderów", systemImage: "curlybraces")
+                }
+                Button {
+                    openWindow(id: LumenApp.galleryID)
+                    NSApp.activate(ignoringOtherApps: true)
+                } label: {
+                    Label("Galeria stylów", systemImage: "square.grid.2x2")
+                }
+                Spacer()
+            }
+            Text("Pisz shadery Metal z podglądem na żywo albo pobierz gotowe z galerii (łączy się z GitHubem tylko po jej otwarciu).")
+                .font(.caption)
+                .foregroundStyle(Theme.Colors.textSecondary)
+        }
+        .card()
+    }
+
+    private func pickVideo() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.movie, .gif]
+        panel.allowsMultipleSelection = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        controller.store.settings.videoPath = url.path
+        controller.store.settings.wallpaperStyle = .video
+        controller.store.settings.wallpaperEnabled = true
     }
 }

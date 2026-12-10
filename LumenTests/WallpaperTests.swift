@@ -86,12 +86,14 @@ final class NewStylesTests: XCTestCase {
     }
 
     func testEveryStyleHasTitleAndSymbol() {
-        XCTAssertEqual(WallpaperStyle.allCases.count, 6)
+        XCTAssertEqual(WallpaperStyle.allCases.count, 15)
+        XCTAssertEqual(WallpaperStyle.builtIn.count, 13)
         for style in WallpaperStyle.allCases {
             XCTAssertFalse(style.title.isEmpty)
             XCTAssertFalse(style.symbol.isEmpty)
         }
-        XCTAssertEqual(WallpaperStyle.allCases.filter { $0.shaderFragment != nil }, [.nebula, .aurora, .waves])
+        XCTAssertEqual(WallpaperStyle.allCases.filter { $0.shaderFragment != nil },
+                       [.nebula, .aurora, .waves, .matrix, .blackHole, .lava, .pixelOcean, .galaxy, .synthwave])
     }
 
     func testCaveIsDeterministicAndSpread() {

@@ -103,10 +103,10 @@ struct SaverOptionsView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Lumen — wygaszacz ekranu").font(.headline)
             Picker("Styl", selection: $style) {
-                ForEach(WallpaperStyle.allCases) { Text($0.title).tag($0) }
+                ForEach(WallpaperStyle.builtIn) { Text($0.title).tag($0) }
             }
             Picker("Kolory", selection: $palette) {
-                ForEach(GlowPalette.allCases) { Text($0.title).tag($0) }
+                ForEach(GlowPalette.presets) { Text($0.title).tag($0) }
             }
             Spacer()
             HStack {

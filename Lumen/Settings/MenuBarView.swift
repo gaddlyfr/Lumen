@@ -26,7 +26,9 @@ struct MenuBarView: View {
                 }
                 .toggleStyle(.switch)
                 if store.settings.wallpaperEnabled {
-                    StylePicker(selection: $store.settings.wallpaperStyle)
+                    StylePicker(selection: $store.settings.wallpaperStyle,
+                                hasVideo: store.settings.videoPath != nil,
+                                hasShader: controller.shaders.shader(id: store.settings.customShaderID) != nil)
                     PalettePicker(selection: $store.settings.wallpaperPalette)
                     if controller.wallpaper.model.globallyPaused {
                         Label("Wstrzymana — bateria, tryb niskiego zużycia energii lub uśpiony ekran", systemImage: "pause.circle")

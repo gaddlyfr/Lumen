@@ -4,6 +4,7 @@ import SwiftUI
 /// Tapeta renderowana shaderem Metal (mgławica, zorza, fale). Shader kompilowany w trakcie działania (bez Metal Toolchain w Xcode).
 struct NebulaMetalView: NSViewRepresentable {
     var fragment = "nebulaFragment"
+    var source = NebulaShader.source
     let palette: GlowPalette
     let speed: Double
     let density: Double
@@ -11,7 +12,7 @@ struct NebulaMetalView: NSViewRepresentable {
     let isPaused: Bool
 
     func makeCoordinator() -> NebulaRenderer? {
-        NebulaRenderer(fragment: fragment)
+        NebulaRenderer(fragment: fragment, source: source)
     }
 
     func makeNSView(context: Context) -> NSView {
@@ -103,9 +104,10 @@ final class NebulaRenderer: NSObject, MTKViewDelegate {
     var needsInitialFrame = true
 
     /// - Parameter fragment: nazwa funkcji fragmentu w `NebulaShader.source` (mgławica, zorza, fale).
-    init?(fragment fragmentName: String = "nebulaFragment", device: MTLDevice? = MTLCreateSystemDefaultDevice()) {
+    init?(fragment fragmentName: String = "nebulaFragment", source: String = NebulaShader.source,
+          device: MTLDevice? = MTLCreateSystemDefaultDevice()) {
         guard let device, let queue = device.makeCommandQueue(),
-              let library = try? device.makeLibrary(source: NebulaShader.source, options: nil),
+              let library = NebulaRenderer.cachedLibrary(source: source, device: device),
               let vertex = library.makeFunction(name: "nebulaVertex"),
               let fragment = library.makeFunction(name: fragmentName) else { return nil }
         let descriptor = MTLRenderPipelineDescriptor()
@@ -118,6 +120,34 @@ final class NebulaRenderer: NSObject, MTKViewDelegate {
         self.pipeline = pipeline
         // Losowy punkt startowy — każde uruchomienie wygląda trochę inaczej.
         time = Double.random(in: 0...500)
+    }
+
+    /// Biblioteki Metal kompilujemy raz na źródło (kompilacja wbudowanych stylów trwa chwilę).
+    nonisolated(unsafe) private static var libraries: [Int: MTLLibrary] = [:]
+    private static let lock = NSLock()
+
+    static func cachedLibrary(source: String, device: MTLDevice) -> MTLLibrary? {
+        lock.lock(); defer { lock.unlock() }
+        let key = source.hashValue
+        if let library = libraries[key] { return library }
+        guard let library = try? device.makeLibrary(source: source, options: nil) else { return nil }
+        if libraries.count > 16 { libraries.removeAll() }
+        libraries[key] = library
+        return library
+    }
+
+    /// Kompiluje źródło i zwraca błąd kompilatora (dla edytora shaderów); nil = OK.
+    static func compileError(source: String, fragment: String, device: MTLDevice? = MTLCreateSystemDefaultDevice()) -> String? {
+        guard let device else { return String(localized: "Brak karty graficznej z obsługą Metal.") }
+        do {
+            let library = try device.makeLibrary(source: source, options: nil)
+            guard library.makeFunction(name: fragment) != nil else {
+                return String(localized: "Brak funkcji „\(fragment)”. Shader musi ją zawierać.")
+            }
+            return nil
+        } catch {
+            return error.localizedDescription
+        }
     }
 
     func resetClock() {
@@ -173,7 +203,14 @@ extension GlowPalette {
 
 /// Źródło shadera: zawirowany szum fraktalny (fBm) w kolorach palety + migoczące gwiazdy i winieta.
 enum NebulaShader {
-    static let source = """
+    /// Pełne źródło wbudowanych stylów.
+    static let source = prelude + builtInStyles + extraStyles
+
+    /// Źródło dla własnego shadera: wspólny początek + kod użytkownika.
+    static func customSource(_ userCode: String) -> String { prelude + "\n" + userCode }
+
+    /// Wspólny początek: nagłówek, `Uniforms`, wierzchołki i funkcje szumu (hash21, valueNoise, fbm).
+    static let prelude = """
     #include <metal_stdlib>
     using namespace metal;
 
@@ -224,6 +261,9 @@ enum NebulaShader {
         return value;
     }
 
+    """
+
+    static let builtInStyles = """
     fragment float4 nebulaFragment(VertexOut in [[stage_in]], constant Uniforms& u [[buffer(0)]]) {
         float2 position = in.position.xy;
         float2 uv = position / max(u.size.y, 1.0);

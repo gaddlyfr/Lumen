@@ -9,6 +9,8 @@ final class WallpaperModel {
     var globallyPaused = false
     /// Ekrany, których okno tapety jest całkowicie zasłonięte (np. aplikacja pełnoekranowa).
     var occludedScreens: Set<CGDirectDisplayID> = []
+    /// Źródło wybranego własnego shadera (ustawiane przez AppController).
+    var customShaderSource: String?
 
     func isPaused(on display: CGDirectDisplayID) -> Bool {
         globallyPaused || occludedScreens.contains(display)
@@ -119,7 +121,9 @@ private struct WallpaperHost: View {
             speed: settings.speed,
             density: settings.density,
             frameRate: settings.frameRate,
-            isPaused: model.isPaused(on: display)
+            isPaused: model.isPaused(on: display),
+            videoURL: settings.videoPath.map { URL(fileURLWithPath: $0) },
+            customShaderSource: model.customShaderSource
         )
         .transition(.opacity)
         .animation(.easeInOut(duration: 0.6), value: settings.wallpaperStyle)

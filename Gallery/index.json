@@ -1,0 +1,6 @@
+[
+  {"id": "plasma", "name": "Plazma", "author": "Gaddly", "description": "Klasyczny efekt plazmy z demosceny.", "file": "plasma.metal"},
+  {"id": "tunnel", "name": "Tunel", "author": "Gaddly", "description": "Lot przez świecący tunel z pierścieni.", "file": "tunnel.metal"},
+  {"id": "hypnosis", "name": "Hipnoza", "author": "Gaddly", "description": "Powoli obracająca się spirala.", "file": "hypnosis.metal"},
+  {"id": "fireflies", "name": "Świetliki", "author": "Gaddly", "description": "Punkty światła krążące nad łąką.", "file": "fireflies.metal"}
+]

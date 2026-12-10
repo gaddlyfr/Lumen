@@ -11,6 +11,7 @@ final class AppController {
     var launchAtLogin = SMAppService.mainApp.status == .enabled
     var errorMessage: String?
     let updates = UpdateChecker(repository: "Lumen")
+    let shaders = ShaderLibrary()
 
     /// Uruchomienie jako host testów — nie pokazujemy tapety.
     static var isRunningTests: Bool {
@@ -22,6 +23,7 @@ final class AppController {
         self.store = store ?? SettingsStore()
         wallpaper = WallpaperController()
         self.store.onChange = { [weak self] settings in self?.apply(settings) }
+        GlowPalette.customColors = (self.store.settings.customPrimary, self.store.settings.customSecondary)
         if !Self.isRunningTests {
             apply(self.store.settings)
             updates.startAutomaticChecks()
@@ -29,7 +31,14 @@ final class AppController {
     }
 
     func apply(_ settings: GlowSettings) {
+        GlowPalette.customColors = (settings.customPrimary, settings.customSecondary)
+        wallpaper.model.customShaderSource = shaders.shader(id: settings.customShaderID)?.source
         wallpaper.apply(settings)
+    }
+
+    /// Po zapisaniu shadera w edytorze — odświeża tapetę, jeśli to ten wybrany.
+    func shadersChanged() {
+        apply(store.settings)
     }
 
     func setLaunchAtLogin(_ enabled: Bool) {

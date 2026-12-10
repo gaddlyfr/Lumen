@@ -2,6 +2,9 @@ import SwiftUI
 
 @main
 struct LumenApp: App {
+    static let shaderEditorID = "shader-editor"
+    static let galleryID = "gallery"
+
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var controller = AppController()
 
@@ -22,6 +25,20 @@ struct LumenApp: App {
                 .preferredColorScheme(.dark)
         }
         .windowResizability(.contentSize)
+
+        Window("Edytor shaderów", id: Self.shaderEditorID) {
+            ShaderEditorView()
+                .environment(controller)
+                .preferredColorScheme(.dark)
+        }
+        .defaultSize(width: 1100, height: 680)
+
+        Window("Galeria stylów", id: Self.galleryID) {
+            GalleryView()
+                .environment(controller)
+                .preferredColorScheme(.dark)
+        }
+        .defaultSize(width: 900, height: 640)
     }
 }
 

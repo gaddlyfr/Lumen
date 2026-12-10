@@ -2,6 +2,8 @@ import Foundation
 
 enum WallpaperStyle: String, CaseIterable, Codable, Identifiable, Sendable {
     case nebula, aurora, waves, crystals, cave, constellation
+    case matrix, blackHole, lava, pixelOcean, galaxy, synthwave, particleClock
+    case video, customShader
 
     var id: String { rawValue }
 
@@ -13,6 +15,15 @@ enum WallpaperStyle: String, CaseIterable, Codable, Identifiable, Sendable {
         case .crystals: String(localized: "Kryształy")
         case .cave: String(localized: "Kryształowa jaskinia")
         case .constellation: String(localized: "Konstelacja")
+        case .matrix: String(localized: "Deszcz kodu")
+        case .blackHole: String(localized: "Czarna dziura")
+        case .lava: String(localized: "Lampa lawa")
+        case .pixelOcean: String(localized: "Pikselowy ocean")
+        case .galaxy: String(localized: "Galaktyka")
+        case .synthwave: String(localized: "Synthwave")
+        case .particleClock: String(localized: "Zegar z cząsteczek")
+        case .video: String(localized: "Własne wideo")
+        case .customShader: String(localized: "Własny shader")
         }
     }
 
@@ -24,6 +35,15 @@ enum WallpaperStyle: String, CaseIterable, Codable, Identifiable, Sendable {
         case .crystals: "diamond.fill"
         case .cave: "mountain.2.fill"
         case .constellation: "point.3.connected.trianglepath.dotted"
+        case .matrix: "chevron.left.forwardslash.chevron.right"
+        case .blackHole: "circle.circle.fill"
+        case .lava: "drop.fill"
+        case .pixelOcean: "square.grid.3x3.fill"
+        case .galaxy: "hurricane"
+        case .synthwave: "sun.horizon.fill"
+        case .particleClock: "clock.fill"
+        case .video: "film"
+        case .customShader: "wand.and.stars"
         }
     }
 
@@ -33,9 +53,18 @@ enum WallpaperStyle: String, CaseIterable, Codable, Identifiable, Sendable {
         case .nebula: "nebulaFragment"
         case .aurora: "auroraFragment"
         case .waves: "wavesFragment"
-        case .crystals, .cave, .constellation: nil
+        case .matrix: "matrixFragment"
+        case .blackHole: "blackHoleFragment"
+        case .lava: "lavaFragment"
+        case .pixelOcean: "pixelOceanFragment"
+        case .galaxy: "galaxyFragment"
+        case .synthwave: "synthwaveFragment"
+        case .crystals, .cave, .constellation, .particleClock, .video, .customShader: nil
         }
     }
+
+    /// Style wbudowane (bez własnego wideo i shadera, które wymagają pliku).
+    static var builtIn: [WallpaperStyle] { allCases.filter { $0 != .video && $0 != .customShader } }
 }
 
 /// Ustawienia tapety Lumen (zapisywane w UserDefaults jako JSON). Nieznane klucze ze starszych wersji są pomijane.
@@ -49,6 +78,13 @@ struct GlowSettings: Codable, Equatable, Sendable {
     var frameRate: Int = 30
     /// Tryb niskiego zużycia energii wstrzymuje tapetę zawsze; to ustawienie dodatkowo wstrzymuje ją na baterii.
     var pauseOnBattery = false
+    // Własne kolory (1.3.0)
+    var customPrimary: UInt32 = 0xB79CFF
+    var customSecondary: UInt32 = 0x6A3CF0
+    var savedPalettes: [CustomPalette] = []
+    // Własne wideo/GIF i własny shader (1.3.0)
+    var videoPath: String?
+    var customShaderID: String?
 
     static let frameRates = [15, 30, 60]
 
@@ -65,5 +101,10 @@ struct GlowSettings: Codable, Equatable, Sendable {
         density = try c.decodeIfPresent(Double.self, forKey: .density) ?? d.density
         frameRate = try c.decodeIfPresent(Int.self, forKey: .frameRate) ?? d.frameRate
         pauseOnBattery = try c.decodeIfPresent(Bool.self, forKey: .pauseOnBattery) ?? d.pauseOnBattery
+        customPrimary = try c.decodeIfPresent(UInt32.self, forKey: .customPrimary) ?? d.customPrimary
+        customSecondary = try c.decodeIfPresent(UInt32.self, forKey: .customSecondary) ?? d.customSecondary
+        savedPalettes = (try? c.decodeIfPresent([CustomPalette].self, forKey: .savedPalettes)) ?? []
+        videoPath = try c.decodeIfPresent(String.self, forKey: .videoPath)
+        customShaderID = try c.decodeIfPresent(String.self, forKey: .customShaderID)
     }
 }

@@ -6,7 +6,7 @@ struct PalettePicker: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.s) {
-            ForEach(GlowPalette.allCases) { palette in
+            ForEach(GlowPalette.presets + [.custom]) { palette in
                 Button {
                     withAnimation(Theme.spring) { selection = palette }
                 } label: {
@@ -30,24 +30,23 @@ struct PalettePicker: View {
     }
 }
 
-/// Wybór stylu tapety (ikony).
+/// Wybór stylu tapety (lista z ikonami). Własne wideo i shader pojawiają się, gdy są ustawione.
 struct StylePicker: View {
     @Binding var selection: WallpaperStyle
+    var hasVideo = false
+    var hasShader = false
+
+    private var styles: [WallpaperStyle] {
+        WallpaperStyle.builtIn + (hasVideo ? [.video] : []) + (hasShader ? [.customShader] : [])
+    }
 
     var body: some View {
         Picker("Styl", selection: $selection) {
-            ForEach(WallpaperStyle.allCases) { style in
-                Image(systemName: style.symbol)
-                    .help(Text(style.title))
-                    .accessibilityLabel(Text(style.title))
-                    .tag(style)
+            ForEach(styles) { style in
+                Label(style.title, systemImage: style.symbol).tag(style)
             }
         }
-        .pickerStyle(.segmented)
-        .labelsHidden()
-        Text(selection.title)
-            .font(.caption)
-            .foregroundStyle(Theme.Colors.textSecondary)
+        .pickerStyle(.menu)
     }
 }
 
