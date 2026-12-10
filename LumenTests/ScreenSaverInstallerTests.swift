@@ -26,6 +26,33 @@ final class ScreenSaverInstallerTests: XCTestCase {
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: installer.destinationDirectory.path).filter { !$0.hasPrefix(".") }, ["Lumen.saver"])
     }
 
+    /// Po podmianie wygaszacza w tej samej sesji wersja ma być nowa, nawet gdy stara była już odczytana
+    /// (Bundle(url:) trzyma ją w pamięci — wtedy zostawał przycisk „Zaktualizuj”).
+    func testInstalledVersionIsFreshAfterUpdateInSameSession() throws {
+        let base = FileManager.default.temporaryDirectory.appending(path: "SaverTests-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: base) }
+        func makeSaver(_ version: String) throws -> URL {
+            let saver = base.appending(path: "src-\(version)/Lumen.saver")
+            try FileManager.default.createDirectory(at: saver.appending(path: "Contents"), withIntermediateDirectories: true)
+            let plist: [String: Any] = ["CFBundleIdentifier": "com.local.lumen.saver", "CFBundleShortVersionString": version,
+                                        "CFBundlePackageType": "BNDL"]
+            try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
+                .write(to: saver.appending(path: "Contents/Info.plist"))
+            return saver
+        }
+        let destination = base.appending(path: "Screen Savers")
+        let old = ScreenSaverInstaller(bundled: try makeSaver("1.0.0"), destinationDirectory: destination)
+        try old.install()
+        _ = Bundle(url: old.installedURL)?.infoDictionary // wcześniejszy odczyt w tej samej sesji
+        XCTAssertEqual(old.installedVersion, "1.0.0")
+
+        let new = ScreenSaverInstaller(bundled: try makeSaver("1.1.0"), destinationDirectory: destination)
+        XCTAssertTrue(new.needsUpdate)
+        try new.install()
+        XCTAssertEqual(new.installedVersion, "1.1.0")
+        XCTAssertFalse(new.needsUpdate)
+    }
+
     func testMissingBundleReportsError() {
         let installer = ScreenSaverInstaller(bundled: URL(fileURLWithPath: "/nonexistent/Lumen.saver"),
                                              destinationDirectory: FileManager.default.temporaryDirectory)

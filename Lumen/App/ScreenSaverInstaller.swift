@@ -13,12 +13,18 @@ struct ScreenSaverInstaller {
     var isInstalled: Bool { FileManager.default.fileExists(atPath: installedURL.path) }
 
     /// Wersja zainstalowanego wygaszacza (nil = brak).
-    var installedVersion: String? {
-        Bundle(url: installedURL)?.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
-    }
+    var installedVersion: String? { Self.shortVersion(of: installedURL) }
 
-    var bundledVersion: String? {
-        bundled.flatMap { Bundle(url: $0)?.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String }
+    var bundledVersion: String? { bundled.flatMap(Self.shortVersion(of:)) }
+
+    /// Wersja prosto z `Contents/Info.plist`. Nie przez `Bundle(url:)`: system trzyma obiekt `Bundle`
+    /// dla ścieżki do końca działania procesu, więc po podmianie wygaszacza zwracałby starą wersję
+    /// (w ustawieniach zostawał wtedy przycisk „Zaktualizuj”).
+    static func shortVersion(of bundleURL: URL) -> String? {
+        guard let data = try? Data(contentsOf: bundleURL.appending(path: "Contents/Info.plist")),
+              let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any]
+        else { return nil }
+        return plist["CFBundleShortVersionString"] as? String
     }
 
     var needsUpdate: Bool {
