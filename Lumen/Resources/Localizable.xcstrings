@@ -201,6 +201,16 @@
         }
       }
     },
+    "Instalowanie…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installing…"
+          }
+        }
+      }
+    },
     "Jasny": {
       "localizations": {
         "en": {
@@ -422,6 +432,16 @@
         }
       }
     },
+    "Nie udało się podmienić aplikacji: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't replace the app: %@"
+          }
+        }
+      }
+    },
     "Nie udało się sprawdzić aktualizacji.": {
       "localizations": {
         "en": {
@@ -502,6 +522,36 @@
         }
       }
     },
+    "Paczka ma inną wersję (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The package has a different version (%@)."
+          }
+        }
+      }
+    },
+    "Paczka nie pochodzi z GitHuba.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The package isn't from GitHub."
+          }
+        }
+      }
+    },
+    "Paczka zawiera inną aplikację (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The package contains a different app (%@)."
+          }
+        }
+      }
+    },
     "Pikselowy ocean": {
       "localizations": {
         "en": {
@@ -518,6 +568,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Write Metal shaders with a live preview or download ready ones from the gallery (connects to GitHub only when you open it)."
+          }
+        }
+      }
+    },
+    "Pobieranie…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading…"
           }
         }
       }
@@ -542,12 +602,42 @@
         }
       }
     },
+    "Pobierze nową wersję, podmieni aplikację i uruchomi ją ponownie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads the new version, replaces the app and relaunches it"
+          }
+        }
+      }
+    },
     "Podgląd na żywo · paleta i prędkość z ustawień": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Live preview · palette and speed from settings"
+          }
+        }
+      }
+    },
+    "Podpis aplikacji w paczce jest nieprawidłowy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app signature in the package is invalid."
+          }
+        }
+      }
+    },
+    "Ponowne uruchamianie…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relaunching…"
           }
         }
       }
@@ -652,12 +742,33 @@
         }
       }
     },
+    "Sprawdzanie łączy się tylko z publicznym API GitHuba. Aktualizacja instaluje się dopiero po kliknięciu „Zainstaluj” — stara wersja trafia do Kosza.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking only connects to GitHub's public API. An update installs only when you click “Install” — the old version goes to the Trash."
+          }
+        }
+      }
+    },
     "Sprawdzanie łączy się tylko z publicznym API GitHuba; nic nie jest pobierane ani instalowane samo.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Checking only contacts GitHub's public API; nothing is downloaded or installed automatically."
+          }
+        }
+      }
+    },
+    "Sprawdzanie…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifying…"
           }
         }
       }
@@ -808,6 +919,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The screen saver is missing from the app. Download Lumen again."
+          }
+        }
+      }
+    },
+    "W paczce nie ma aplikacji.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The package contains no app."
           }
         }
       }
@@ -988,6 +1109,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Install"
+          }
+        }
+      }
+    },
+    "Zainstaluj %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install %@"
           }
         }
       }
