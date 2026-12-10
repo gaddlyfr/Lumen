@@ -26,6 +26,9 @@ final class AppController {
         GlowPalette.customColors = (self.store.settings.customPrimary, self.store.settings.customSecondary)
         if !Self.isRunningTests {
             apply(self.store.settings)
+            // Po aktualizacji aplikacji wygaszacz (osobna kopia w ~/Library/Screen Savers) też dostaje nową wersję.
+            let saver = ScreenSaverInstaller()
+            if saver.isInstalled && saver.needsUpdate { try? saver.install() }
             updates.startAutomaticChecks()
         }
     }
