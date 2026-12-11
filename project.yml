@@ -56,6 +56,7 @@ targets:
           - "PowerMonitor.swift"
           - "DesktopInteraction.swift"
           - "AudioReaction.swift"
+          - "WallpaperFrameExporter.swift"
       - path: Lumen/Settings/GlowPalette.swift
       - path: Lumen/Shaders/ShaderLibrary.swift
       - path: Lumen/Settings/GlowSettings.swift

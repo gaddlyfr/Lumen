@@ -1,8 +1,10 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct AutomationSettingsView: View {
     @Environment(AppController.self) private var controller
     @State private var profileName = ""
+    @State private var transferError: String?
 
     var body: some View {
         @Bindable var store = controller.store
@@ -26,6 +28,8 @@ struct AutomationSettingsView: View {
             Text("Profile zapisują wbudowany styl, kolory, prędkość i gęstość.")
                 .font(.caption).foregroundStyle(Theme.Colors.textSecondary)
             profileRows(profiles, store: store)
+            Button("Importuj profil…") { importProfile() }
+            if let transferError { Text(transferError).font(.caption) }
             Divider()
             ForEach(NSScreen.screens, id: \.profileKey) { screen in
                 Picker(screen.localizedName, selection: config.displays[screen.profileKey]) {
@@ -73,11 +77,41 @@ struct AutomationSettingsView: View {
                     settings.wallpaperEnabled = true
                     store.settings = settings
                 }
+                Button { exportProfile(profile) } label: {
+                    Image(systemName: "square.and.arrow.up").accessibilityLabel("Eksportuj profil")
+                }
                 Button(role: .destructive) { store.settings.automation.remove(profile.id) } label: {
                     Image(systemName: "minus.circle")
                         .accessibilityLabel("Usuń profil")
                 }
             }
+        }
+    }
+
+    private func importProfile() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.json]
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        transferError = nil
+        do {
+            controller.store.settings.automation.profiles.append(try WallpaperLibrary.readProfile(url))
+        } catch {
+            transferError = error.localizedDescription
+        }
+    }
+
+    private func exportProfile(_ profile: WallpaperProfile) {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.json]
+        panel.nameFieldStringValue = "Lumen-profile.json"
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        transferError = nil
+        do {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+            try encoder.encode(profile).write(to: url, options: .atomic)
+        } catch {
+            transferError = error.localizedDescription
         }
     }
 

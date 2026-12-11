@@ -29,6 +29,7 @@ struct SettingsView: View {
                 AutomationSettingsView()
                 DesktopSettingsView()
                 CustomContentSection()
+                WallpaperExportView()
                 saverSection
                 generalSection(store: store)
             }
@@ -274,7 +275,8 @@ struct CustomContentSection: View {
     @Environment(AppController.self) private var controller
     @Environment(\.openWindow) private var openWindow
     @State private var checkingVideo = false
-    @State private var invalidVideo = false
+    @State private var videoError: String?
+    @State private var mediaFiles: [URL] = []
 
     var body: some View {
         @Bindable var store = controller.store
@@ -302,8 +304,16 @@ struct CustomContentSection: View {
                     }
                     .disabled(store.settings.wallpaperStyle == .video)
                 }
-                Button("Wybierz plik…") { pickVideo() }
+                Button("Dodaj do biblioteki…") { pickVideo() }
                     .disabled(checkingVideo)
+            }
+            if !mediaFiles.isEmpty {
+                Menu("Wybierz z biblioteki") {
+                    ForEach(mediaFiles, id: \.self) { url in
+                        Button(url.lastPathComponent) { selectVideo(url) }
+                    }
+                }
+                .disabled(checkingVideo)
             }
             if store.settings.videoPath != nil && store.settings.availableVideoURL == nil {
                 Label("Plik tapety jest niedostępny. Wybierz go ponownie.", systemImage: "exclamationmark.triangle")
@@ -363,10 +373,14 @@ struct CustomContentSection: View {
                 .foregroundStyle(Theme.Colors.textSecondary)
         }
         .card()
-        .alert("Nie można odtworzyć pliku tapety", isPresented: $invalidVideo) {
-            Button("OK", role: .cancel) {}
+        .onAppear { mediaFiles = WallpaperLibrary().files }
+        .alert("Nie można odtworzyć pliku tapety", isPresented: Binding(
+            get: { videoError != nil },
+            set: { if !$0 { videoError = nil } }
+        )) {
+            Button("OK", role: .cancel) { videoError = nil }
         } message: {
-            Text("Wybierz działające wideo lub plik GIF.")
+            Text(videoError ?? "")
         }
     }
 
@@ -375,18 +389,26 @@ struct CustomContentSection: View {
         panel.allowedContentTypes = [.movie, .gif]
         panel.allowsMultipleSelection = false
         guard panel.runModal() == .OK, let url = panel.url else { return }
+        selectVideo(url)
+    }
+
+    private func selectVideo(_ url: URL) {
         checkingVideo = true
         Task {
             defer { checkingVideo = false }
-            guard (try? await VideoWallpaperView.canPlay(url)) == true else {
-                invalidVideo = true
-                return
+            do {
+                let library = WallpaperLibrary()
+                let selected = try await library.importMedia(url)
+                mediaFiles = library.files
+                var settings = controller.store.settings
+                settings.videoPath = selected.path
+                settings.wallpaperStyle = .video
+                settings.wallpaperEnabled = true
+                settings.automation.mode = .off
+                controller.store.settings = settings
+            } catch {
+                videoError = error.localizedDescription
             }
-            var settings = controller.store.settings
-            settings.videoPath = url.path
-            settings.wallpaperStyle = .video
-            settings.wallpaperEnabled = true
-            controller.store.settings = settings
         }
     }
 }
