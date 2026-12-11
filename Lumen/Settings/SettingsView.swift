@@ -63,7 +63,7 @@ struct SettingsView: View {
                                     speed: settings.speed,
                                     density: settings.density,
                                     frameRate: 15,
-                                    isPaused: !settings.wallpaperEnabled
+                                    isPaused: !settings.wallpaperEnabled || settings.wallpaperStyle != style || controller.wallpaper.model.globallyPaused
                                 )
                                 .frame(height: 90)
                                 .clipShape(RoundedRectangle(cornerRadius: 10))

@@ -14,6 +14,7 @@ final class PowerMonitor {
     @ObservationIgnored var onChange: (() -> Void)?
 
     func start() {
+        guard timer == nil else { return }
         refresh()
         let timer = Timer(timeInterval: 15, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.refresh() }
@@ -25,6 +26,13 @@ final class PowerMonitor {
         ) { [weak self] _ in
             MainActor.assumeIsolated { self?.refresh() }
         }
+    }
+
+    func stop() {
+        timer?.invalidate()
+        timer = nil
+        if let observer { NotificationCenter.default.removeObserver(observer) }
+        observer = nil
     }
 
     func refresh() {

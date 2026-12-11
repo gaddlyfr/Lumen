@@ -30,8 +30,7 @@ final class LumenSaverView: ScreenSaverView {
         stopObserver = DistributedNotificationCenter.default().addObserver(
             forName: Notification.Name("com.apple.screensaver.willstop"), object: nil, queue: .main
         ) { [weak self] _ in
-            self?.hostingView?.removeFromSuperview()
-            self?.hostingView = nil
+            self?.removeContent()
         }
     }
 
@@ -42,8 +41,13 @@ final class LumenSaverView: ScreenSaverView {
         if let stopObserver { DistributedNotificationCenter.default().removeObserver(stopObserver) }
     }
 
-    private func rebuildContent() {
+    private func removeContent() {
         hostingView?.removeFromSuperview()
+        hostingView = nil
+    }
+
+    private func rebuildContent() {
+        removeContent()
         let view = WallpaperView(style: style, palette: palette, speed: 1, density: 0.6, frameRate: isPreview ? 15 : 30, isPaused: false)
         let hosting = NSHostingView(rootView: AnyView(view))
         hosting.frame = bounds
@@ -59,6 +63,7 @@ final class LumenSaverView: ScreenSaverView {
 
     override func stopAnimation() {
         super.stopAnimation()
+        removeContent()
     }
 
     override func animateOneFrame() {

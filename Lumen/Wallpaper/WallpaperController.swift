@@ -64,6 +64,8 @@ final class WallpaperController {
     func stop() {
         guard isRunning else { return }
         isRunning = false
+        power.stop()
+        screensAsleep = false
         observers.forEach { $0.0.removeObserver($0.1) }
         observers = []
         removeWindows()
