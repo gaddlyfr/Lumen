@@ -1,66 +1,6 @@
 {
   "sourceLanguage": "pl",
   "strings": {
-    "Przenieść Lumen do Aplikacji?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Move Lumen to Applications?"
-          }
-        }
-      }
-    },
-    "Aplikacja uruchomi się ponownie z folderu Aplikacje. Jeśli jest już tam zainstalowana, otworzy się istniejąca kopia.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The app will reopen from Applications. If it is already installed there, the existing copy will open."
-          }
-        }
-      }
-    },
-    "Przenieś do Aplikacji": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Move to Applications"
-          }
-        }
-      }
-    },
-    "Nie teraz": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not Now"
-          }
-        }
-      }
-    },
-    "Nie pytaj więcej": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Don’t Ask Again"
-          }
-        }
-      }
-    },
-    "Nie udało się przenieść aplikacji": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could Not Move the App"
-          }
-        }
-      }
-    },
     "%lld kl./s": {
       "localizations": {
         "en": {
@@ -87,6 +27,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Aplikacja uruchomi się ponownie z folderu Aplikacje. Jeśli jest już tam zainstalowana, otworzy się istniejąca kopia.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app will reopen from Applications. If it is already installed there, the existing copy will open."
           }
         }
       }
@@ -482,6 +432,26 @@
         }
       }
     },
+    "Nie pytaj więcej": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don’t Ask Again"
+          }
+        }
+      }
+    },
+    "Nie teraz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Now"
+          }
+        }
+      }
+    },
     "Nie udało się pobrać galerii. Sprawdź połączenie z internetem.": {
       "localizations": {
         "en": {
@@ -508,6 +478,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't replace the app: %@"
+          }
+        }
+      }
+    },
+    "Nie udało się przenieść aplikacji": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could Not Move the App"
           }
         }
       }
@@ -718,6 +698,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Relaunching…"
+          }
+        }
+      }
+    },
+    "Przenieś do Aplikacji": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Applications"
+          }
+        }
+      }
+    },
+    "Przenieść Lumen do Aplikacji?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Lumen to Applications?"
           }
         }
       }
