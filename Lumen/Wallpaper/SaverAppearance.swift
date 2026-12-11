@@ -40,14 +40,15 @@ struct SaverAppearance: Equatable {
 
 struct SaverAppearanceFields: View {
     @Binding var appearance: SaverAppearance
+    var bundle: Bundle = .main
 
     var body: some View {
-        Picker("Styl", selection: $appearance.style) {
-            ForEach(WallpaperStyle.builtIn) { Text($0.title).tag($0) }
+        Picker(String(localized: "Styl", bundle: bundle), selection: $appearance.style) {
+            ForEach(WallpaperStyle.builtIn) { Text($0.title(in: bundle)).tag($0) }
         }
-        Picker("Kolory", selection: $appearance.palette) {
-            ForEach(GlowPalette.presets) { Text($0.title).tag($0) }
+        Picker(String(localized: "Kolory", bundle: bundle), selection: $appearance.palette) {
+            ForEach(GlowPalette.presets) { Text($0.title, bundle: bundle).tag($0) }
         }
-        Toggle("Pokaż godzinę na wygaszaczu", isOn: $appearance.showClock)
+        Toggle(String(localized: "Pokaż godzinę na wygaszaczu", bundle: bundle), isOn: $appearance.showClock)
     }
 }

@@ -11,12 +11,92 @@
         }
       }
     },
+    "%lld min": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      }
+    },
+    "%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        }
+      }
+    },
+    "1920 px": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1920 px"
+          }
+        }
+      }
+    },
+    "3840 px": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3840 px"
+          }
+        }
+      }
+    },
+    "6144 px": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6144 px"
+          }
+        }
+      }
+    },
+    "Aby wstrzymywać animację w trybie skupienia, dodaj filtr Lumena w Ustawieniach systemowych.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To pause animation during Focus, add the Lumen filter in System Settings."
+          }
+        }
+      }
+    },
     "Ametyst": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Amethyst"
+          }
+        }
+      }
+    },
+    "Animacja tapety Lumena": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumen Wallpaper Animation"
+          }
+        }
+      }
+    },
+    "Animacja wstrzymana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animation Paused"
           }
         }
       }
@@ -37,6 +117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The app will reopen from Applications. If it is already installed there, the existing copy will open."
+          }
+        }
+      }
+    },
+    "Brak aktywnego źródła dźwięku.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No active audio source."
           }
         }
       }
@@ -81,12 +171,52 @@
         }
       }
     },
+    "Czas w minutach": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration in Minutes"
+          }
+        }
+      }
+    },
+    "Data na tapecie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date on Wallpaper"
+          }
+        }
+      }
+    },
     "Deszcz kodu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Code rain"
+          }
+        }
+      }
+    },
+    "Dodaj do biblioteki…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to Library…"
+          }
+        }
+      }
+    },
+    "Dodaj godzinę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Time"
           }
         }
       }
@@ -121,6 +251,36 @@
         }
       }
     },
+    "Dłuższa krawędź": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longest Edge"
+          }
+        }
+      }
+    },
+    "Dźwięk jest niedostępny: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio is unavailable: %@"
+          }
+        }
+      }
+    },
+    "Dźwięk systemu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Audio"
+          }
+        }
+      }
+    },
     "Edytor shaderów": {
       "localizations": {
         "en": {
@@ -137,6 +297,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Edit"
+          }
+        }
+      }
+    },
+    "Eksport tapety": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Wallpaper"
+          }
+        }
+      }
+    },
+    "Eksportuj profil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Profile"
+          }
+        }
+      }
+    },
+    "Fala po kliknięciu w pulpit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripple on Desktop Click"
           }
         }
       }
@@ -191,6 +381,16 @@
         }
       }
     },
+    "Godzina": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
     "Gotowe — wybierz Lumen w ustawieniach wygaszacza.": {
       "localizations": {
         "en": {
@@ -211,6 +411,36 @@
         }
       }
     },
+    "Główny": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main"
+          }
+        }
+      }
+    },
+    "Harmonogram": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schedule"
+          }
+        }
+      }
+    },
+    "Importuj profil…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Profile…"
+          }
+        }
+      }
+    },
     "Instalowanie…": {
       "localizations": {
         "en": {
@@ -227,6 +457,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Install updates automatically"
+          }
+        }
+      }
+    },
+    "Interakcje i widżety": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interactions and Widgets"
           }
         }
       }
@@ -362,6 +602,16 @@
         }
       }
     },
+    "Lumen nie znalazł profilu o tej nazwie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumen could not find a profile with that name."
+          }
+        }
+      }
+    },
     "Masz najnowszą wersję (%@).": {
       "localizations": {
         "en": {
@@ -382,6 +632,16 @@
         }
       }
     },
+    "Mikrofon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone"
+          }
+        }
+      }
+    },
     "Moja paleta": {
       "localizations": {
         "en": {
@@ -398,6 +658,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "My shaders"
+          }
+        }
+      }
+    },
+    "Monitor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Display"
+          }
+        }
+      }
+    },
+    "Monitory i automatyzacja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Displays and Automation"
           }
         }
       }
@@ -428,6 +708,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Palette name"
+          }
+        }
+      }
+    },
+    "Nazwa profilu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile Name"
           }
         }
       }
@@ -508,6 +798,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't check for updates."
+          }
+        }
+      }
+    },
+    "Nie udało się wyrenderować tapety.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not render the wallpaper."
           }
         }
       }
@@ -632,6 +932,16 @@
         }
       }
     },
+    "Pause ${applicationName} wallpaper": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause ${applicationName} wallpaper"
+          }
+        }
+      }
+    },
     "Pikselowy ocean": {
       "localizations": {
         "en": {
@@ -648,6 +958,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Write Metal shaders with a live preview or download ready ones from the gallery (connects to GitHub only when you open it)."
+          }
+        }
+      }
+    },
+    "Plik nie zawiera prawidłowego profilu Lumena.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file does not contain a valid Lumen profile."
           }
         }
       }
@@ -702,6 +1022,16 @@
         }
       }
     },
+    "Podgląd i opcje wygaszacza…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen Saver Preview and Options…"
+          }
+        }
+      }
+    },
     "Podgląd na żywo · paleta i prędkość z ustawień": {
       "localizations": {
         "en": {
@@ -722,12 +1052,62 @@
         }
       }
     },
+    "Pokaż godzinę na wygaszaczu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Time in Screen Saver"
+          }
+        }
+      }
+    },
     "Ponowne uruchamianie…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Relaunching…"
+          }
+        }
+      }
+    },
+    "Poziom baterii na tapecie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery Level on Wallpaper"
+          }
+        }
+      }
+    },
+    "Pozostaw animację": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Animation Running"
+          }
+        }
+      }
+    },
+    "Profil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile"
+          }
+        }
+      }
+    },
+    "Profile zapisują wbudowany styl, kolory, prędkość i gęstość.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profiles save a built-in style, colors, speed, and density."
           }
         }
       }
@@ -792,12 +1172,52 @@
         }
       }
     },
+    "Reakcja na dźwięk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "React to Audio"
+          }
+        }
+      }
+    },
+    "Resume ${applicationName} wallpaper": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume ${applicationName} wallpaper"
+          }
+        }
+      }
+    },
+    "Rotacja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotation"
+          }
+        }
+      }
+    },
     "Róż": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Rose"
+          }
+        }
+      }
+    },
+    "Ręcznie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manual"
           }
         }
       }
@@ -915,6 +1335,16 @@
         }
       }
     },
+    "Statyczna tapeta podczas pracy na baterii": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Static Wallpaper on Battery"
+          }
+        }
+      }
+    },
     "Styl": {
       "localizations": {
         "en": {
@@ -985,12 +1415,32 @@
         }
       }
     },
+    "Ustaw profil Lumena": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply Lumen Profile"
+          }
+        }
+      }
+    },
     "Ustawienia…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Settings…"
+          }
+        }
+      }
+    },
+    "Ustawienie wspólne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Shared Setting"
           }
         }
       }
@@ -1031,6 +1481,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove"
+          }
+        }
+      }
+    },
+    "Usuń godzinę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Time"
+          }
+        }
+      }
+    },
+    "Usuń profil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Profile"
           }
         }
       }
@@ -1105,6 +1575,46 @@
         }
       }
     },
+    "Wpisz czas od 1 do 720 minut.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a duration between 1 and 720 minutes."
+          }
+        }
+      }
+    },
+    "Wstrzymaj na 30 min": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause for 30 Minutes"
+          }
+        }
+      }
+    },
+    "Wstrzymaj tapetę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause Wallpaper"
+          }
+        }
+      }
+    },
+    "Wstrzymaj tapetę Lumena": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause Lumen Wallpaper"
+          }
+        }
+      }
+    },
     "Wstrzymana — bateria, tryb niskiego zużycia energii lub uśpiony ekran": {
       "localizations": {
         "en": {
@@ -1165,12 +1675,62 @@
         }
       }
     },
+    "Wybierz z biblioteki": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose from Library"
+          }
+        }
+      }
+    },
     "Wygaszacz ekranu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Screen saver"
+          }
+        }
+      }
+    },
+    "Wyłączone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "Wznów animację": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume Animation"
+          }
+        }
+      }
+    },
+    "Wznów tapetę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume Wallpaper"
+          }
+        }
+      }
+    },
+    "Wznów tapetę Lumena": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume Lumen Wallpaper"
           }
         }
       }
@@ -1211,6 +1771,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Custom shader"
+          }
+        }
+      }
+    },
+    "Włącz dostęp do mikrofonu w ustawieniach macOS.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow microphone access in macOS settings."
           }
         }
       }
@@ -1355,6 +1925,26 @@
         }
       }
     },
+    "Zapisz PNG…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save PNG…"
+          }
+        }
+      }
+    },
+    "Zapisz bieżący styl": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Current Style"
+          }
+        }
+      }
+    },
     "Zapisz paletę": {
       "localizations": {
         "en": {
@@ -1365,12 +1955,42 @@
         }
       }
     },
+    "Zegar na tapecie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clock on Wallpaper"
+          }
+        }
+      }
+    },
     "Zegar z cząsteczek": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Particle clock"
+          }
+        }
+      }
+    },
+    "Zmiana tapety": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wallpaper Changes"
+          }
+        }
+      }
+    },
+    "Zmieniaj co": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change Every"
           }
         }
       }
@@ -1391,6 +2011,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "by %@"
+          }
+        }
+      }
+    },
+    "Światło za kursorem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor Glow"
           }
         }
       }

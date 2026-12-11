@@ -89,14 +89,15 @@ struct SaverOptionsView: View {
     let onCancel: () -> Void
 
     var body: some View {
+        let bundle = Bundle(for: LumenSaverView.self)
         VStack(alignment: .leading, spacing: 14) {
-            Text("Lumen — wygaszacz ekranu").font(.headline)
-            SaverAppearanceFields(appearance: $appearance)
+            Text("Lumen — wygaszacz ekranu", bundle: bundle).font(.headline)
+            SaverAppearanceFields(appearance: $appearance, bundle: bundle)
             Spacer()
             HStack {
                 Spacer()
-                Button("Anuluj", action: onCancel).keyboardShortcut(.cancelAction)
-                Button("Zapisz") { onSave(appearance) }.keyboardShortcut(.defaultAction)
+                Button(String(localized: "Anuluj", bundle: bundle), action: onCancel).keyboardShortcut(.cancelAction)
+                Button(String(localized: "Zapisz", bundle: bundle)) { onSave(appearance) }.keyboardShortcut(.defaultAction)
             }
         }
         .padding(20)

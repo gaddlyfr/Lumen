@@ -7,23 +7,25 @@ enum WallpaperStyle: String, CaseIterable, Codable, Identifiable, Sendable {
 
     var id: String { rawValue }
 
-    var title: String {
+    var title: String { title(in: .main) }
+
+    func title(in bundle: Bundle) -> String {
         switch self {
-        case .nebula: String(localized: "Mgławica")
-        case .aurora: String(localized: "Zorza")
-        case .waves: String(localized: "Fale")
-        case .crystals: String(localized: "Kryształy")
-        case .cave: String(localized: "Kryształowa jaskinia")
-        case .constellation: String(localized: "Konstelacja")
-        case .matrix: String(localized: "Deszcz kodu")
-        case .blackHole: String(localized: "Czarna dziura")
-        case .lava: String(localized: "Lampa lawa")
-        case .pixelOcean: String(localized: "Pikselowy ocean")
-        case .galaxy: String(localized: "Galaktyka")
-        case .synthwave: String(localized: "Synthwave")
-        case .particleClock: String(localized: "Zegar z cząsteczek")
-        case .video: String(localized: "Własne wideo")
-        case .customShader: String(localized: "Własny shader")
+        case .nebula: String(localized: "Mgławica", bundle: bundle)
+        case .aurora: String(localized: "Zorza", bundle: bundle)
+        case .waves: String(localized: "Fale", bundle: bundle)
+        case .crystals: String(localized: "Kryształy", bundle: bundle)
+        case .cave: String(localized: "Kryształowa jaskinia", bundle: bundle)
+        case .constellation: String(localized: "Konstelacja", bundle: bundle)
+        case .matrix: String(localized: "Deszcz kodu", bundle: bundle)
+        case .blackHole: String(localized: "Czarna dziura", bundle: bundle)
+        case .lava: String(localized: "Lampa lawa", bundle: bundle)
+        case .pixelOcean: String(localized: "Pikselowy ocean", bundle: bundle)
+        case .galaxy: String(localized: "Galaktyka", bundle: bundle)
+        case .synthwave: String(localized: "Synthwave", bundle: bundle)
+        case .particleClock: String(localized: "Zegar z cząsteczek", bundle: bundle)
+        case .video: String(localized: "Własne wideo", bundle: bundle)
+        case .customShader: String(localized: "Własny shader", bundle: bundle)
         }
     }
 
