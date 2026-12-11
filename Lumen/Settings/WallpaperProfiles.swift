@@ -63,7 +63,7 @@ struct WallpaperAutomation: Codable, Equatable, Sendable {
     var schedule: [ScheduleEntry] = []
     var favorites: [UUID] = []
     var rotationMinutes = 30
-    var rotationStart = Date()
+    var rotationStart = Date.distantPast
 
     func profile(for display: String?, at date: Date, calendar: Calendar = .current) -> WallpaperProfile? {
         if let display, let profile = profiles.first(where: { $0.id == displays[display] }) {
@@ -82,7 +82,7 @@ struct WallpaperAutomation: Codable, Equatable, Sendable {
         case .rotation:
             let options = favorites.compactMap { id in profiles.first { $0.id == id } }
             guard !options.isEmpty else { return nil }
-            let seconds = max(date.timeIntervalSince(rotationStart), 0)
+            let seconds = rotationStart == .distantPast ? 0 : max(date.timeIntervalSince(rotationStart), 0)
             let period = Double(max(1, rotationMinutes)) * 60
             let position = (seconds / period).rounded(.down).truncatingRemainder(dividingBy: Double(options.count))
             return options[Int(position)]

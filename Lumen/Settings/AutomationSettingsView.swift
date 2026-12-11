@@ -38,7 +38,15 @@ struct AutomationSettingsView: View {
                 }
             }
 
-            Picker("Zmiana tapety", selection: config.mode) {
+            Picker("Zmiana tapety", selection: Binding(
+                get: { store.settings.automation.mode },
+                set: { mode in
+                    var automation = store.settings.automation
+                    automation.mode = mode
+                    if mode == .rotation { automation.rotationStart = Date() }
+                    store.settings.automation = automation
+                }
+            )) {
                 ForEach(WallpaperAutomation.Mode.allCases) { Text($0.title).tag($0) }
             }
             if store.settings.automation.mode == .schedule {
