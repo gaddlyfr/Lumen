@@ -42,8 +42,8 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ENABLE_APP_SANDBOX: NO
-        MARKETING_VERSION: "1.3.6"
-        CURRENT_PROJECT_VERSION: "10"
+        MARKETING_VERSION: "1.4.0"
+        CURRENT_PROJECT_VERSION: "11"
   LumenSaver:
     type: bundle
     platform: macOS
@@ -70,8 +70,8 @@ targets:
         WRAPPER_EXTENSION: saver
         INFOPLIST_FILE: LumenSaver/Info.plist
         GENERATE_INFOPLIST_FILE: NO
-        MARKETING_VERSION: "1.3.6"
-        CURRENT_PROJECT_VERSION: "10"
+        MARKETING_VERSION: "1.4.0"
+        CURRENT_PROJECT_VERSION: "11"
         SKIP_INSTALL: YES
   LumenTests:
     type: bundle.unit-test
