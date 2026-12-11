@@ -143,6 +143,7 @@ struct DesktopOptions: Codable, Equatable, Sendable {
     var showDate = false
     var showBattery = false
     var widgetLocations: [DesktopWidgetKind: WidgetLocation]?
+    var snapWidgets: Bool?
 
     func isEnabled(_ kind: DesktopWidgetKind) -> Bool {
         switch kind {

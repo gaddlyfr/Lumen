@@ -48,11 +48,17 @@ private struct WidgetPlacementView: View {
     var body: some View {
         ZStack(alignment: .top) {
             Color.black.opacity(0.22)
-            PositionedDesktopWidgets(options: store.settings.desktop) { kind, location in
-                store.settings.desktop.move(kind, to: location)
+            PositionedDesktopWidgets(options: store.settings.desktop) { locations in
+                var options = store.settings.desktop
+                for (kind, location) in locations { options.move(kind, to: location) }
+                store.settings.desktop = options
             }
             HStack(spacing: 16) {
                 Text("Przytrzymaj widżet i przeciągnij go w wybrane miejsce.")
+                Toggle("Wyrównuj podczas przeciągania", isOn: Binding(
+                    get: { store.settings.desktop.snapWidgets ?? true },
+                    set: { store.settings.desktop.snapWidgets = $0 }
+                ))
                 Button("Wyśrodkuj") { store.settings.desktop.widgetLocations = nil }
                 Button("Gotowe", action: finish)
                     .keyboardShortcut(.cancelAction)

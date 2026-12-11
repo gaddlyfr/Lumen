@@ -1725,6 +1725,16 @@
         }
       }
     },
+    "Wyrównuj podczas przeciągania": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snap While Dragging"
+          }
+        }
+      }
+    },
     "Wyłączone": {
       "localizations": {
         "en": {

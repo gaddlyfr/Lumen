@@ -39,7 +39,9 @@ struct PositionedDesktopWidgets: View {
     let options: DesktopOptions
     var snapshot: Date?
     var scale: CGFloat = 1
-    var onMove: ((DesktopWidgetKind, WidgetLocation) -> Void)?
+    var onMove: (([DesktopWidgetKind: WidgetLocation]) -> Void)?
+    @State private var frames: [DesktopWidgetKind: CGRect] = [:]
+    @State private var guide: WidgetSnap?
 
     var body: some View {
         GeometryReader { surface in
@@ -51,8 +53,29 @@ struct PositionedDesktopWidgets: View {
                     }
                 }
             }
+            .overlay {
+                if let guide {
+                    Canvas { context, size in
+                        var lines = Path()
+                        if let x = guide.verticalGuide {
+                            lines.move(to: CGPoint(x: x, y: 0))
+                            lines.addLine(to: CGPoint(x: x, y: size.height))
+                        }
+                        if let y = guide.horizontalGuide {
+                            lines.move(to: CGPoint(x: 0, y: y))
+                            lines.addLine(to: CGPoint(x: size.width, y: y))
+                        }
+                        context.stroke(lines, with: .color(.cyan.opacity(0.9)),
+                                       style: StrokeStyle(lineWidth: 1, dash: [5, 4]))
+                    }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                }
+            }
         }
         .coordinateSpace(name: Self.coordinateSpace)
+        .onPreferenceChange(WidgetFramesKey.self) { frames = $0 }
+        .onPreferenceChange(WidgetGuideKey.self) { guide = $0 }
         .allowsHitTesting(onMove != nil)
     }
 
@@ -60,10 +83,36 @@ struct PositionedDesktopWidgets: View {
     private func tile(_ kind: DesktopWidgetKind, in size: CGSize) -> some View {
         let widget = DesktopWidget(kind: kind, snapshot: snapshot, scale: scale)
         if let onMove {
-            DraggableDesktopWidget(widget: widget, size: size, onMove: onMove)
+            let neighbors = (options.snapWidgets ?? true) ? DesktopWidgetKind.allCases.compactMap { other in
+                other == kind ? nil : frames[other]
+            } : []
+            DraggableDesktopWidget(widget: widget, size: size, neighbors: neighbors) { moved, location in
+                var locations = [moved: location]
+                // Pozostałe widżety w grupie zachowują widoczne położenie po wyciągnięciu jednego z nich.
+                for (other, frame) in frames where other != moved && options.location(for: other) == options.location(for: moved) {
+                    locations[other] = WidgetLocation(x: frame.midX / size.width, y: frame.midY / size.height)
+                }
+                onMove(locations)
+            }
         } else {
             widget
         }
+    }
+}
+
+private struct WidgetFramesKey: PreferenceKey {
+    static let defaultValue: [DesktopWidgetKind: CGRect] = [:]
+
+    static func reduce(value: inout [DesktopWidgetKind: CGRect], nextValue: () -> [DesktopWidgetKind: CGRect]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, latest in latest })
+    }
+}
+
+private struct WidgetGuideKey: PreferenceKey {
+    static let defaultValue: WidgetSnap? = nil
+
+    static func reduce(value: inout WidgetSnap?, nextValue: () -> WidgetSnap?) {
+        value = nextValue() ?? value
     }
 }
 
@@ -105,8 +154,14 @@ private struct DesktopWidgetLayout: Layout {
 private struct DraggableDesktopWidget: View {
     let widget: DesktopWidget
     let size: CGSize
+    let neighbors: [CGRect]
     let onMove: (DesktopWidgetKind, WidgetLocation) -> Void
-    @GestureState private var translation = CGSize.zero
+    @GestureState private var dragPreview: WidgetSnap?
+
+    private var translation: CGSize {
+        guard let dragPreview else { return .zero }
+        return CGSize(width: dragPreview.center.x, height: dragPreview.center.y)
+    }
 
     var body: some View {
         widget
@@ -116,23 +171,34 @@ private struct DraggableDesktopWidget: View {
             .offset(translation)
             .overlay {
                 GeometryReader { tile in
+                    let frame = tile.frame(in: .named(PositionedDesktopWidgets.coordinateSpace))
                     Color.clear
                         .contentShape(Rectangle())
-                        .gesture(drag(tile))
+                        .preference(key: WidgetFramesKey.self, value: [widget.kind: frame])
+                        .preference(key: WidgetGuideKey.self, value: dragPreview)
+                        .gesture(drag(from: frame))
                 }
             }
             .accessibilityLabel(widget.kind.title)
     }
 
-    private func drag(_ tile: GeometryProxy) -> some Gesture {
+    private func drag(from frame: CGRect) -> some Gesture {
         DragGesture(minimumDistance: 1, coordinateSpace: .named(PositionedDesktopWidgets.coordinateSpace))
-            .updating($translation) { value, state, _ in state = value.translation }
+            .updating($dragPreview) { value, state, _ in
+                var preview = snapped(from: frame, translation: value.translation)
+                preview.center.x -= frame.midX
+                preview.center.y -= frame.midY
+                state = preview
+            }
             .onEnded { value in
                 guard size.width > 0, size.height > 0 else { return }
-                let rect = tile.frame(in: .named(PositionedDesktopWidgets.coordinateSpace))
-                let x = (rect.midX + value.translation.width) / size.width
-                let y = (rect.midY + value.translation.height) / size.height
-                onMove(widget.kind, WidgetLocation(x: x, y: y))
+                let point = snapped(from: frame, translation: value.translation).center
+                onMove(widget.kind, WidgetLocation(x: point.x / size.width, y: point.y / size.height))
             }
+    }
+
+    private func snapped(from frame: CGRect, translation: CGSize) -> WidgetSnap {
+        let moving = frame.offsetBy(dx: translation.width, dy: translation.height)
+        return WidgetSnap.resolve(moving, near: neighbors)
     }
 }

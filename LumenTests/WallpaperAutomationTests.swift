@@ -67,6 +67,32 @@ final class WallpaperAutomationTests: XCTestCase {
         XCTAssertEqual(restored.desktop.location(for: .date), .center)
     }
 
+    func testWidgetSnapAlignsNearbyWidgetCentersAndEdges() {
+        let neighbor = CGRect(x: 100, y: 100, width: 100, height: 40)
+        let beside = CGRect(x: 220, y: 108, width: 80, height: 40)
+        let horizontal = WidgetSnap.resolve(beside, near: [neighbor])
+        XCTAssertEqual(horizontal.center, CGPoint(x: 260, y: 120))
+        XCTAssertEqual(horizontal.horizontalGuide, 120)
+        XCTAssertNil(horizontal.verticalGuide)
+
+        let below = CGRect(x: 105, y: 170, width: 60, height: 40)
+        let vertical = WidgetSnap.resolve(below, near: [neighbor])
+        XCTAssertEqual(vertical.center, CGPoint(x: 130, y: 190))
+        XCTAssertEqual(vertical.verticalGuide, 100)
+    }
+
+    func testWidgetSnapLeavesDistantOrOverlappingWidgetsAlone() {
+        let neighbor = CGRect(x: 100, y: 100, width: 100, height: 40)
+        let distant = CGRect(x: 220, y: 140, width: 80, height: 40)
+        let overlap = CGRect(x: 120, y: 105, width: 80, height: 40)
+        for frame in [distant, overlap] {
+            let result = WidgetSnap.resolve(frame, near: [neighbor])
+            XCTAssertEqual(result.center, CGPoint(x: frame.midX, y: frame.midY))
+            XCTAssertNil(result.horizontalGuide)
+            XCTAssertNil(result.verticalGuide)
+        }
+    }
+
     func testURLCommandsAndInvalidArguments() {
         let cases: [(String, WallpaperCommand?)] = [
             ("lumen://pause?minutes=15", .pause(15)),
