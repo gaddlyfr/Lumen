@@ -10,6 +10,7 @@ struct NebulaMetalView: NSViewRepresentable {
     let density: Double
     let frameRate: Int
     let isPaused: Bool
+    var colors: WallpaperColors?
 
     func makeCoordinator() -> NebulaRenderer? {
         NebulaRenderer(fragment: fragment, source: source)
@@ -19,7 +20,7 @@ struct NebulaMetalView: NSViewRepresentable {
         guard let renderer = context.coordinator else {
             // Brak Metal — spokojny gradient zamiast animacji.
             let fallback = NSHostingView(rootView: LinearGradient(
-                colors: [palette.secondary.opacity(0.5), .black], startPoint: .top, endPoint: .bottom
+                colors: [(colors ?? WallpaperColors(palette)).secondary.opacity(0.5), .black], startPoint: .top, endPoint: .bottom
             ))
             return fallback
         }
@@ -40,11 +41,13 @@ struct NebulaMetalView: NSViewRepresentable {
     }
 
     private func update(_ view: MTKView, renderer: NebulaRenderer) {
-        renderer.palette = palette
+        let resolvedColors = colors ?? WallpaperColors(palette)
+        let colorsChanged = renderer.colors != resolvedColors
+        renderer.colors = resolvedColors
         renderer.speed = speed
         renderer.density = density
         view.preferredFramesPerSecond = max(frameRate, 1)
-        if view.isPaused != isPaused || renderer.needsInitialFrame {
+        if view.isPaused != isPaused || renderer.needsInitialFrame || (isPaused && colorsChanged) {
             view.isPaused = isPaused
             renderer.resetClock()
             // Wstrzymany MTKView nic nie rysuje — dajemy mu jedną klatkę, żeby tapeta nie była czarna.
@@ -99,6 +102,7 @@ final class NebulaRenderer: NSObject, MTKViewDelegate {
     private var lastFrame: CFTimeInterval?
 
     var palette: GlowPalette = .violet
+    var colors: WallpaperColors?
     var speed: Double = 1
     var density: Double = 0.5
     var needsInitialFrame = true
@@ -175,12 +179,13 @@ final class NebulaRenderer: NSObject, MTKViewDelegate {
     func renderPass(_ pass: MTLRenderPassDescriptor, size: CGSize, time: Float, finish: (MTLCommandBuffer) -> Void) -> MTLCommandBuffer? {
         guard let buffer = queue.makeCommandBuffer(),
               let encoder = buffer.makeRenderCommandEncoder(descriptor: pass) else { return nil }
+        let resolvedColors = colors ?? WallpaperColors(palette)
         var uniforms = Uniforms(
             size: SIMD2(Float(size.width), Float(size.height)),
             time: time,
             density: Float(density),
-            primary: palette.simdPrimary,
-            secondary: palette.simdSecondary
+            primary: GlowPalette.simd(resolvedColors.primaryHex),
+            secondary: GlowPalette.simd(resolvedColors.secondaryHex)
         )
         encoder.setRenderPipelineState(pipeline)
         encoder.setFragmentBytes(&uniforms, length: MemoryLayout<Uniforms>.stride, index: 0)

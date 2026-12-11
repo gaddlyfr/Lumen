@@ -10,31 +10,42 @@ struct WallpaperView: View {
     let isPaused: Bool
     /// Plik wideo/GIF dla stylu „Własne wideo”.
     var videoURL: URL?
+    var freezeFirstFrame = false
     /// Pełne źródło Metal dla stylu „Własny shader”.
     var customShaderSource: String?
 
-    private static let start = Date()
+    var colors: WallpaperColors?
+    var snapshot: Date?
+
+    static let start = Date()
+    private var resolvedColors: WallpaperColors { colors ?? WallpaperColors(palette) }
 
     var body: some View {
         Group {
             if style == .video {
                 if let videoURL {
-                    VideoWallpaperView(url: videoURL, isPaused: isPaused)
+                    if freezeFirstFrame {
+                        StaticMediaView(url: videoURL)
+                    } else {
+                        VideoWallpaperView(url: videoURL, isPaused: isPaused)
+                    }
                 } else {
                     placeholder(symbol: "film", text: String(localized: "Wybierz plik wideo lub GIF w ustawieniach"))
                 }
             } else if style == .customShader {
                 if let customShaderSource {
                     NebulaMetalView(fragment: UserShader.entryPoint, source: customShaderSource, palette: palette, speed: speed,
-                                    density: density, frameRate: frameRate, isPaused: isPaused)
+                                    density: density, frameRate: frameRate, isPaused: isPaused, colors: colors)
                         .id(customShaderSource.hashValue)
                 } else {
                     placeholder(symbol: "wand.and.stars", text: String(localized: "Wybierz shader w ustawieniach"))
                 }
             } else if let fragment = style.shaderFragment {
                 // Style z shaderem Metal mają własny zegar i pętlę renderowania (MTKView); .id — nowy renderer przy zmianie stylu.
-                NebulaMetalView(fragment: fragment, palette: palette, speed: speed, density: density, frameRate: frameRate, isPaused: isPaused)
+                NebulaMetalView(fragment: fragment, palette: palette, speed: speed, density: density, frameRate: frameRate, isPaused: isPaused, colors: colors)
                     .id(fragment)
+            } else if let snapshot {
+                canvas(time: snapshot.timeIntervalSince(Self.start) * speed, date: snapshot)
             } else {
                 TimelineView(.animation(minimumInterval: 1.0 / Double(max(frameRate, 1)), paused: isPaused)) { timeline in
                     let time = timeline.date.timeIntervalSince(Self.start) * speed
@@ -51,9 +62,9 @@ struct WallpaperView: View {
             Image(systemName: symbol).font(.largeTitle)
             Text(text).font(.caption).multilineTextAlignment(.center)
         }
-        .foregroundStyle(palette.primary.opacity(0.6))
+        .foregroundStyle(resolvedColors.primary.opacity(0.6))
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(LinearGradient(colors: [palette.secondary.opacity(0.25), .black], startPoint: .top, endPoint: .bottom))
+        .background(LinearGradient(colors: [resolvedColors.secondary.opacity(0.25), .black], startPoint: .top, endPoint: .bottom))
     }
 
     @ViewBuilder
@@ -62,13 +73,13 @@ struct WallpaperView: View {
         case .nebula, .aurora, .waves, .matrix, .blackHole, .lava, .pixelOcean, .galaxy, .synthwave, .video, .customShader:
             EmptyView()
         case .particleClock:
-            ParticleClockCanvas(clock: CrystalFieldCache.clock(density: density), date: date, time: time, palette: palette)
+            ParticleClockCanvas(clock: CrystalFieldCache.clock(density: density), date: date, time: time, palette: resolvedColors)
         case .cave:
-            CrystalCaveCanvas(cave: CrystalFieldCache.cave(density: density), time: time, palette: palette)
+            CrystalCaveCanvas(cave: CrystalFieldCache.cave(density: density), time: time, palette: resolvedColors)
         case .crystals:
-            CrystalFieldCanvas(field: CrystalFieldCache.field(density: density), time: time, palette: palette)
+            CrystalFieldCanvas(field: CrystalFieldCache.field(density: density), time: time, palette: resolvedColors)
         case .constellation:
-            ConstellationCanvas(constellation: CrystalFieldCache.constellation(density: density), time: time, palette: palette)
+            ConstellationCanvas(constellation: CrystalFieldCache.constellation(density: density), time: time, palette: resolvedColors)
         }
     }
 }

@@ -5,6 +5,7 @@ struct SettingsView: View {
     @State private var confirmReset = false
     @State private var saverMessage: String?
     @State private var saverRefresh = false
+    @State private var showSaverPreview = false
 
     var body: some View {
         @Bindable var store = controller.store
@@ -25,6 +26,8 @@ struct SettingsView: View {
 
                 wallpaperSection(store: store)
                 ColorsSection(store: store)
+                AutomationSettingsView()
+                DesktopSettingsView()
                 CustomContentSection()
                 saverSection
                 generalSection(store: store)
@@ -135,6 +138,8 @@ struct SettingsView: View {
                 }
             }
             .id(saverRefresh)
+            Button("Podgląd i opcje wygaszacza…") { showSaverPreview = true }
+                .sheet(isPresented: $showSaverPreview) { SaverPreviewView() }
             if let saverMessage {
                 Text(saverMessage).font(.caption).foregroundStyle(Theme.Colors.textSecondary)
             }

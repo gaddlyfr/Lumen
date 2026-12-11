@@ -1,0 +1,28 @@
+import SwiftUI
+
+struct DesktopSettingsView: View {
+    @Environment(AppController.self) private var controller
+
+    var body: some View {
+        @Bindable var store = controller.store
+        let options = $store.settings.desktop
+        VStack(alignment: .leading, spacing: Theme.Spacing.m) {
+            SectionTitle(title: "Interakcje i widżety", symbol: "cursorarrow.rays")
+            Toggle("Światło za kursorem", isOn: options.pointerEffect)
+            Toggle("Fala po kliknięciu w pulpit", isOn: options.clickEffect)
+            Picker("Reakcja na dźwięk", selection: options.audioSource) {
+                ForEach(DesktopOptions.AudioSource.allCases) { Text($0.title).tag($0) }
+            }
+            if let error = controller.wallpaper.audio.error {
+                Text(error).font(.caption).foregroundStyle(Theme.Colors.textSecondary)
+            }
+            Divider()
+            Toggle("Zegar na tapecie", isOn: options.showClock)
+            Toggle("Data na tapecie", isOn: options.showDate)
+            Toggle("Poziom baterii na tapecie", isOn: options.showBattery)
+            Divider()
+            Toggle("Statyczna tapeta podczas pracy na baterii", isOn: options.staticOnBattery)
+        }
+        .card()
+    }
+}

@@ -111,7 +111,7 @@ struct ParticleClockCanvas: View {
     let clock: ParticleClock
     let date: Date
     let time: Double
-    let palette: GlowPalette
+    let palette: WallpaperColors
 
     var body: some View {
         Canvas { context, size in

@@ -4,21 +4,9 @@ import SwiftUI
 
 /// Wygaszacz ekranu Lumen — te same style co tapeta (Metal i Canvas).
 final class LumenSaverView: ScreenSaverView {
-    static let moduleName = "com.local.lumen.saver"
-
     private var hostingView: NSHostingView<AnyView>?
     private var configureWindow: NSWindow?
     private var stopObserver: NSObjectProtocol?
-
-    private var defaults: ScreenSaverDefaults? { ScreenSaverDefaults(forModuleWithName: Self.moduleName) }
-
-    var style: WallpaperStyle {
-        defaults?.string(forKey: "style").flatMap(WallpaperStyle.init(rawValue:)) ?? .aurora
-    }
-
-    var palette: GlowPalette {
-        defaults?.string(forKey: "palette").flatMap(GlowPalette.init(rawValue:)) ?? .violet
-    }
 
     override init?(frame: NSRect, isPreview: Bool) {
         super.init(frame: frame, isPreview: isPreview)
@@ -48,7 +36,7 @@ final class LumenSaverView: ScreenSaverView {
 
     private func rebuildContent() {
         removeContent()
-        let view = WallpaperView(style: style, palette: palette, speed: 1, density: 0.6, frameRate: isPreview ? 15 : 30, isPaused: false)
+        let view = SaverAppearance.load().preview(frameRate: isPreview ? 15 : 30)
         let hosting = NSHostingView(rootView: AnyView(view))
         hosting.frame = bounds
         hosting.autoresizingMask = [.width, .height]
@@ -78,12 +66,9 @@ final class LumenSaverView: ScreenSaverView {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 380, height: 260), styleMask: [.titled], backing: .buffered, defer: false)
         window.appearance = NSAppearance(named: .darkAqua)
         let options = SaverOptionsView(
-            style: style,
-            palette: palette,
-            onSave: { [weak self, weak window] style, palette in
-                self?.defaults?.set(style.rawValue, forKey: "style")
-                self?.defaults?.set(palette.rawValue, forKey: "palette")
-                self?.defaults?.synchronize()
+            appearance: SaverAppearance.load(),
+            onSave: { [weak self, weak window] appearance in
+                appearance.save()
                 self?.rebuildContent()
                 if let window { window.sheetParent?.endSheet(window) }
             },
@@ -99,25 +84,19 @@ final class LumenSaverView: ScreenSaverView {
 
 /// Okno opcji: styl i paleta.
 struct SaverOptionsView: View {
-    @State var style: WallpaperStyle
-    @State var palette: GlowPalette
-    let onSave: (WallpaperStyle, GlowPalette) -> Void
+    @State var appearance: SaverAppearance
+    let onSave: (SaverAppearance) -> Void
     let onCancel: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Lumen — wygaszacz ekranu").font(.headline)
-            Picker("Styl", selection: $style) {
-                ForEach(WallpaperStyle.builtIn) { Text($0.title).tag($0) }
-            }
-            Picker("Kolory", selection: $palette) {
-                ForEach(GlowPalette.presets) { Text($0.title).tag($0) }
-            }
+            SaverAppearanceFields(appearance: $appearance)
             Spacer()
             HStack {
                 Spacer()
                 Button("Anuluj", action: onCancel).keyboardShortcut(.cancelAction)
-                Button("Zapisz") { onSave(style, palette) }.keyboardShortcut(.defaultAction)
+                Button("Zapisz") { onSave(appearance) }.keyboardShortcut(.defaultAction)
             }
         }
         .padding(20)

@@ -76,7 +76,7 @@ struct CrystalField {
 struct CrystalFieldCanvas: View {
     let field: CrystalField
     let time: Double
-    let palette: GlowPalette
+    let palette: WallpaperColors
 
     var body: some View {
         Canvas { context, size in

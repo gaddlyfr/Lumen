@@ -33,6 +33,8 @@
 	<true/>
 	<key>NSHumanReadableCopyright</key>
 	<string>Lumen</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Lumen uses the volume level to animate the wallpaper.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

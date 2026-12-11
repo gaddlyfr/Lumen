@@ -54,9 +54,12 @@ targets:
           - "WallpaperController.swift"
           - "WallpaperWindow.swift"
           - "PowerMonitor.swift"
+          - "DesktopInteraction.swift"
+          - "AudioReaction.swift"
       - path: Lumen/Settings/GlowPalette.swift
       - path: Lumen/Shaders/ShaderLibrary.swift
       - path: Lumen/Settings/GlowSettings.swift
+      - path: Lumen/Settings/WallpaperProfiles.swift
       - path: Lumen/Theme/Theme.swift
     settings:
       base:

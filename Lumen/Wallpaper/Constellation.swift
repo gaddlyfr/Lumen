@@ -62,7 +62,7 @@ struct Constellation {
 struct ConstellationCanvas: View {
     let constellation: Constellation
     let time: Double
-    let palette: GlowPalette
+    let palette: WallpaperColors
 
     var body: some View {
         Canvas { context, size in

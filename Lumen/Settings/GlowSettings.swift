@@ -91,6 +91,9 @@ struct GlowSettings: Codable, Equatable, Sendable {
         return URL(fileURLWithPath: videoPath)
     }
 
+    var automation = WallpaperAutomation()
+    var desktop = DesktopOptions()
+
     static let frameRates = [15, 30, 60]
 
     init() {}
@@ -111,5 +114,7 @@ struct GlowSettings: Codable, Equatable, Sendable {
         savedPalettes = (try? c.decodeIfPresent([CustomPalette].self, forKey: .savedPalettes)) ?? []
         videoPath = try c.decodeIfPresent(String.self, forKey: .videoPath)
         customShaderID = try c.decodeIfPresent(String.self, forKey: .customShaderID)
+        automation = (try? c.decodeIfPresent(WallpaperAutomation.self, forKey: .automation)) ?? d.automation
+        desktop = (try? c.decodeIfPresent(DesktopOptions.self, forKey: .desktop)) ?? d.desktop
     }
 }

@@ -30,8 +30,15 @@ struct MenuBarView: View {
                                 hasVideo: store.settings.availableVideoURL != nil,
                                 hasShader: controller.shaders.shader(id: store.settings.customShaderID) != nil)
                     PalettePicker(selection: $store.settings.wallpaperPalette)
+                    if (store.settings.desktop.pauseUntil ?? .distantPast) > Date() {
+                        Button("Wznów animację") { store.settings.desktop.pauseUntil = nil }
+                    } else {
+                        Button("Wstrzymaj na 30 min") {
+                            store.settings.desktop.pauseUntil = Date().addingTimeInterval(30 * 60)
+                        }
+                    }
                     if controller.wallpaper.model.globallyPaused {
-                        Label("Wstrzymana — bateria, tryb niskiego zużycia energii lub uśpiony ekran", systemImage: "pause.circle")
+                        Label("Animacja wstrzymana", systemImage: "pause.circle")
                             .font(.caption)
                             .foregroundStyle(Theme.Colors.textSecondary)
                     }

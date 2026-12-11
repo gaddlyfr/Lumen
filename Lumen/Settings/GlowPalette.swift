@@ -44,6 +44,20 @@ enum GlowPalette: String, CaseIterable, Codable, Identifiable, Sendable {
     }
 }
 
+struct WallpaperColors: Equatable {
+    let primaryHex: UInt32
+    let secondaryHex: UInt32
+
+    init(_ palette: GlowPalette, custom: (UInt32, UInt32)? = nil) {
+        let values = palette == .custom ? (custom ?? palette.hexColors) : palette.hexColors
+        primaryHex = values.0
+        secondaryHex = values.1
+    }
+
+    var primary: Color { Color(hex: primaryHex) }
+    var secondary: Color { Color(hex: secondaryHex) }
+}
+
 /// Zapisana własna paleta. Kod do udostępniania: `LUMEN-B79CFF-6A3CF0`.
 struct CustomPalette: Codable, Equatable, Hashable, Identifiable, Sendable {
     var id = UUID()

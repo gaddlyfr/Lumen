@@ -181,3 +181,39 @@ enum GIFFrames {
         return value < 0.02 ? 0.1 : value
     }
 }
+
+struct StaticMediaView: View {
+    let url: URL
+    @State private var frame: CGImage?
+
+    var body: some View {
+        GeometryReader { geometry in
+            if let frame {
+                Image(decorative: frame, scale: 1)
+                    .resizable().scaledToFill()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .clipped()
+            }
+        }
+        .task(id: url) {
+            frame = nil
+            let image = try? await Self.image(in: url, maximumSize: CGSize(width: 1920, height: 1080))
+            if !Task.isCancelled { frame = image }
+        }
+    }
+
+    static func image(in url: URL, maximumSize: CGSize) async throws -> CGImage? {
+        if VideoWallpaperView.isGIF(url) {
+            guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+            let options: [CFString: Any] = [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceThumbnailMaxPixelSize: max(maximumSize.width, maximumSize.height)
+            ]
+            return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
+        }
+        let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
+        generator.appliesPreferredTrackTransform = true
+        generator.maximumSize = maximumSize
+        return try await generator.image(at: .zero).image
+    }
+}
