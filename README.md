@@ -15,7 +15,7 @@
 
 ## Co robi
 
-Animowane tło pod ikonami pulpitu, w trzech stylach:
+Animowane tło pod ikonami pulpitu, w 13 wbudowanych stylach:
 
 | Styl | Opis |
 |---|---|
@@ -43,15 +43,15 @@ Do tego:
 - **Oszczędza energię:** zatrzymuje się, gdy pulpit jest zasłonięty (np. aplikacją na pełnym ekranie), gdy ekran śpi i w trybie niskiego zużycia energii, a opcjonalnie także na baterii. Mgławica renderuje się w obniżonej rozdzielczości — jest miękka, więc różnicy nie widać.
 - Wyłączenie tapety przywraca zwykłą tapetę systemową.
 
-Bez telemetrii. Z internetem łączy się tylko, żeby raz dziennie sprawdzić na GitHubie, czy jest nowa wersja (można to wyłączyć w ustawieniach).
+Lumen nie wysyła telemetrii. Z GitHubem łączy się w celu sprawdzenia aktualizacji oraz po otwarciu galerii stylów.
 
 ### ✦ Wygaszacz ekranu
 
-Te same style działają jako wygaszacz ekranu, widoczny też na ekranie blokady. W **Ustawieniach Lumen** kliknij **„Zainstaluj wygaszacz”**, a potem wybierz **Lumen** w Ustawieniach systemowych → Wygaszacz ekranu. Styl i kolory zmienisz przyciskiem **Opcje…**.
+Wbudowane style, w tym Zegar z cząsteczek, działają także jako wygaszacz ekranu, widoczny też na ekranie blokady. W **Ustawieniach Lumen** kliknij **„Zainstaluj wygaszacz”**, a potem wybierz **Lumen** w Ustawieniach systemowych → Wygaszacz ekranu. Styl i kolory zmienisz przyciskiem **Opcje…**.
 
 ### ✦ Aktualizacje i język
 
-- Lumen raz dziennie sprawdza na GitHubie, czy jest nowa wersja, i pokazuje baner z przyciskiem **Pobierz**. Nic nie instaluje sam; sprawdzanie można wyłączyć w ustawieniach.
+- Lumen sprawdza na GitHubie dostępność aktualizacji przy uruchomieniu i co 6 godzin. Domyślnie pobiera i instaluje aktualizacje automatycznie. Sprawdzanie i automatyczną instalację można zmienić w ustawieniach.
 - Interfejs jest po polsku i po angielsku; język wybiera się automatycznie według ustawień systemu.
 
 ## Instalacja
@@ -70,11 +70,8 @@ Skrypt zbuduje wersję Release (universal: Apple Silicon + Intel) w katalogu tym
 
 ### Sposób 2: gotowa aplikacja z Releases
 
-1. Pobierz `Lumen-<wersja>.zip` (np. `Lumen-1.0.0.zip`) z [**Releases**](https://github.com/gaddlyfr/Lumen/releases/latest), rozpakuj i przeciągnij `Lumen.app` do **Aplikacji**.
-2. Aplikacja nie jest notaryzowana przez Apple, więc przy pierwszym uruchomieniu macOS ją zablokuje. Otwórz **Ustawienia systemowe → Prywatność i ochrona**, przewiń do sekcji **Ochrona** i kliknij **„Otwórz mimo to”**. Albo w Terminalu:
-   ```bash
-   xattr -dr com.apple.quarantine /Applications/Lumen.app
-   ```
+1. Pobierz `Lumen-<wersja>.zip` z [**Releases**](https://github.com/gaddlyfr/Lumen/releases/latest), rozpakuj i przeciągnij `Lumen.app` do **Aplikacji**.
+2. Aplikacja nie jest notaryzowana przez Apple, więc przy pierwszym uruchomieniu macOS ją zablokuje. Otwórz **Ustawienia systemowe → Prywatność i ochrona**, przewiń do sekcji **Ochrona** i kliknij **„Otwórz mimo to”**.
 
 ### Sposób 3: ręczne budowanie
 
