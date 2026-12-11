@@ -90,6 +90,28 @@ Testy: `xcodebuild -scheme Lumen test` albo `./scripts/check.sh` (generowanie + 
 - **Ustawienia…** (⌘,): podgląd stylów na żywo, prędkość, gęstość, liczba klatek, oszczędzanie baterii, uruchamianie po zalogowaniu.
 - **Zakończ** (⌘Q) przywraca zwykłą tapetę systemową.
 
+### Profile, automatyzacja i eksport
+
+- Zapisz bieżący wbudowany styl jako profil. Przypisz go do konkretnego monitora albo użyj we wspólnym harmonogramie lub rotacji ulubionych. Przypisanie monitora ma pierwszeństwo. Profile stylu, kolorów, prędkości i gęstości można eksportować i importować jako JSON.
+- Import wideo lub GIF kopiuje plik do lokalnej biblioteki Lumena. Eksport PNG odtwarza styl monitora w jego proporcjach, do 6144 px na dłuższej krawędzi. Dla aktywnego wideo i GIF-u zapisuje klatkę z aktualnego miejsca odtwarzania.
+- Tapeta może reagować na kursor, kliknięcia i poziom dźwięku. W ustawieniach wybierz mikrofon albo dźwięk systemu i zatwierdź dostęp w macOS. Lumen wykorzystuje tylko poziom sygnału i nie zapisuje próbek.
+- Na tapecie można wyświetlić zegar, datę i poziom baterii. Zegar można też nałożyć na dowolny wbudowany styl wygaszacza. Przycisk **Podgląd i opcje wygaszacza** pozwala skonfigurować i obejrzeć go w Lumenie.
+- Z menu można wstrzymać animację na 30 minut. Ustawienia zawierają statyczną tapetę na baterii. Aby pauzować animację w wybranym trybie skupienia, dodaj filtr **Animacja tapety Lumena** w ustawieniach tego trybu.
+
+### Skróty macOS i adresy URL
+
+W aplikacji **Skróty** wyszukaj Lumen. Dostępne akcje to wstrzymanie animacji na określony czas, wznowienie i ustawienie zapisanego profilu po nazwie.
+
+Adresy obsługiwane przez aplikację:
+
+- `lumen://pause?minutes=30`, `lumen://resume`
+- `lumen://profile?name=Nocna%20zorza`, `lumen://style?name=aurora`
+- `lumen://enable`, `lumen://disable`
+
+### Paczka Release
+
+`scripts/release.sh KATALOG_WYNIKOWY` tworzy lokalnie ZIP dla Apple Silicon i Intela oraz sprawdza podpis i oblicza sumę SHA-256. Do podpisu Developer ID i notaryzacji podaj nazwę tożsamości w `LUMEN_DEVELOPER_ID` i nazwę profilu z Pęku kluczy w `LUMEN_NOTARY_PROFILE`. Skrypt podpisuje też pakiet wygaszacza i dołącza bilet notaryzacji do aplikacji.
+
 ## Rozwiązywanie problemów
 
 - **`resource fork, Finder information, or similar detritus not allowed` przy budowaniu** — projekt leży w folderze synchronizowanym z iCloud (Biurko, Dokumenty). Użyj `./scripts/install.sh` (buduje w katalogu tymczasowym) albo sklonuj projekt poza iCloud, np. do `~/Developer`.
