@@ -14,6 +14,18 @@ struct VideoWallpaperView: NSViewRepresentable {
         UTType(filenameExtension: url.pathExtension)?.conforms(to: .gif) ?? false
     }
 
+    static func canPlay(_ url: URL) async throws -> Bool {
+        guard url.isFileURL, FileManager.default.isReadableFile(atPath: url.path) else { return false }
+        if isGIF(url) {
+            guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return false }
+            return CGImageSourceGetCount(source) > 0 && CGImageSourceCreateImageAtIndex(source, 0, nil) != nil
+        }
+        let asset = AVURLAsset(url: url)
+        guard try await asset.load(.isPlayable) else { return false }
+        let tracks = try await asset.loadTracks(withMediaType: .video)
+        return !tracks.isEmpty
+    }
+
     func makeNSView(context: Context) -> MediaLayerView {
         let view = MediaLayerView()
         view.load(url)

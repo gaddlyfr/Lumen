@@ -27,7 +27,7 @@ struct MenuBarView: View {
                 .toggleStyle(.switch)
                 if store.settings.wallpaperEnabled {
                     StylePicker(selection: $store.settings.wallpaperStyle,
-                                hasVideo: store.settings.videoPath != nil,
+                                hasVideo: store.settings.availableVideoURL != nil,
                                 hasShader: controller.shaders.shader(id: store.settings.customShaderID) != nil)
                     PalettePicker(selection: $store.settings.wallpaperPalette)
                     if controller.wallpaper.model.globallyPaused {

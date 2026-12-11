@@ -162,6 +162,10 @@
     "Żywa tapeta": "Live wallpaper",
     "Żywa tapeta dla Twojego Maca": "A live wallpaper for your Mac",
     "Żywa tapeta i wygaszacz ekranu": "Live wallpaper and screen saver",
-    "—": "—"
+    "—": "—",
+    "Plik tapety jest niedostępny. Wybierz go ponownie.": "The wallpaper file is unavailable. Select it again.",
+    "Nie można odtworzyć pliku tapety": "Could Not Play the Wallpaper File",
+    "Wybierz działające wideo lub plik GIF.": "Choose a playable video or GIF file.",
+    "OK": "OK"
   }
 }

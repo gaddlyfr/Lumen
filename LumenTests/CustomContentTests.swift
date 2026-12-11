@@ -94,9 +94,26 @@ final class CustomContentTests: XCTestCase {
         }
     }
 
-    func testGIFDelayDefaults() throws {
+    func testMissingVideoPathDoesNotReplaceSavedSelection() {
+        var settings = GlowSettings()
+        let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).mp4")
+        settings.videoPath = url.path
+        XCTAssertNil(settings.availableVideoURL)
+        XCTAssertEqual(settings.videoPath, url.path)
+    }
+
+    func testRejectsCorruptGIF() async throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).gif")
+        defer { try? FileManager.default.removeItem(at: url) }
+        try Data("invalid".utf8).write(to: url)
+        let playable = try await VideoWallpaperView.canPlay(url)
+        XCTAssertFalse(playable)
+    }
+
+    func testGIFDelayDefaults() async throws {
         // Minimalny GIF 1×1 z dwiema klatkami — opóźnienie 0 traktujemy jak 100 ms.
-        let url = FileManager.default.temporaryDirectory.appending(path: "lumen-test.gif")
+        let url = FileManager.default.temporaryDirectory.appending(path: "lumen-test-\(UUID().uuidString).gif")
+        defer { try? FileManager.default.removeItem(at: url) }
         let destination = try XCTUnwrap(CGImageDestinationCreateWithURL(url as CFURL, "com.compuserve.gif" as CFString, 2, nil))
         let context = CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
                                 space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
@@ -105,6 +122,8 @@ final class CustomContentTests: XCTestCase {
             CGImageDestinationAddImage(destination, image, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFDelayTime: 0]] as CFDictionary)
         }
         XCTAssertTrue(CGImageDestinationFinalize(destination))
+        let playable = try await VideoWallpaperView.canPlay(url)
+        XCTAssertTrue(playable)
         let result = try XCTUnwrap(GIFFrames.animation(url: url))
         XCTAssertEqual(result.frameCount, 2)
         XCTAssertEqual(result.duration, 0.2, accuracy: 0.001)

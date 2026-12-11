@@ -268,6 +268,8 @@ struct ColorsSection: View {
 struct CustomContentSection: View {
     @Environment(AppController.self) private var controller
     @Environment(\.openWindow) private var openWindow
+    @State private var checkingVideo = false
+    @State private var invalidVideo = false
 
     var body: some View {
         @Bindable var store = controller.store
@@ -288,7 +290,7 @@ struct CustomContentSection: View {
                     Image(systemName: "film").foregroundStyle(Theme.accentGradient)
                 }
                 Spacer()
-                if store.settings.videoPath != nil {
+                if store.settings.availableVideoURL != nil {
                     Button(store.settings.wallpaperStyle == .video ? "Ustawione" : "Ustaw") {
                         store.settings.wallpaperStyle = .video
                         store.settings.wallpaperEnabled = true
@@ -296,6 +298,12 @@ struct CustomContentSection: View {
                     .disabled(store.settings.wallpaperStyle == .video)
                 }
                 Button("Wybierz plik…") { pickVideo() }
+                    .disabled(checkingVideo)
+            }
+            if store.settings.videoPath != nil && store.settings.availableVideoURL == nil {
+                Label("Plik tapety jest niedostępny. Wybierz go ponownie.", systemImage: "exclamationmark.triangle")
+                    .font(.caption)
+                    .foregroundStyle(Theme.Colors.textSecondary)
             }
             Text("Wideo gra w pętli bez dźwięku i wypełnia ekran. Zatrzymuje się razem z tapetą (zasłonięty pulpit, bateria).")
                 .font(.caption)
@@ -350,6 +358,11 @@ struct CustomContentSection: View {
                 .foregroundStyle(Theme.Colors.textSecondary)
         }
         .card()
+        .alert("Nie można odtworzyć pliku tapety", isPresented: $invalidVideo) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Wybierz działające wideo lub plik GIF.")
+        }
     }
 
     private func pickVideo() {
@@ -357,8 +370,18 @@ struct CustomContentSection: View {
         panel.allowedContentTypes = [.movie, .gif]
         panel.allowsMultipleSelection = false
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        controller.store.settings.videoPath = url.path
-        controller.store.settings.wallpaperStyle = .video
-        controller.store.settings.wallpaperEnabled = true
+        checkingVideo = true
+        Task {
+            defer { checkingVideo = false }
+            guard (try? await VideoWallpaperView.canPlay(url)) == true else {
+                invalidVideo = true
+                return
+            }
+            var settings = controller.store.settings
+            settings.videoPath = url.path
+            settings.wallpaperStyle = .video
+            settings.wallpaperEnabled = true
+            controller.store.settings = settings
+        }
     }
 }

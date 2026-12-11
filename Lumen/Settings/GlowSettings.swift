@@ -86,6 +86,11 @@ struct GlowSettings: Codable, Equatable, Sendable {
     var videoPath: String?
     var customShaderID: String?
 
+    var availableVideoURL: URL? {
+        guard let videoPath, FileManager.default.isReadableFile(atPath: videoPath) else { return nil }
+        return URL(fileURLWithPath: videoPath)
+    }
+
     static let frameRates = [15, 30, 60]
 
     init() {}

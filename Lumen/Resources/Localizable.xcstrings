@@ -432,6 +432,16 @@
         }
       }
     },
+    "Nie można odtworzyć pliku tapety": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could Not Play the Wallpaper File"
+          }
+        }
+      }
+    },
     "Nie pytaj więcej": {
       "localizations": {
         "en": {
@@ -552,6 +562,16 @@
         }
       }
     },
+    "OK": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
     "Ocean": {
       "localizations": {
         "en": {
@@ -628,6 +648,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Write Metal shaders with a live preview or download ready ones from the gallery (connects to GitHub only when you open it)."
+          }
+        }
+      }
+    },
+    "Plik tapety jest niedostępny. Wybierz go ponownie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The wallpaper file is unavailable. Select it again."
           }
         }
       }
@@ -1091,6 +1121,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pause when the Mac is on battery"
+          }
+        }
+      }
+    },
+    "Wybierz działające wideo lub plik GIF.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a playable video or GIF file."
           }
         }
       }

@@ -122,7 +122,7 @@ private struct WallpaperHost: View {
             density: settings.density,
             frameRate: settings.frameRate,
             isPaused: model.isPaused(on: display),
-            videoURL: settings.videoPath.map { URL(fileURLWithPath: $0) },
+            videoURL: settings.availableVideoURL,
             customShaderSource: model.customShaderSource
         )
         .transition(.opacity)
