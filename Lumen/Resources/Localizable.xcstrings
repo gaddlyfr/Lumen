@@ -391,6 +391,16 @@
         }
       }
     },
+    "Gotowe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
     "Gotowe — wybierz Lumen w ustawieniach wygaszacza.": {
       "localizations": {
         "en": {
@@ -547,26 +557,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lava lamp"
-          }
-        }
-      }
-    },
-    "Lewy dolny róg": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bottom Left"
-          }
-        }
-      }
-    },
-    "Lewy górny róg": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Top Left"
           }
         }
       }
@@ -1112,36 +1102,6 @@
         }
       }
     },
-    "Położenie": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Position"
-          }
-        }
-      }
-    },
-    "Prawy dolny róg": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bottom Right"
-          }
-        }
-      }
-    },
-    "Prawy górny róg": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Top Right"
-          }
-        }
-      }
-    },
     "Profil": {
       "localizations": {
         "en": {
@@ -1178,6 +1138,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Move Lumen to Applications?"
+          }
+        }
+      }
+    },
+    "Przesuń widżety…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Widgets…"
+          }
+        }
+      }
+    },
+    "Przytrzymaj widżet i przeciągnij go w wybrane miejsce.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click and hold a widget, then drag it where you want it."
           }
         }
       }
@@ -1751,6 +1731,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Off"
+          }
+        }
+      }
+    },
+    "Wyśrodkuj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Center Widgets"
           }
         }
       }

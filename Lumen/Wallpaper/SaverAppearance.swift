@@ -34,7 +34,9 @@ struct SaverAppearance: Equatable {
     func preview(frameRate: Int) -> some View {
         WallpaperView(style: style, palette: palette, speed: 1, density: 0.6,
                       frameRate: frameRate, isPaused: false)
-            .overlay(alignment: .bottomTrailing) { DesktopWidgets(clock: showClock) }
+            .overlay(alignment: .bottomTrailing) {
+                if showClock { DesktopWidget(kind: .clock).padding(28) }
+            }
     }
 }
 

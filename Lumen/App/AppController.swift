@@ -13,6 +13,7 @@ final class AppController {
     var errorMessage: String?
     let updates = UpdateChecker(repository: "Lumen")
     let shaders = ShaderLibrary()
+    @ObservationIgnored let widgetPlacementEditor = WidgetPlacementEditor()
 
     /// Uruchomienie jako host testów — nie pokazujemy tapety.
     static var isRunningTests: Bool {

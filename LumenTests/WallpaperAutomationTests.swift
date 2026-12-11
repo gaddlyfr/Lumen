@@ -51,19 +51,20 @@ final class WallpaperAutomationTests: XCTestCase {
         XCTAssertEqual(restored.automation.profile(for: nil, at: Date(timeIntervalSince1970: 700)), first)
     }
 
-    func testWidgetPositionsPreserveDefaultsAndSaveIndependently() throws {
-        let oldSettings = #"{"desktop":{"pointerEffect":false,"clickEffect":false,"audioSource":"off","showClock":true,"showDate":true,"showBattery":true,"staticOnBattery":false}}"#
+    func testWidgetLocationsStartCenteredAndSaveIndependentDestinations() throws {
+        let oldSettings = #"{"desktop":{"pointerEffect":false,"clickEffect":false,"audioSource":"off","showClock":true,"showDate":true,"showBattery":true,"staticOnBattery":false,"clockPosition":"topLeading"}}"#
         var settings = try JSONDecoder().decode(GlowSettings.self, from: Data(oldSettings.utf8))
-        let original = settings.desktop.widgets(at: .bottomTrailing)
-        XCTAssertTrue(original.clock && original.date && original.battery)
-        settings.desktop.clockPosition = .topLeading
-        settings.desktop.datePosition = .topTrailing
+        for kind in DesktopWidgetKind.allCases {
+            XCTAssertTrue(settings.desktop.isEnabled(kind))
+            XCTAssertEqual(settings.desktop.location(for: kind), .center)
+        }
+        settings.desktop.move(.clock, to: WidgetLocation(x: 0.15, y: 0.25))
+        settings.desktop.move(.battery, to: WidgetLocation(x: 1.1, y: -0.5))
         let restored = try JSONDecoder().decode(GlowSettings.self, from: JSONEncoder().encode(settings))
         XCTAssertEqual(restored, settings)
-        XCTAssertTrue(restored.desktop.widgets(at: .topLeading).clock)
-        XCTAssertTrue(restored.desktop.widgets(at: .topTrailing).date)
-        XCTAssertFalse(restored.desktop.widgets(at: .bottomTrailing).clock)
-        XCTAssertTrue(restored.desktop.widgets(at: .bottomTrailing).battery)
+        XCTAssertEqual(restored.desktop.location(for: .clock), WidgetLocation(x: 0.15, y: 0.25))
+        XCTAssertEqual(restored.desktop.location(for: .battery), WidgetLocation(x: 1, y: 0))
+        XCTAssertEqual(restored.desktop.location(for: .date), .center)
     }
 
     func testURLCommandsAndInvalidArguments() {

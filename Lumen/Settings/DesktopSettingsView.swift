@@ -17,9 +17,13 @@ struct DesktopSettingsView: View {
                 Text(error).font(.caption).foregroundStyle(Theme.Colors.textSecondary)
             }
             Divider()
-            widget("Zegar na tapecie", enabled: options.showClock, position: options.clockPosition)
-            widget("Data na tapecie", enabled: options.showDate, position: options.datePosition)
-            widget("Poziom baterii na tapecie", enabled: options.showBattery, position: options.batteryPosition)
+            Toggle("Zegar na tapecie", isOn: options.showClock)
+            Toggle("Data na tapecie", isOn: options.showDate)
+            Toggle("Poziom baterii na tapecie", isOn: options.showBattery)
+            Button("Przesuń widżety…") { controller.widgetPlacementEditor.open(controller: controller) }
+                .disabled(!DesktopWidgetKind.allCases.contains(where: {
+                    store.settings.desktop.isEnabled($0) && ($0 != .battery || BatteryCharge.percent != nil)
+                }))
             Divider()
             Toggle("Statyczna tapeta podczas pracy na baterii", isOn: options.staticOnBattery)
             Text("Aby wstrzymywać animację w trybie skupienia, dodaj filtr Lumena w Ustawieniach systemowych.")
@@ -27,23 +31,4 @@ struct DesktopSettingsView: View {
         }
         .card()
     }
-
-    private func widget(_ title: LocalizedStringKey, enabled: Binding<Bool>,
-                        position: Binding<WidgetPosition?>) -> some View {
-        HStack {
-            Toggle(title, isOn: enabled)
-            Spacer()
-            if enabled.wrappedValue {
-                Picker("Położenie", selection: Binding(
-                    get: { position.wrappedValue ?? .bottomTrailing },
-                    set: { position.wrappedValue = $0 == .bottomTrailing ? nil : $0 }
-                )) {
-                    ForEach(WidgetPosition.allCases) { Text($0.title).tag($0) }
-                }
-                .labelsHidden()
-                .accessibilityLabel(Text(title))
-            }
-        }
-    }
-
 }

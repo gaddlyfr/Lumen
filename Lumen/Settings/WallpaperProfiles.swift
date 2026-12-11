@@ -97,18 +97,29 @@ struct WallpaperAutomation: Codable, Equatable, Sendable {
     }
 }
 
-enum WidgetPosition: String, Codable, CaseIterable, Identifiable, Sendable {
-    case topLeading, topTrailing, bottomLeading, bottomTrailing
+enum DesktopWidgetKind: String, Codable, CaseIterable, Identifiable, Sendable {
+    case clock, date, battery
     var id: Self { self }
 
     var title: String {
         switch self {
-        case .topLeading: String(localized: "Lewy górny róg")
-        case .topTrailing: String(localized: "Prawy górny róg")
-        case .bottomLeading: String(localized: "Lewy dolny róg")
-        case .bottomTrailing: String(localized: "Prawy dolny róg")
+        case .clock: String(localized: "Zegar na tapecie")
+        case .date: String(localized: "Data na tapecie")
+        case .battery: String(localized: "Poziom baterii na tapecie")
         }
     }
+}
+
+struct WidgetLocation: Codable, Equatable, Hashable, Sendable {
+    let x: Double
+    let y: Double
+
+    init(x: Double, y: Double) {
+        self.x = min(1, max(0, x))
+        self.y = min(1, max(0, y))
+    }
+
+    static let center = WidgetLocation(x: 0.5, y: 0.5)
 }
 
 struct DesktopOptions: Codable, Equatable, Sendable {
@@ -131,14 +142,24 @@ struct DesktopOptions: Codable, Equatable, Sendable {
     var showClock = false
     var showDate = false
     var showBattery = false
-    var clockPosition: WidgetPosition?
-    var datePosition: WidgetPosition?
-    var batteryPosition: WidgetPosition?
+    var widgetLocations: [DesktopWidgetKind: WidgetLocation]?
 
-    func widgets(at position: WidgetPosition) -> (clock: Bool, date: Bool, battery: Bool) {
-        (showClock && (clockPosition ?? .bottomTrailing) == position,
-         showDate && (datePosition ?? .bottomTrailing) == position,
-         showBattery && (batteryPosition ?? .bottomTrailing) == position)
+    func isEnabled(_ kind: DesktopWidgetKind) -> Bool {
+        switch kind {
+        case .clock: showClock
+        case .date: showDate
+        case .battery: showBattery
+        }
+    }
+
+    func location(for kind: DesktopWidgetKind) -> WidgetLocation {
+        widgetLocations?[kind] ?? .center
+    }
+
+    mutating func move(_ kind: DesktopWidgetKind, to location: WidgetLocation) {
+        var locations = widgetLocations ?? [:]
+        locations[kind] = location
+        widgetLocations = locations
     }
 
     var staticOnBattery = false

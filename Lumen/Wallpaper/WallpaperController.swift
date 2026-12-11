@@ -7,6 +7,7 @@ final class WallpaperModel {
     var settings = GlowSettings()
     var now = Date()
     var lastClick: DesktopClick?
+    var isPlacingWidgets = false
     var focusPaused = false
     var isOnBattery = false
 
@@ -199,7 +200,7 @@ private struct WallpaperHost: View {
                                color: WallpaperColors(settings.wallpaperPalette, custom: (settings.customPrimary, settings.customSecondary)).primary)
         }
         .overlay {
-            PositionedDesktopWidgets(options: settings.desktop)
+            if !model.isPlacingWidgets { PositionedDesktopWidgets(options: settings.desktop) }
         }
         .transition(.opacity)
         .animation(.easeInOut(duration: 0.6), value: settings.wallpaperStyle)
