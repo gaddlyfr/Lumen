@@ -9,6 +9,7 @@ import UniformTypeIdentifiers
 struct VideoWallpaperView: NSViewRepresentable {
     let url: URL
     let isPaused: Bool
+    var playback: WallpaperPlayback?
 
     static func isGIF(_ url: URL) -> Bool {
         UTType(filenameExtension: url.pathExtension)?.conforms(to: .gif) ?? false
@@ -29,6 +30,10 @@ struct VideoWallpaperView: NSViewRepresentable {
     func makeNSView(context: Context) -> MediaLayerView {
         let view = MediaLayerView()
         view.load(url)
+        playback?.mediaTime = { [weak view] in
+            guard let view, let url = view.url else { return nil }
+            return (url, view.currentTime)
+        }
         view.setPaused(isPaused)
         return view
     }
@@ -50,6 +55,13 @@ final class MediaLayerView: NSView {
     private var playerLayer: AVPlayerLayer?
     private var gifLayer: CALayer?
     private var paused = false
+    private var gifStart = 0.0
+
+    var currentTime: Double {
+        if let player { return player.currentTime().seconds }
+        if let gifLayer { return max(0, gifLayer.convertTime(CACurrentMediaTime(), from: nil) - gifStart) }
+        return 0
+    }
 
     override init(frame: NSRect) {
         super.init(frame: frame)
@@ -96,8 +108,10 @@ final class MediaLayerView: NSView {
         layer.contentsGravity = .resizeAspectFill
         layer.frame = bounds
         layer.contents = animation.firstFrame
-        layer.add(animation.animation, forKey: "gif")
         self.layer?.addSublayer(layer)
+        gifStart = layer.convertTime(CACurrentMediaTime(), from: nil)
+        animation.animation.beginTime = gifStart
+        layer.add(animation.animation, forKey: "gif")
         gifLayer = layer
         if paused { pauseLayer(layer) }
     }
@@ -202,18 +216,29 @@ struct StaticMediaView: View {
         }
     }
 
-    static func image(in url: URL, maximumSize: CGSize) async throws -> CGImage? {
+    static func image(in url: URL, maximumSize: CGSize, seconds: Double = 0) async throws -> CGImage? {
         if VideoWallpaperView.isGIF(url) {
             guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
             let options: [CFString: Any] = [
                 kCGImageSourceCreateThumbnailFromImageAlways: true,
                 kCGImageSourceThumbnailMaxPixelSize: max(maximumSize.width, maximumSize.height)
             ]
-            return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
+            let count = min(CGImageSourceGetCount(source), GIFFrames.maxFrames)
+            let delays = (0..<count).map { GIFFrames.delay(source: source, index: $0) }
+            let duration = delays.reduce(0, +)
+            var remaining = duration > 0 && seconds.isFinite ? max(0, seconds).truncatingRemainder(dividingBy: duration) : 0
+            let index = delays.firstIndex { delay in
+                defer { remaining -= delay }
+                return remaining < delay
+            } ?? 0
+            return CGImageSourceCreateThumbnailAtIndex(source, index, options as CFDictionary)
         }
         let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
         generator.appliesPreferredTrackTransform = true
         generator.maximumSize = maximumSize
-        return try await generator.image(at: .zero).image
+        generator.requestedTimeToleranceBefore = CMTime(value: 1, timescale: 30)
+        generator.requestedTimeToleranceAfter = CMTime(value: 1, timescale: 30)
+        let time = CMTime(seconds: seconds.isFinite ? max(0, seconds) : 0, preferredTimescale: 600)
+        return try await generator.image(at: time).image
     }
 }

@@ -18,7 +18,7 @@ struct WallpaperExportView: View {
                         Text(screen.localizedName).tag(Optional(screen.profileKey))
                     }
                 }
-                Picker("Szerokość", selection: $width) {
+                Picker("Dłuższa krawędź", selection: $width) {
                     Text("1920 px").tag(1920)
                     Text("3840 px").tag(3840)
                     Text("6144 px").tag(6144)
@@ -37,18 +37,23 @@ struct WallpaperExportView: View {
         panel.nameFieldStringValue = "Lumen.png"
         guard panel.runModal() == .OK, let url = panel.url else { return }
         let now = Date()
-        let screen = NSScreen.screens.first { $0.profileKey == selectedDisplay } ?? NSScreen.main
+        let screen = NSScreen.screens.first { $0.profileKey == selectedDisplay } ?? NSScreen.screens.first { $0.displayID == CGMainDisplayID() }
         var settings = controller.store.settings
         settings.automation.profile(for: screen?.profileKey, at: now)?.apply(to: &settings)
         let shader = settings.wallpaperStyle == .customShader ? controller.shaders.shader(id: settings.customShaderID)?.source : nil
         let ratio = screen.map { $0.frame.height / max(1, $0.frame.width) } ?? 9.0 / 16.0
-        let size = CGSize(width: CGFloat(width), height: min(6144, max(1, (CGFloat(width) * ratio).rounded())))
+        let length = CGFloat(width)
+        let size = CGSize(width: max(1, (length / max(1, ratio)).rounded()),
+                          height: max(1, (length * min(1, ratio)).rounded()))
+        let playback = screen?.displayID.flatMap { controller.wallpaper.playback[$0] }
+        let staticMedia = settings.desktop.staticOnBattery && controller.wallpaper.model.isOnBattery
         exporting = true
         error = nil
         Task {
             defer { exporting = false }
             do {
-                try await WallpaperFrameExporter.export(settings: settings, shader: shader, date: now, size: size, to: url)
+                try await WallpaperFrameExporter.export(settings: settings, shader: shader, date: now, size: size, to: url,
+                                                        playback: playback, staticMedia: staticMedia)
             } catch {
                 self.error = error.localizedDescription
             }

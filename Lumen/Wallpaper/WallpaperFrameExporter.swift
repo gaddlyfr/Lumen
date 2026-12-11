@@ -5,19 +5,23 @@ import UniformTypeIdentifiers
 
 @MainActor
 enum WallpaperFrameExporter {
-    static func export(settings: GlowSettings, shader: String?, date: Date, size: CGSize, to url: URL) async throws {
+    static func export(settings: GlowSettings, shader: String?, date: Date, size: CGSize, to url: URL,
+                       playback: WallpaperPlayback? = nil, staticMedia: Bool = false) async throws {
         let base: CGImage?
         let colors = WallpaperColors(settings.wallpaperPalette, custom: (settings.customPrimary, settings.customSecondary))
         if settings.wallpaperStyle == .video {
             guard let video = settings.availableVideoURL else { throw ExportError.renderFailed }
-            base = try await StaticMediaView.image(in: video, maximumSize: size)
+            let active = staticMedia ? nil : playback?.mediaTime?()
+            let seconds = active?.url == video ? active?.seconds ?? 0 : 0
+            base = try await StaticMediaView.image(in: video, maximumSize: size, seconds: seconds)
             guard base != nil else { throw ExportError.renderFailed }
         } else if let fragment = settings.wallpaperStyle.shaderFragment ?? (shader == nil ? nil : UserShader.entryPoint) {
             let renderer = NebulaRenderer(fragment: fragment, source: shader ?? NebulaShader.source)
             renderer?.colors = colors
             renderer?.density = settings.density
             let time = date.timeIntervalSince(WallpaperView.start) * settings.speed
-            base = renderer?.snapshot(size: size, time: Float(time.truncatingRemainder(dividingBy: 10_000)))
+            let displayedTime = playback?.shaderTime(for: settings.wallpaperStyle)
+            base = renderer?.snapshot(size: size, time: displayedTime ?? Float(time.truncatingRemainder(dividingBy: 10_000)))
             guard base != nil else { throw ExportError.renderFailed }
         } else {
             base = nil

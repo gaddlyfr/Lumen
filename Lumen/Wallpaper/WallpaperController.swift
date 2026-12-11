@@ -35,6 +35,7 @@ final class WallpaperController {
     let audio = AudioReaction()
     private var clickMonitor: Any?
     private var windows: [CGDirectDisplayID: WallpaperWindow] = [:]
+    private(set) var playback: [CGDirectDisplayID: WallpaperPlayback] = [:]
     private var observers: [(NotificationCenter, NSObjectProtocol)] = []
     private var occlusionObservers: [NSObjectProtocol] = []
     private var screensAsleep = false
@@ -106,6 +107,7 @@ final class WallpaperController {
         occlusionObservers = []
         windows.values.forEach { $0.orderOut(nil) }
         windows = [:]
+        playback = [:]
         model.occludedScreens = []
     }
 
@@ -145,7 +147,10 @@ final class WallpaperController {
         for screen in NSScreen.screens {
             guard let display = screen.displayID else { continue }
             let window = WallpaperWindow(screen: screen, level: Self.desktopLevel)
-            window.contentView = NSHostingView(rootView: WallpaperHost(model: model, display: display, screenKey: screen.profileKey, frame: screen.frame, audio: audio))
+            let state = WallpaperPlayback()
+            playback[display] = state
+            window.contentView = NSHostingView(rootView: WallpaperHost(model: model, display: display, screenKey: screen.profileKey,
+                                                                     frame: screen.frame, audio: audio, playback: state))
             window.orderFrontRegardless()
             let token = NotificationCenter.default.addObserver(
                 forName: NSWindow.didChangeOcclusionStateNotification, object: window, queue: .main
@@ -171,6 +176,7 @@ private struct WallpaperHost: View {
     let screenKey: String
     let frame: CGRect
     let audio: AudioReaction
+    let playback: WallpaperPlayback
 
     var body: some View {
         let settings = model.settings(for: screenKey)
@@ -184,7 +190,8 @@ private struct WallpaperHost: View {
             videoURL: settings.availableVideoURL,
             freezeFirstFrame: settings.desktop.staticOnBattery && model.isOnBattery,
             customShaderSource: model.customShaderSource,
-            colors: WallpaperColors(settings.wallpaperPalette, custom: (settings.customPrimary, settings.customSecondary))
+            colors: WallpaperColors(settings.wallpaperPalette, custom: (settings.customPrimary, settings.customSecondary)),
+            playback: playback
         )
         .overlay {
             DesktopInteraction(frame: frame, options: settings.desktop, click: model.lastClick, audio: audio,

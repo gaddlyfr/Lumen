@@ -11,6 +11,7 @@ struct NebulaMetalView: NSViewRepresentable {
     let frameRate: Int
     let isPaused: Bool
     var colors: WallpaperColors?
+    var onFrame: ((Float) -> Void)?
 
     func makeCoordinator() -> NebulaRenderer? {
         NebulaRenderer(fragment: fragment, source: source)
@@ -44,6 +45,7 @@ struct NebulaMetalView: NSViewRepresentable {
         let resolvedColors = colors ?? WallpaperColors(palette)
         let colorsChanged = renderer.colors != resolvedColors
         renderer.colors = resolvedColors
+        renderer.onFrame = onFrame
         renderer.speed = speed
         renderer.density = density
         view.preferredFramesPerSecond = max(frameRate, 1)
@@ -106,6 +108,7 @@ final class NebulaRenderer: NSObject, MTKViewDelegate {
     var speed: Double = 1
     var density: Double = 0.5
     var needsInitialFrame = true
+    var onFrame: ((Float) -> Void)?
 
     /// - Parameter fragment: nazwa funkcji fragmentu w `NebulaShader.source` (mgławica, zorza, fale).
     init?(fragment fragmentName: String = "nebulaFragment", source: String = NebulaShader.source,
@@ -169,8 +172,9 @@ final class NebulaRenderer: NSObject, MTKViewDelegate {
         lastFrame = now
 
         guard let pass = view.currentRenderPassDescriptor, let drawable = view.currentDrawable else { return }
-        renderPass(pass, size: view.drawableSize, time: Float(time.truncatingRemainder(dividingBy: 10_000))) { buffer in
-            buffer.present(drawable)
+        let frame = Float(time.truncatingRemainder(dividingBy: 10_000))
+        if renderPass(pass, size: view.drawableSize, time: frame, finish: { $0.present(drawable) }) != nil {
+            onFrame?(frame)
         }
     }
 

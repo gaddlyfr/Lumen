@@ -16,6 +16,11 @@ struct WallpaperView: View {
 
     var colors: WallpaperColors?
     var snapshot: Date?
+    var playback: WallpaperPlayback?
+
+    private var frameObserver: ((Float) -> Void)? {
+        playback.map { playback in { [style] time in playback.record(style: style, time: time) } }
+    }
 
     static let start = Date()
     private var resolvedColors: WallpaperColors { colors ?? WallpaperColors(palette) }
@@ -27,7 +32,7 @@ struct WallpaperView: View {
                     if freezeFirstFrame {
                         StaticMediaView(url: videoURL)
                     } else {
-                        VideoWallpaperView(url: videoURL, isPaused: isPaused)
+                        VideoWallpaperView(url: videoURL, isPaused: isPaused, playback: playback)
                     }
                 } else {
                     placeholder(symbol: "film", text: String(localized: "Wybierz plik wideo lub GIF w ustawieniach"))
@@ -35,14 +40,14 @@ struct WallpaperView: View {
             } else if style == .customShader {
                 if let customShaderSource {
                     NebulaMetalView(fragment: UserShader.entryPoint, source: customShaderSource, palette: palette, speed: speed,
-                                    density: density, frameRate: frameRate, isPaused: isPaused, colors: colors)
+                                    density: density, frameRate: frameRate, isPaused: isPaused, colors: colors, onFrame: frameObserver)
                         .id(customShaderSource.hashValue)
                 } else {
                     placeholder(symbol: "wand.and.stars", text: String(localized: "Wybierz shader w ustawieniach"))
                 }
             } else if let fragment = style.shaderFragment {
                 // Style z shaderem Metal mają własny zegar i pętlę renderowania (MTKView); .id — nowy renderer przy zmianie stylu.
-                NebulaMetalView(fragment: fragment, palette: palette, speed: speed, density: density, frameRate: frameRate, isPaused: isPaused, colors: colors)
+                NebulaMetalView(fragment: fragment, palette: palette, speed: speed, density: density, frameRate: frameRate, isPaused: isPaused, colors: colors, onFrame: frameObserver)
                     .id(fragment)
             } else if let snapshot {
                 canvas(time: snapshot.timeIntervalSince(Self.start) * speed, date: snapshot)
