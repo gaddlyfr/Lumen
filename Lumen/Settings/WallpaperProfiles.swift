@@ -97,6 +97,20 @@ struct WallpaperAutomation: Codable, Equatable, Sendable {
     }
 }
 
+enum WidgetPosition: String, Codable, CaseIterable, Identifiable, Sendable {
+    case topLeading, topTrailing, bottomLeading, bottomTrailing
+    var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .topLeading: String(localized: "Lewy górny róg")
+        case .topTrailing: String(localized: "Prawy górny róg")
+        case .bottomLeading: String(localized: "Lewy dolny róg")
+        case .bottomTrailing: String(localized: "Prawy dolny róg")
+        }
+    }
+}
+
 struct DesktopOptions: Codable, Equatable, Sendable {
     enum AudioSource: String, Codable, CaseIterable, Identifiable, Sendable {
         case off, microphone, system
@@ -117,6 +131,16 @@ struct DesktopOptions: Codable, Equatable, Sendable {
     var showClock = false
     var showDate = false
     var showBattery = false
+    var clockPosition: WidgetPosition?
+    var datePosition: WidgetPosition?
+    var batteryPosition: WidgetPosition?
+
+    func widgets(at position: WidgetPosition) -> (clock: Bool, date: Bool, battery: Bool) {
+        (showClock && (clockPosition ?? .bottomTrailing) == position,
+         showDate && (datePosition ?? .bottomTrailing) == position,
+         showBattery && (batteryPosition ?? .bottomTrailing) == position)
+    }
+
     var staticOnBattery = false
     var pauseUntil: Date?
 }

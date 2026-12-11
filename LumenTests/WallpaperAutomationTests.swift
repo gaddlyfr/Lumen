@@ -51,6 +51,21 @@ final class WallpaperAutomationTests: XCTestCase {
         XCTAssertEqual(restored.automation.profile(for: nil, at: Date(timeIntervalSince1970: 700)), first)
     }
 
+    func testWidgetPositionsPreserveDefaultsAndSaveIndependently() throws {
+        let oldSettings = #"{"desktop":{"pointerEffect":false,"clickEffect":false,"audioSource":"off","showClock":true,"showDate":true,"showBattery":true,"staticOnBattery":false}}"#
+        var settings = try JSONDecoder().decode(GlowSettings.self, from: Data(oldSettings.utf8))
+        let original = settings.desktop.widgets(at: .bottomTrailing)
+        XCTAssertTrue(original.clock && original.date && original.battery)
+        settings.desktop.clockPosition = .topLeading
+        settings.desktop.datePosition = .topTrailing
+        let restored = try JSONDecoder().decode(GlowSettings.self, from: JSONEncoder().encode(settings))
+        XCTAssertEqual(restored, settings)
+        XCTAssertTrue(restored.desktop.widgets(at: .topLeading).clock)
+        XCTAssertTrue(restored.desktop.widgets(at: .topTrailing).date)
+        XCTAssertFalse(restored.desktop.widgets(at: .bottomTrailing).clock)
+        XCTAssertTrue(restored.desktop.widgets(at: .bottomTrailing).battery)
+    }
+
     func testURLCommandsAndInvalidArguments() {
         let cases: [(String, WallpaperCommand?)] = [
             ("lumen://pause?minutes=15", .pause(15)),

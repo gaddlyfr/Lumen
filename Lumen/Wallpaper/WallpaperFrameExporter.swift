@@ -38,9 +38,8 @@ enum WallpaperFrameExporter {
                               density: settings.density, frameRate: settings.frameRate, isPaused: true,
                               colors: colors, snapshot: date)
             }
-            DesktopWidgets(clock: settings.desktop.showClock, date: settings.desktop.showDate,
-                           battery: settings.desktop.showBattery, snapshot: date)
-                .scaleEffect(max(1, size.width / 1920), anchor: .bottomTrailing)
+            PositionedDesktopWidgets(options: settings.desktop, snapshot: date, scale: max(1, size.width / 1920))
+                .frame(width: size.width, height: size.height)
         }
         .frame(width: size.width, height: size.height)
         let renderer = ImageRenderer(content: view)

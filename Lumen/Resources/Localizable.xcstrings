@@ -551,6 +551,26 @@
         }
       }
     },
+    "Lewy dolny róg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottom Left"
+          }
+        }
+      }
+    },
+    "Lewy górny róg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top Left"
+          }
+        }
+      }
+    },
     "Liczba klatek": {
       "localizations": {
         "en": {
@@ -1088,6 +1108,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keep Animation Running"
+          }
+        }
+      }
+    },
+    "Położenie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position"
+          }
+        }
+      }
+    },
+    "Prawy dolny róg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottom Right"
+          }
+        }
+      }
+    },
+    "Prawy górny róg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top Right"
           }
         }
       }

@@ -198,10 +198,8 @@ private struct WallpaperHost: View {
                                paused: model.isPaused(on: display),
                                color: WallpaperColors(settings.wallpaperPalette, custom: (settings.customPrimary, settings.customSecondary)).primary)
         }
-        .overlay(alignment: .bottomTrailing) {
-            DesktopWidgets(clock: settings.desktop.showClock, date: settings.desktop.showDate,
-                           battery: settings.desktop.showBattery)
-                .allowsHitTesting(false)
+        .overlay {
+            PositionedDesktopWidgets(options: settings.desktop)
         }
         .transition(.opacity)
         .animation(.easeInOut(duration: 0.6), value: settings.wallpaperStyle)
