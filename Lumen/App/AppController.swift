@@ -6,6 +6,7 @@ import SwiftUI
 @Observable
 @MainActor
 final class AppController {
+    static weak var active: AppController?
     let store: SettingsStore
     @ObservationIgnored let wallpaper: WallpaperController
     var launchAtLogin = SMAppService.mainApp.status == .enabled
@@ -25,11 +26,20 @@ final class AppController {
         self.store.onChange = { [weak self] settings in self?.apply(settings) }
         GlowPalette.customColors = (self.store.settings.customPrimary, self.store.settings.customSecondary)
         if !Self.isRunningTests {
+            Self.active = self
+            refreshFocus()
             apply(self.store.settings)
             // Po aktualizacji aplikacji wygaszacz (osobna kopia w ~/Library/Screen Savers) też dostaje nową wersję.
             let saver = ScreenSaverInstaller()
             if saver.isInstalled && saver.needsUpdate { try? saver.install() }
             updates.startAutomaticChecks()
+        }
+    }
+
+    func refreshFocus() {
+        Task { [weak self] in
+            let focus = try? await LumenFocusFilter.current
+            self?.wallpaper.setFocusPaused(focus?.paused ?? false)
         }
     }
 

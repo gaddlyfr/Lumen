@@ -50,4 +50,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         if !AppController.isRunningTests { MoveToApplications.offerIfNeeded() }
     }
+    func applicationDidBecomeActive(_ notification: Notification) {
+        AppController.active?.refreshFocus()
+    }
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard !AppController.isRunningTests else { return }
+        for url in urls {
+            do {
+                try WallpaperCommand(url: url)?.perform()
+            } catch {
+                AppController.active?.errorMessage = error.localizedDescription
+            }
+        }
+    }
+
 }

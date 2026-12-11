@@ -22,6 +22,8 @@ struct DesktopSettingsView: View {
             Toggle("Poziom baterii na tapecie", isOn: options.showBattery)
             Divider()
             Toggle("Statyczna tapeta podczas pracy na baterii", isOn: options.staticOnBattery)
+            Text("Aby wstrzymywać animację w trybie skupienia, dodaj filtr Lumena w Ustawieniach systemowych.")
+                .font(.caption).foregroundStyle(Theme.Colors.textSecondary)
         }
         .card()
     }
