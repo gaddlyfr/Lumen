@@ -21,6 +21,9 @@ settings:
     Release:
       ARCHS: "arm64 x86_64"
       ONLY_ACTIVE_ARCH: NO
+packages:
+  GaddlyUI:
+    path: Packages/GaddlyUI
 targets:
   Lumen:
     type: application
@@ -28,6 +31,7 @@ targets:
     sources:
       - path: Lumen
     dependencies:
+      - package: GaddlyUI
       - target: LumenSaver
         embed: true
         codeSign: true
@@ -63,6 +67,8 @@ targets:
       - path: Lumen/Settings/WallpaperProfiles.swift
       - path: Lumen/Theme/Theme.swift
       - path: Lumen/Theme/DesignKit.swift
+    dependencies:
+      - package: GaddlyUI
     settings:
       base:
         PRODUCT_NAME: Lumen
