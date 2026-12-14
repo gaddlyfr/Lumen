@@ -1646,6 +1646,7 @@
       }
     },
     "Wstrzymana — bateria, tryb niskiego zużycia energii lub uśpiony ekran": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1686,6 +1687,7 @@
       }
     },
     "Wybierz plik…": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -2086,6 +2088,7 @@
       }
     },
     "Żywa tapeta dla Twojego Maca": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
