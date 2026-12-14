@@ -21,17 +21,23 @@ settings:
     Release:
       ARCHS: "arm64 x86_64"
       ONLY_ACTIVE_ARCH: NO
-packages:
-  GaddlyUI:
-    path: Packages/GaddlyUI
 targets:
+  GaddlyUI:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: Packages/GaddlyUI/Sources/GaddlyUI
+    settings:
+      base:
+        DEFINES_MODULE: YES
+        SKIP_INSTALL: YES
   Lumen:
     type: application
     platform: macOS
     sources:
       - path: Lumen
     dependencies:
-      - package: GaddlyUI
+      - target: GaddlyUI
       - target: LumenSaver
         embed: true
         codeSign: true
@@ -68,7 +74,7 @@ targets:
       - path: Lumen/Theme/Theme.swift
       - path: Lumen/Theme/DesignKit.swift
     dependencies:
-      - package: GaddlyUI
+      - target: GaddlyUI
     settings:
       base:
         PRODUCT_NAME: Lumen
