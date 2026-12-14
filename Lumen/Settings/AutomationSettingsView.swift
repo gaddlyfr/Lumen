@@ -30,7 +30,7 @@ struct AutomationSettingsView: View {
             profileRows(profiles, store: store)
             Button("Importuj profil…") { importProfile() }
             if let transferError { Text(transferError).font(.caption) }
-            Divider()
+            Hairline()
             ForEach(NSScreen.screens, id: \.profileKey) { screen in
                 Picker(screen.localizedName, selection: config.displays[screen.profileKey]) {
                     Text("Ustawienie wspólne").tag(nil as UUID?)

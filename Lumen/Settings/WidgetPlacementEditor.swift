@@ -62,7 +62,7 @@ private struct WidgetPlacementView: View {
                 Button("Wyśrodkuj") { store.settings.desktop.widgetLocations = nil }
                 Button("Gotowe", action: finish)
                     .keyboardShortcut(.cancelAction)
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.glow)
             }
             .padding(12)
             .background(.regularMaterial, in: Capsule())

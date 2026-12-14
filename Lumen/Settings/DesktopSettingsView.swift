@@ -16,7 +16,7 @@ struct DesktopSettingsView: View {
             if let error = controller.wallpaper.audio.error {
                 Text(error).font(.caption).foregroundStyle(Theme.Colors.textSecondary)
             }
-            Divider()
+            Hairline()
             Toggle("Zegar na tapecie", isOn: options.showClock)
             Toggle("Data na tapecie", isOn: options.showDate)
             Toggle("Poziom baterii na tapecie", isOn: options.showBattery)
@@ -24,7 +24,7 @@ struct DesktopSettingsView: View {
                 .disabled(!DesktopWidgetKind.allCases.contains(where: {
                     store.settings.desktop.isEnabled($0) && ($0 != .battery || BatteryCharge.percent != nil)
                 }))
-            Divider()
+            Hairline()
             Toggle("Statyczna tapeta podczas pracy na baterii", isOn: options.staticOnBattery)
             Text("Aby wstrzymywać animację w trybie skupienia, dodaj filtr Lumena w Ustawieniach systemowych.")
                 .font(.caption).foregroundStyle(Theme.Colors.textSecondary)

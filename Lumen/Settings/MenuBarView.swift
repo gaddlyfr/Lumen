@@ -8,23 +8,17 @@ struct MenuBarView: View {
     var body: some View {
         @Bindable var store = controller.store
         VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-            HStack(spacing: Theme.Spacing.s) {
-                Image(systemName: "sparkles")
-                    .font(.title2.weight(.semibold))
-                    .foregroundStyle(Theme.accentGradient)
-                Text("Lumen")
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(Theme.Colors.textPrimary)
-                Spacer()
-            }
+            AppHeader("Lumen", size: .compact)
 
             UpdateBanner(checker: controller.updates)
 
             VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-                Toggle(isOn: $store.settings.wallpaperEnabled) {
-                    Label("Żywa tapeta", systemImage: "sparkles.rectangle.stack")
+                PanelHeader("Żywa tapeta", symbol: "sparkles.rectangle.stack") {
+                    Toggle(isOn: $store.settings.wallpaperEnabled) { Text("Żywa tapeta") }
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                        .controlSize(.small)
                 }
-                .toggleStyle(.switch)
                 if store.settings.wallpaperEnabled {
                     StylePicker(selection: $store.settings.wallpaperStyle,
                                 hasVideo: store.settings.availableVideoURL != nil,
@@ -32,10 +26,12 @@ struct MenuBarView: View {
                     PalettePicker(selection: $store.settings.wallpaperPalette)
                     if (store.settings.desktop.pauseUntil ?? .distantPast) > Date() {
                         Button("Wznów animację") { store.settings.desktop.pauseUntil = nil }
+                            .buttonStyle(.subtleWide)
                     } else {
                         Button("Wstrzymaj na 30 min") {
                             store.settings.desktop.pauseUntil = Date().addingTimeInterval(30 * 60)
                         }
+                        .buttonStyle(.subtleWide)
                     }
                     if controller.wallpaper.model.globallyPaused {
                         Label("Animacja wstrzymana", systemImage: "pause.circle")
@@ -46,29 +42,31 @@ struct MenuBarView: View {
             }
             .card()
 
-            HStack {
+            HStack(spacing: 4) {
                 Button {
                     openSettings()
                     NSApp.activate(ignoringOtherApps: true)
                 } label: {
                     Label("Ustawienia…", systemImage: "gearshape")
                 }
+                .buttonStyle(.subtle)
                 .keyboardShortcut(",")
                 Spacer()
-                Button("Zakończ") {
+                Button {
                     controller.shutdown()
                     NSApp.terminate(nil)
-                }
-                .keyboardShortcut("q")
+                } label: { Image(systemName: "power") }
+                    .buttonStyle(.circleIcon)
+                    .help(Text("Zakończ"))
+                    .accessibilityLabel(Text("Zakończ"))
+                    .keyboardShortcut("q")
             }
-            .buttonStyle(.borderless)
-            .foregroundStyle(Theme.Colors.textSecondary)
         }
         .tint(Theme.Colors.accent)
         .foregroundStyle(Theme.Colors.textPrimary)
         .padding(Theme.Spacing.l)
         .frame(width: 320)
-        .background(Theme.Colors.background)
+        .background(AuroraBackground(radius: 260))
         .animation(Theme.spring, value: store.settings)
     }
 }

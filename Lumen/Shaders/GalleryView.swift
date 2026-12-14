@@ -42,7 +42,7 @@ struct GalleryView: View {
         }
         .padding(Theme.Spacing.xl)
         .frame(minWidth: 820, minHeight: 560)
-        .background(Theme.Colors.background)
+        .background(AuroraBackground())
         .task { await load() }
     }
 
@@ -69,7 +69,7 @@ struct GalleryView: View {
                     ProgressView().controlSize(.small)
                 } else if installed {
                     Button("Ustaw jako tapetę") { setWallpaper(entry) }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.glow)
                     Button("Edytuj") {
                         controller.store.settings.customShaderID = "gallery-" + entry.id
                         openWindow(id: LumenApp.shaderEditorID)
@@ -77,7 +77,7 @@ struct GalleryView: View {
                 } else {
                     Button("Zainstaluj") { Task { await install(entry, setAsWallpaper: false) } }
                     Button("Zainstaluj i ustaw") { Task { await install(entry, setAsWallpaper: true) } }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.glow)
                 }
             }
         }

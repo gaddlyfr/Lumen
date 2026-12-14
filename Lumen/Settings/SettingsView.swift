@@ -1,5 +1,38 @@
 import SwiftUI
 
+/// Strony okna ustawień (pasek boczny).
+enum SettingsPage: String, CaseIterable, Identifiable {
+    case wallpaper, colors, automation, desktop, custom, export, saver, general
+
+    var id: String { rawValue }
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .wallpaper: "Żywa tapeta"
+        case .colors: "Kolory"
+        case .automation: "Monitory i automatyzacja"
+        case .desktop: "Interakcje i widżety"
+        case .custom: "Własne tapety"
+        case .export: "Eksport tapety"
+        case .saver: "Wygaszacz ekranu"
+        case .general: "Ogólne"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .wallpaper: "sparkles.rectangle.stack"
+        case .colors: "paintpalette"
+        case .automation: "display.2"
+        case .desktop: "cursorarrow.rays"
+        case .custom: "wand.and.stars"
+        case .export: "square.and.arrow.up"
+        case .saver: "sparkles.tv"
+        case .general: "gearshape"
+        }
+    }
+}
+
 struct SettingsView: View {
     @Environment(AppController.self) private var controller
     @State private var confirmReset = false
@@ -7,40 +40,79 @@ struct SettingsView: View {
     @State private var saverRefresh = false
     @State private var showSaverPreview = false
 
+    @State private var page: SettingsPage = .wallpaper
+
     var body: some View {
         @Bindable var store = controller.store
-        ScrollView {
-            VStack(alignment: .leading, spacing: Theme.Spacing.l) {
-                HStack(spacing: Theme.Spacing.s) {
-                    Image(systemName: "sparkles")
-                        .font(.largeTitle.weight(.semibold))
-                        .foregroundStyle(Theme.accentGradient)
-                    VStack(alignment: .leading) {
-                        Text("Lumen")
-                            .font(.largeTitle.weight(.bold))
-                            .foregroundStyle(Theme.Colors.textPrimary)
-                        Text("Żywa tapeta dla Twojego Maca")
-                            .foregroundStyle(Theme.Colors.textSecondary)
-                    }
+        HStack(spacing: 0) {
+            sidebar
+            Rectangle().fill(Kit.hairline).frame(width: 1)
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.l) {
+                    UpdateBanner(checker: controller.updates)
+                    content(store: store)
                 }
-
-                wallpaperSection(store: store)
-                ColorsSection(store: store)
-                AutomationSettingsView()
-                DesktopSettingsView()
-                CustomContentSection()
-                WallpaperExportView()
-                saverSection
-                generalSection(store: store)
+                .padding(Theme.Spacing.xl)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(Theme.Spacing.xl)
+            .id(page)
         }
-        .frame(width: 600, height: 820)
-        .background(Theme.Colors.background)
+        .frame(width: 860, height: 660)
+        .background(AuroraBackground(radius: 520))
         .tint(Theme.Colors.accent)
+        .toggleStyle(.switchRow)
+        .buttonStyle(.subtle)
         .alert("Przywrócić ustawienia domyślne?", isPresented: $confirmReset) {
             Button("Przywróć", role: .destructive) { store.reset() }
             Button("Anuluj", role: .cancel) {}
+        }
+    }
+
+    private var sidebar: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            AppHeader("Lumen", size: .compact)
+                .padding(.horizontal, Theme.Spacing.s)
+                .padding(.top, Theme.Spacing.l)
+                .padding(.bottom, Theme.Spacing.l)
+            ForEach(SettingsPage.allCases) { item in
+                let selected = item == page
+                Button {
+                    withAnimation(Theme.spring) { page = item }
+                } label: {
+                    HStack(spacing: 10) {
+                        IconTile(symbol: item.symbol, size: 24, isActive: selected)
+                        Text(item.title)
+                            .font(.callout.weight(selected ? .semibold : .regular))
+                            .foregroundStyle(selected ? Theme.Colors.textPrimary : Theme.Colors.textSecondary)
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 6)
+                    .background(RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        .fill(selected ? Color.white.opacity(0.07) : .clear))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? .isSelected : [])
+            }
+            Spacer()
+        }
+        .padding(.horizontal, Theme.Spacing.m)
+        .frame(width: 230)
+        .background(Color.black.opacity(0.35))
+    }
+
+    @ViewBuilder
+    private func content(store: SettingsStore) -> some View {
+        switch page {
+        case .wallpaper: wallpaperSection(store: store)
+        case .colors: ColorsSection(store: store)
+        case .automation: AutomationSettingsView()
+        case .desktop: DesktopSettingsView()
+        case .custom: CustomContentSection()
+        case .export: WallpaperExportView()
+        case .saver: saverSection
+        case .general: generalSection(store: store)
         }
     }
 
@@ -152,7 +224,7 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.m) {
             SectionTitle(title: "Ogólne", symbol: "gearshape")
             UpdateSettingsSection(checker: controller.updates)
-            Divider().overlay(Theme.Colors.border)
+            Hairline()
             Toggle("Uruchamiaj Lumen po zalogowaniu", isOn: Binding(
                 get: { controller.launchAtLogin },
                 set: { controller.setLaunchAtLogin($0) }
@@ -324,7 +396,7 @@ struct CustomContentSection: View {
                 .font(.caption)
                 .foregroundStyle(Theme.Colors.textSecondary)
 
-            Divider().overlay(Theme.Colors.border)
+            Hairline()
 
             HStack {
                 Label {

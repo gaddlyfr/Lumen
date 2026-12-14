@@ -36,7 +36,7 @@ struct ShaderEditorView: View {
             }
         }
         .frame(minWidth: 980, minHeight: 600)
-        .background(Theme.Colors.background)
+        .background(AuroraBackground())
         .onAppear {
             if let id = settings.customShaderID, let shader = controller.shaders.shader(id: id) { open(shader) } else { scheduleCompile(immediately: true) }
         }
@@ -100,7 +100,7 @@ struct ShaderEditorView: View {
             } label: {
                 Label("Ustaw jako tapetę", systemImage: "sparkles.rectangle.stack")
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.glow)
             .disabled(error != nil)
         }
         .padding(Theme.Spacing.m)

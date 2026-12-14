@@ -67,6 +67,7 @@ struct LabeledSlider: View {
                     .foregroundStyle(Theme.Colors.textSecondary)
             }
             Slider(value: $value, in: range)
+                .controlSize(.small)
                 .tint(Theme.Colors.accent)
                 .accessibilityLabel(Text(title))
         }
@@ -78,12 +79,6 @@ struct SectionTitle: View {
     let symbol: String
 
     var body: some View {
-        Label {
-            Text(title)
-        } icon: {
-            Image(systemName: symbol).foregroundStyle(Theme.accentGradient)
-        }
-        .font(.headline)
-        .foregroundStyle(Theme.Colors.textPrimary)
+        PanelHeader(title, symbol: symbol)
     }
 }
