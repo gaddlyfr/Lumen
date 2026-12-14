@@ -75,6 +75,7 @@ targets:
       - path: Lumen/Theme/DesignKit.swift
     dependencies:
       - target: GaddlyUI
+        link: true
     settings:
       base:
         PRODUCT_NAME: Lumen
