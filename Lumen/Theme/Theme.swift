@@ -12,6 +12,8 @@ enum Theme {
         static let accentLight = Color(hex: 0xB79CFF)
         static let accent = Color(hex: 0x8B5CF6)
         static let accentDeep = Color(hex: 0x6A3CF0)
+        static let warning = Color(hex: 0xFFD60A)
+        static let error = Color(hex: 0xFF453A)
     }
 
     static let accentGradient = LinearGradient(
@@ -44,14 +46,10 @@ extension Color {
     }
 }
 
-/// Karta z zaokrągleniem 16 pt i obramowaniem 1 px.
+/// Karta = panel „ze szkła” z DesignKit (wspólny wygląd aplikacji).
 struct CardModifier: ViewModifier {
     func body(content: Content) -> some View {
-        content
-            .padding(Theme.Spacing.l)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous).fill(Theme.Colors.surface))
-            .overlay(RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous).strokeBorder(Theme.Colors.border))
+        content.panel(padding: Theme.Spacing.l)
     }
 }
 

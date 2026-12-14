@@ -62,6 +62,7 @@ targets:
       - path: Lumen/Settings/GlowSettings.swift
       - path: Lumen/Settings/WallpaperProfiles.swift
       - path: Lumen/Theme/Theme.swift
+      - path: Lumen/Theme/DesignKit.swift
     settings:
       base:
         PRODUCT_NAME: Lumen
