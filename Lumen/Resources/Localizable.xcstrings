@@ -71,6 +71,16 @@
         }
       }
     },
+    "Akcent interfejsu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interface accent"
+          }
+        }
+      }
+    },
     "Ametyst": {
       "localizations": {
         "en": {
@@ -217,6 +227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add Time"
+          }
+        }
+      }
+    },
+    "Domyślny": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default"
           }
         }
       }
@@ -487,6 +507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Light"
+          }
+        }
+      }
+    },
+    "Jeden kolor tapety": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Single wallpaper color"
           }
         }
       }
@@ -818,6 +848,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Could not render the wallpaper."
+          }
+        }
+      }
+    },
+    "Nie udało się zapisać koloru.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the color."
           }
         }
       }

@@ -1,4 +1,5 @@
 import SwiftUI
+import GaddlyUI
 
 /// Zestawy kolorów dla ramki i tapety.
 enum GlowPalette: String, CaseIterable, Codable, Identifiable, Sendable {
@@ -84,8 +85,6 @@ struct CustomPalette: Codable, Equatable, Hashable, Identifiable, Sendable {
 extension Color {
     /// Kolor jako 0xRRGGBB (sRGB).
     var hexValue: UInt32 {
-        let color = NSColor(self).usingColorSpace(.sRGB) ?? .black
-        let r = UInt32((color.redComponent * 255).rounded()), g = UInt32((color.greenComponent * 255).rounded()), b = UInt32((color.blueComponent * 255).rounded())
-        return (min(r, 255) << 16) | (min(g, 255) << 8) | min(b, 255)
+        AppAccent.rgb(self) ?? 0
     }
 }

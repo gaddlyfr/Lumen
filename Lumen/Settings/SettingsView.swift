@@ -1,4 +1,5 @@
 import SwiftUI
+import GaddlyUI
 
 /// Strony okna ustawień (pasek boczny).
 enum SettingsPage: String, CaseIterable, Identifiable {
@@ -254,6 +255,28 @@ struct ColorsSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.m) {
             SectionTitle(title: "Kolory", symbol: "paintpalette")
+            HStack {
+                ColorPicker("Akcent interfejsu", selection: Binding(
+                    get: { Theme.Colors.accent },
+                    set: { if let rgb = AppAccent.rgb($0) { applyAccent(.custom(rgb)) } }
+                ), supportsOpacity: false)
+                Button("Domyślny") { applyAccent(.violet) }
+                    .disabled(Theme.Colors.palette == .violet)
+                Spacer()
+                ColorPicker("Jeden kolor tapety", selection: Binding(
+                    get: { store.settings.wallpaperPalette == .custom
+                        ? Color(hex: store.settings.customPrimary) : store.settings.wallpaperPalette.primary },
+                    set: { color in
+                        guard let rgb = AppAccent.rgb(color) else { return }
+                        var next = store.settings
+                        next.customPrimary = rgb
+                        next.customSecondary = rgb
+                        next.wallpaperPalette = .custom
+                        store.settings = next
+                    }
+                ), supportsOpacity: false)
+            }
+            Hairline()
             PalettePicker(selection: $store.settings.wallpaperPalette)
             if store.settings.wallpaperPalette == .custom {
                 HStack(spacing: Theme.Spacing.l) {
@@ -332,6 +355,15 @@ struct ColorsSection: View {
             }
         }
         .card()
+    }
+
+    private func applyAccent(_ accent: AppAccent) {
+        do {
+            try AccentStore.shared.set(accent, for: "com.local.lumen")
+            codeMessage = nil
+        } catch {
+            codeMessage = String(localized: "Nie udało się zapisać koloru.")
+        }
     }
 
     private func colorBinding(_ keyPath: WritableKeyPath<GlowSettings, UInt32>) -> Binding<Color> {
